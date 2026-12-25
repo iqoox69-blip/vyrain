@@ -506,7 +506,7 @@ const hot=[
 ['WhatsApp AI Sales & Support Agent','Replies to every WhatsApp enquiry in seconds, answers questions, books and collects payment.',['English, Hindi and Hinglish','Booking and payment links in chat','Hands over to your team'],'₹25,000','setup + from ₹5,000/month','Starter'],
 ['AI Voice Receptionist','Answers your calls when the line is busy or the office is closed, then books visits and qualifies callers.',['Hindi and English calls','Books appointments','Missed-call follow-up on WhatsApp'],'₹1,00,000','setup, in Pro','Pro'],
 ['Speed-to-Lead System','Pulls leads from ads, forms and DMs into one place, replies in 60 seconds and follows up until they answer.',['Leads from ads, forms and DMs','CRM update and hot-lead alerts','Automatic follow-up sequences'],'₹50,000','setup, in Growth','Growth']];
-$('hot').innerHTML=hot.map((h,i)=>`<div class="hc${i?'':' first'}"><span class="badge">${i?'High demand':'Most requested'}</span><h3>${h[0]}</h3><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="hp2"><b>${h[3]}</b>${h[4]}</p><a class="btn" href="#contact" data-pack="${h[5]}">Get this</a></div>`).join('');
+$('hot').innerHTML=hot.map((h,i)=>`<div class="hc${i?'':' first'}"><span class="badge">${i?'High demand':'Most requested'}</span><h3>${h[0]}</h3><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="hp2"><b>${h[3]}</b> ${h[4]}</p><a class="btn" href="#contact" data-pack="${h[5]}">Get this</a></div>`).join('');
 const ico={
 reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/>',
