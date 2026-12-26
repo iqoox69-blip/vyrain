@@ -60,7 +60,7 @@ body.playing #play,body.playing #reset{opacity:.5;pointer-events:none}
 .b{max-width:84%;padding:6px 9px 8px;border-radius:9px;font-size:14.5px;line-height:1.42;position:relative;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-top:5px;word-wrap:break-word}
 .b.in{align-self:flex-start;background:#fff;border-start-start-radius:2px}
 .b.out{align-self:flex-end;background:var(--out);border-start-end-radius:2px}
-.b .tx{padding-inline-end:58px}
+.b .tx{padding-inline-end:58px}.b.out .tx{padding-inline-end:74px}.b.nc{padding-bottom:20px}
 .b .meta{position:absolute;inset-inline-end:8px;bottom:4px;font-size:11px;color:#667781;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .b .tk{font-style:normal;color:#8696a0;letter-spacing:-3px;font-size:11px;padding-inline-end:3px}.b .tk.rd{color:#53bdeb}
 .b.pop{animation:pop .22s ease-out}
@@ -73,7 +73,7 @@ body.playing #play,body.playing #reset{opacity:.5;pointer-events:none}
 .mcard .mh{display:flex;align-items:center;gap:7px;padding:9px 11px;font-weight:600;font-size:13.5px;border-bottom:1px solid #e9edef}
 .mcard.ok .mh{background:#e7f8ee;color:#0b6b3a}.mcard.ok .mh svg{width:16px;height:16px;background:#25d366;color:#fff;border-radius:50%;padding:2px}
 .mcard .mr{display:flex;justify-content:space-between;gap:14px;padding:6px 11px;font-size:13px;border-bottom:1px solid #eef0f2}
-.mcard .mr span{color:#667781}.mcard .mr b{font-weight:600;text-align:end}
+.mcard .mr span{color:#667781;flex:none;white-space:nowrap}.mcard .mr b{font-weight:600;text-align:end}
 .mcard .mf{padding:7px 11px;font-size:12px;color:#667781;display:flex;gap:6px;align-items:center}
 .mcard .mf::before{content:"";width:6px;height:6px;border-radius:50%;background:#25d366;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;max-width:92%}
@@ -332,7 +332,7 @@ function nextStep(){const f=S.flow;
 function offer(date){const f=S.flow;let fs=freeSlots(date);if(!fs.length){f.date=null;f.step="day";say(fill(C.closed.includes(pymd(date).getDay())?u.closedDay:u.nothingFree,{d:dayLabel(date)}),dayChips());return}
  if(f.period){const p=fs.filter(t=>f.period==="pm"?+t.slice(0,2)>=16:+t.slice(0,2)<12);if(p.length)fs=p}
  f.date=date;f.step="slot";say(fill(u.freeTimes,{d:dayLabel(date)}),fs.slice(0,6).map(t12))}
-function askName(){const f=S.flow;if(f.name){f.step="confirm";say(u.confirm,[u.confirmB,u.changeB],confirmCard());return}f.step="name";say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}))}
+function askName(){const f=S.flow;if(f.name){f.step="confirm";say("",[u.confirmB,u.changeB],confirmCard());return}f.step="name";say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}))}
 const bname=k=>(bitems.find(x=>x.k===k)||{}).name||"";
 function confirmCard(){const f=S.flow;const r=[[u.cName,f.name],[L.bookNounCap,bname(f.item)],[u.cDate,dayLabel(f.date)],[u.cTime,t12(f.time)]];if(L.with)r.push([L.withL||u.cWith,L.with]);return{title:u.confirm,rows:r}}
 function flowInput(t){const f=S.flow;
@@ -345,7 +345,7 @@ function flowInput(t){const f=S.flow;
   if(d2)f.date=d2;if(!isFree(f.date,tm)){say(fill(u.taken,{d:dayLabel(f.date)}),freeSlots(f.date).slice(0,6).map(t12));return true}f.time=tm;askName();return true}
  if((f.step==="name"||f.step==="slot")&&R("change",t)){f.time=null;f.date=null;f.step="day";say(u.instead,dayChips());return true}
  if(f.step==="name"){if(t.length>50||/[?؟\d]/.test(t)||R("book",t)||R("prices",t)||R("yes",t)||R("no",t)||R("cancel",t)||R("thanks",t)||R("greet",t))return false;const nm=t.replace(u.re.name,"").replace(ENR.name,"").trim();if(!nm||nm.length<2){say(u.typeName);return true}
-  f.name=/[a-z]/i.test(nm)?nm.replace(/(^|\s)(\p{L})/gu,(a,s,c)=>s+c.toUpperCase()):nm;S.name=f.name;f.step="confirm";say(u.confirm,[u.confirmB,u.changeB],confirmCard());return true}
+  f.name=/[a-z]/i.test(nm)?nm.replace(/(^|\s)(\p{L})/gu,(a,s,c)=>s+c.toUpperCase()):nm;S.name=f.name;f.step="confirm";say("",[u.confirmB,u.changeB],confirmCard());return true}
  if(f.step==="confirm"){if(t===u.changeB||R("change",t)||R("no",t)){f.time=null;f.date=null;f.step="day";say(u.instead,dayChips());return true}
   if(t===u.confirmB||R("yes",t)){const it=bitems.find(x=>x.k===f.item);const b={name:f.name,item:bname(f.item),date:f.date,time:f.time,ans:f.ans,lang};b.tag=tagOf(b);
    if(f.moving){f.moving.cancelled=true;f.moving.moved=true}S.bookings.push(b);S.newB=S.bookings.length-1;S.status="booked";
@@ -354,7 +354,7 @@ function flowInput(t){const f=S.flow;
  return false}
 function tagOf(b){for(const r of (C.tag||[])){const a=b.ans[r.q];if(a&&r.idx.includes(a.i))return{label:r.label,cls:r.cls}}return C.tagDefault?{label:C.tagDefault.label,cls:C.tagDefault.cls}:null}
 function repeatStep(){const f=S.flow;if(f.step==="item")return bitems.map(x=>x.name);if(f.step==="q")return L.qualify[f.qi].chips;if(f.step==="day")return dayChips();if(f.step==="slot")return freeSlots(f.date).slice(0,6).map(t12);if(f.step==="confirm")return[u.confirmB,u.changeB];return null}
-function reprompt(){const f=S.flow;if(f.step==="item")say(L.itemQ,bitems.map(x=>x.name));else if(f.step==="q"){const q=L.qualify[f.qi];say(q.q,q.chips)}else if(f.step==="day")say(u.whichDay,dayChips());else if(f.step==="slot")say(fill(u.freeTimes,{d:dayLabel(f.date)}),freeSlots(f.date).slice(0,6).map(t12));else if(f.step==="name")say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}));else say(u.confirm,[u.confirmB,u.changeB],confirmCard())}
+function reprompt(){const f=S.flow;if(f.step==="item")say(L.itemQ,bitems.map(x=>x.name));else if(f.step==="q"){const q=L.qualify[f.qi];say(q.q,q.chips)}else if(f.step==="day")say(u.whichDay,dayChips());else if(f.step==="slot")say(fill(u.freeTimes,{d:dayLabel(f.date)}),freeSlots(f.date).slice(0,6).map(t12));else if(f.step==="name")say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}));else say("",[u.confirmB,u.changeB],confirmCard())}
 function priceCard(){return{title:u.pricesT,rows:items.map(x=>[x.name,x.price])}}
 function earliest(){for(const d of openDays(3)){const fs=freeSlots(d);if(fs.length)return{date:d,time:fs[0]}}return null}
 function script(t){
@@ -411,7 +411,7 @@ function drawStatic(){document.title="VYRAIN | "+L.title;
 function drawAll(){const box=$("msgs");let h=`<div class="day"><span>${esc(u.today)}</span></div><div class="enc">${esc(L.intro)}</div>`;
  const lastBot=S.msgs.length-1;
  S.msgs.forEach((m,i)=>{const me=m.who==="me";const read=me&&S.msgs.slice(i+1).some(x=>x.who==="bot");
-  h+=`<div class="b ${me?"out":"in"}${i>=drawn?" pop":""}">${m.card?cardHTML(m.card):""}${m.text?`<div class="tx">${fmt(m.text)}</div>`:""}<span class="meta">${esc(m.at)}${me?`<i class="tk${read?" rd":""}">✓✓</i>`:""}</span></div>`;
+  h+=`<div class="b ${me?"out":"in"}${i>=drawn?" pop":""}${m.text?"":" nc"}">${m.card?cardHTML(m.card):""}${m.text?`<div class="tx">${fmt(m.text)}</div>`:""}<span class="meta">${esc(m.at)}${me?`<i class="tk${read?" rd":""}">✓✓</i>`:""}</span></div>`;
   if(!me&&m.chips&&m.chips.length)h+=`<div class="chips${i===lastBot?"":" old"}">${m.chips.map(c=>`<button type="button" ${i===lastBot&&!busy?"":"disabled"} data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>`});
  if(!S.msgs.length)h+=`<div class="chips start">${L.starters.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
  if(busy)h+=`<div class="b in typing"><i></i><i></i><i></i></div>`;
