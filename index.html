@@ -135,6 +135,9 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .audit p{color:var(--on2);max-width:62ch;margin-top:6px}
 .packs.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pk .where{font-size:13px;font-weight:500;color:var(--acc2);margin-bottom:-8px}
+.packs.g3 .for{min-height:4.7em}
+@media(max-width:600px){.packs.g3 .for{min-height:0}}
+.add h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .region{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--rule);border-radius:999px;margin-bottom:32px;background:var(--card)}
 .region button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:500 15px inherit;font-family:inherit;cursor:pointer}
 .region button[aria-selected=true]{background:var(--btn);color:var(--btnink)}
@@ -553,7 +556,7 @@ const more=[
 ['AI knowledge assistant','Your staff and customers ask questions, and the assistant answers from your own documents, SOPs and price lists.','From ₹60,000 setup'],
 ['AI content and Reels engine','One video or article becomes Reels scripts, captions and posts for every platform, published after you approve.','From ₹15,000/month'],
 ['Back-office automation','Invoices, payment reminders, reports and data entry run on their own, with alerts when something needs you.','From ₹20,000 per workflow']];
-$('more').innerHTML=more.map(m=>`<div><h3>${m[0]}</h3><p>${m[1]}</p><span class="from">${m[2]}</span><a href="#contact" data-pack="Custom">Ask about this</a></div>`).join('');
+$('more').innerHTML=more.map(m=>`<div><h4>${m[0]}</h4><p>${m[1]}</p><span class="from">${m[2]}</span><a href="#contact" data-pack="Custom">Ask about this</a></div>`).join('');
 
 const steps=[
 ['Audit','We map how enquiries, bookings and payments move today.','A clear plan and quote'],
