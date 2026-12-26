@@ -100,8 +100,8 @@ pre.sum{white-space:pre-wrap;font:14px/1.5 Geist,system-ui,sans-serif;background
 </head>
 <body>
 <div class="top">
-  <a href="/" style="color:inherit;text-decoration:none"><b>VYRAIN</b></a><span>AI front desk demo</span>
-  <label for="ind">Industry</label><select id="ind" aria-label="Pick an industry"><option value="/demo/">Dental clinic · India</option><option value="/demo/real-estate/" selected>Real estate · Dubai</option><option value="/demo/law-firm/">Law firm · USA</option><option value="/demo/med-spa/">Med spa & salon · USA</option><option value="/demo/gym/">Gym · USA</option></select>
+  <a href="../../index.html" style="color:inherit;text-decoration:none"><b>VYRAIN</b></a><span>AI front desk demo</span>
+  <label for="ind">Industry</label><select id="ind" aria-label="Pick an industry"><option value="../index.html">Dental clinic · India</option><option value="../real-estate/index.html" selected>Real estate · Dubai</option><option value="../law-firm/index.html">Law firm · USA</option><option value="../med-spa/index.html">Med spa & salon · USA</option><option value="../gym/index.html">Gym · USA</option></select>
   <div class="grow"></div>
   <button class="ghost" id="reset" type="button">Reset</button>
   <button id="play" type="button">Play sample chat</button>
@@ -146,7 +146,7 @@ const RE={
  greet:/^\s*(hi+|hello|hey|good (morning|evening|afternoon)|salam|marhaba)\b/i,
  hours:/hours|timing|\bopen\b|close|when are you/i,
  prices:/price|cost|how much|fee|rate|charge|plans?\b|membership/i,
- book:/book|appoint|schedule|slot|viewing|visit|consult|trial|try|come in|available|tomorrow|today/i,
+ book:/book|appoint|schedule|slot|viewing|\bview\b|visit|consult|trial|\btry\b|come in|\bsee (it|one|them|the|this)|available|this week|next week|weekend|tomorrow|today/i,
  where:/address|location|where are|directions|map/i,
  human:/human|real person|staff|speak to|talk to|call me|agent|manager/i,
  thanks:/thank|thx|cheers|great, thanks/i,
@@ -213,10 +213,11 @@ function flowInput(t){const f=S.flow;
 function tagOf(b){for(const r of C.tag){if(Object.entries(r.if).every(([k,v])=>v.includes(b.ans[k])))return r}return C.tagDefault||null}
 function repeatStep(){const f=S.flow;if(f.step==="item")return bitems.map(x=>x.name);if(f.step==="q")return C.qualify[f.qi].chips;if(f.step==="day")return dayChips();if(f.step==="slot")return freeSlots(f.date).slice(0,6).map(t12);if(f.step==="confirm")return["Confirm","Change time"];return null}
 function script(t){
+ if(S.flow&&S.flow.step!=="item"&&RE.book.test(t)){const nb=bitemOf(t);if(nb&&nb.k!==S.flow.item){startFlow(t);return}}
  if(S.flow&&!RE.urgent.test(t)&&!RE.human.test(t)&&flowInput(t))return;
  const side=!!S.flow;
  const done=(text,chips)=>{if(side){bot(text+"\n\nShall we continue your booking?",repeatStep()||["Yes"])}else bot(text,chips)};
- if(RE.urgent.test(t)){alertStaff(C.urgent.reason,t,true);S.flow=null;bot(C.urgent.msg,["Talk to staff"]);return}
+ if(RE.urgent.test(t)){alertStaff(C.urgent.reason,t,true);S.flow=null;bot(C.urgent.msg,C.bookChip);return}
  if(RE.human.test(t)){alertStaff("Asked for a person",t,false);S.flow=null;bot(C.humanMsg);return}
  for(const f of faq)if(f.rx.test(t)){if(f.alert)alertStaff(f.alert,t,false);done(f.a,C.bookChip);return}
  const it=itemOf(t);
