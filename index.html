@@ -436,7 +436,7 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
         <p class="status" id="form-status" role="status" aria-live="polite"></p>
         <p class="formnote">We use your details only to respond to your request. <button type="button" class="link-btn" data-open-dialog="privacy">Privacy Policy</button></p>
       </form>
-      <div class="success" id="form-success" tabindex="-1" hidden><h3>Request ready</h3><p id="success-text"></p></div>
+      <div class="success" id="form-success" tabindex="-1" hidden><h3 id="success-title">Request ready</h3><p id="success-text"></p></div>
     </div>
   </div>
 </section>
@@ -627,7 +627,7 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
  body:JSON.stringify({access_key:W3F_KEY,subject:'AI Front Desk request from '+l.company,from_name:'VYRAIN website',replyto:l.email,botcheck:'',
   name:l.name,email:l.email,company:l.company,website:l.website||'-',interested_in:l.package||'Not sure yet',estimated_budget:l.budget||'-',message:l.requirements})})
 .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.success)throw new Error('fail')}))
-.then(()=>{$('form-status').textContent='';$('success-text').textContent='Thanks'+(first?', '+first:'')+'. We’ve got your request and will reply to '+l.email+' within one working day.';done()})
+.then(()=>{$('form-status').textContent='';$('success-text').textContent='Thanks'+(first?', '+first:'')+'. We’ve got your request and will reply to '+l.email+' within one working day.';$('success-title').textContent='Request sent';done()})
 .catch(()=>{$('form-status').textContent='';viaMail()})
 .finally(()=>{clearTimeout(timer);btn.disabled=false;btn.textContent=label});
 });
