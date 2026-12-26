@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VYRAIN | AI Front Desk for Growing Businesses</title>
-<meta name="claude:search" content="Website for VYRAIN, an AI automation agency that builds WhatsApp and voice AI agents for businesses. Visitors see the AI Front Desk offer, priced packages, industry examples, how it works and a contact form. Black and white agency landing page with a live chat demo in a phone.">
-<meta name="description" content="VYRAIN builds an AI Front Desk for your business: WhatsApp and voice AI agents that answer every lead in 60 seconds, book appointments, follow up and send payment links.">
+<meta name="claude:search" content="Website for VYRAIN, an AI automation agency that builds WhatsApp and voice AI agents for businesses. Visitors see the AI Front Desk offer, pricing for India and worldwide clients, industry examples, how it works and a contact form. Black and white agency landing page with a live chat demo in a phone.">
+<meta name="description" content="VYRAIN builds an AI Front Desk for your business: AI agents for calls, WhatsApp and web chat that answer every lead in 60 seconds, book appointments, follow up and collect payments. For businesses in India, the US, UK, Australia and the Gulf.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23050505'/%3E%3Cpath fill='%23fff' d='M24.08 31.99L40.70 63.33L56.52 31.99L51.20 31.99L41.36 51.25L31.23 31.99ZM69.98 31.99L61.43 46.25L55.73 36.41L52.80 42.20L57.64 50.49L57.64 62.21L63.69 62.21L63.69 51.95L75.75 31.99Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,19 +100,6 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .head .lead{margin-top:16px}
 .kicker{font-size:15px;font-weight:500;color:var(--acc2);margin-bottom:12px}
 .dark .kicker{color:#8c9eff}
-/* in demand */
-.hot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.hc{position:relative;border-radius:24px;padding:28px 26px;background:var(--dark);color:#fff;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.hc.first{background:var(--acc)}
-.hc .badge{align-self:flex-start;font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
-.hc h3{font-size:clamp(22px,2.2vw,26px)}
-.hc p{color:rgba(255,255,255,.78);flex:1}
-.hc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
-.hc li{padding-left:20px;position:relative}.hc li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:#fff}
-.hc .hp2{font-size:15px;color:rgba(255,255,255,.78);padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
-.hc .hp2 b{font-size:22px;color:#fff;font-weight:600;margin-right:6px}
-.hc .btn{background:#fff;color:#050505;align-self:flex-start}
-@media(max-width:900px){.hot{grid-template-columns:minmax(0,1fr)}}
 /* jobs */
 .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
 .job{background:var(--bg);padding:28px 26px;display:flex;flex-direction:column;gap:10px}
@@ -146,8 +133,22 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .fine{margin-top:22px;font-size:14px;color:var(--ink2);max-width:80ch}
 .audit{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;border-radius:24px;padding:26px 28px}
 .audit p{color:var(--on2);max-width:62ch;margin-top:6px}
-@media(max-width:1080px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.packs{grid-template-columns:minmax(0,1fr)}}
+.packs.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pk .where{font-size:13px;font-weight:500;color:var(--acc2);margin-bottom:-8px}
+.region{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--rule);border-radius:999px;margin-bottom:32px;background:var(--card)}
+.region button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:500 15px inherit;font-family:inherit;cursor:pointer}
+.region button[aria-selected=true]{background:var(--btn);color:var(--btnink)}
+.fine .link-btn{color:var(--ink)}
+.addons{margin-top:40px}
+.addons h3{margin-bottom:16px}
+.add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:20px;overflow:hidden}
+.add div{background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px}
+.add p{color:var(--ink2);flex:1;font-size:15px}
+.add .from{font-weight:600;font-size:15px}
+.add a{font-size:15px}
+@media(max-width:1080px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.packs.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.add{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.packs,.packs.g3{grid-template-columns:minmax(0,1fr)}}
 /* industries */
 .inds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .inds button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3d3d3d;background:transparent;color:#fff;font:500 15px inherit;font-family:inherit;cursor:pointer}
@@ -159,12 +160,6 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .flow li::before{counter-increment:f;content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
 .pick{margin-top:18px;font-size:15px;color:var(--on2)}.pick b{color:#fff}
 @media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
-/* more */
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.mc{border-radius:20px;padding:24px;background:var(--bg);border:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
-.mc p{color:var(--ink2);flex:1}
-.mc .from{font-weight:600}
-@media(max-width:900px){.more{grid-template-columns:minmax(0,1fr)}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .st{border-top:2px solid var(--ink);padding-top:18px}
@@ -232,18 +227,16 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
   <div class="nav">
     <a class="logo" href="#top" aria-label="VYRAIN home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#050505"/><path fill="#fff" d="M24.08 31.99L40.70 63.33L56.52 31.99L51.20 31.99L41.36 51.25L31.23 31.99ZM69.98 31.99L61.43 46.25L55.73 36.41L52.80 42.20L57.64 50.49L57.64 62.21L63.69 62.21L63.69 51.95L75.75 31.99Z"/></svg>VYRAIN</a>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#in-demand">Most in demand</a>
-      <a href="#global">Global</a>
-      <a href="#front-desk">AI Front Desk</a>
-      <a href="#packages">Packages</a>
+      <a href="#services">What we build</a>
+      <a href="#pricing">Pricing</a>
       <a href="#industries">Industries</a>
       <a href="#process">How it works</a>
       <a href="#faq">FAQ</a>
-      <a class="m-only" href="#contact">Book an audit</a>
+      <a class="m-only" href="#contact">Get a quote</a>
       <a class="m-only" href="https://vyrain-platform.onrender.com/login">Client login</a>
     </nav>
     <a class="login" href="https://vyrain-platform.onrender.com/login">Client login</a>
-    <a class="btn cta-top" href="#contact">Book an audit</a>
+    <a class="btn cta-top" href="#contact">Get a quote</a>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
 </header>
@@ -254,15 +247,15 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
     <div>
       <p class="kicker">AI Front Desk for growing businesses</p>
       <h1>Every lead answered in <em>60 seconds</em>, day or night.</h1>
-      <p class="lead">VYRAIN builds WhatsApp and voice AI agents that reply in English, Hindi or Hinglish, book appointments, follow up and send payment links, then hand the hard cases to your team.</p>
+      <p class="lead">VYRAIN builds AI agents for calls, WhatsApp and web chat that answer customers, book appointments, follow up and collect payments, then hand the hard cases to your team. For businesses in India, the US, UK, Australia and the Gulf.</p>
       <div class="cta">
         <a class="btn b1" href="#contact">Get your AI Front Desk</a>
-        <a class="btn b2" href="#packages">See packages and prices</a>
+        <a class="btn b2" href="#pricing">See pricing</a>
       </div>
       <div class="facts">
-        <div><b>24/7</b><span>WhatsApp and phone</span></div>
-        <div><b>3</b><span>languages: English, Hindi, Hinglish</span></div>
-        <div><b>₹25,000</b><span>starting setup</span></div>
+        <div><b>24/7</b><span>calls, WhatsApp and web chat</span></div>
+        <div><b>60 sec</b><span>first reply to every lead</span></div>
+        <div><b>~2 weeks</b><span>from audit to go-live</span></div>
       </div>
     </div>
     <div>
@@ -293,33 +286,11 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
 
 <div class="tools">Works with <b>WhatsApp Business API</b><b>Phone numbers</b><b>Google Sheets</b><b>CRMs</b><b>Calendars</b><b>Razorpay</b><b>Email</b><b>Your website</b></div>
 
-<section class="band" id="in-demand">
+<section class="band alt" id="services">
   <div class="wrap">
-    <div class="head">
-      <p class="kicker">Most in demand</p>
-      <h2>The three automations businesses ask us for first.</h2>
-      <p class="lead">Each one starts working within days and pays for itself by catching enquiries you would otherwise miss.</p>
-    </div>
-    <div class="hot" id="hot"></div>
-  </div>
-</section>
-
-<section class="band" id="global">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">For clients worldwide</p>
-      <h2>AI agents for US, UK and Gulf businesses, priced in USD.</h2>
-      <p class="lead">Done for you and connected to the software you already use, so every call and lead gets an answer, day or night.</p>
-    </div>
-    <div class="hot" id="glob"></div>
-  </div>
-</section>
-
-<section class="band alt" id="front-desk">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">What the AI Front Desk does</p>
-      <h2>One AI agent on WhatsApp and the phone, doing the work your front desk repeats all day.</h2>
+    <div class="head" id="front-desk">
+      <p class="kicker">What we build</p>
+      <h2>One AI agent on calls, WhatsApp and web chat, doing the work your front desk repeats all day.</h2>
       <p class="lead">It follows rules you set, learns your prices and services, and passes a chat to your team whenever a person should take over.</p>
     </div>
     <div class="jobs" id="jobs"></div>
@@ -354,18 +325,33 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
   </div>
 </section>
 
-<section class="band" id="packages">
+<section class="band" id="pricing">
   <div class="wrap">
+    <span id="packages"></span><span id="global"></span>
     <div class="head">
-      <p class="kicker">Packages</p>
+      <p class="kicker">Pricing</p>
       <h2>Clear prices. Pick where you start, add more later.</h2>
-      <p class="lead">Every package includes setup, testing, training for your team and a monthly care plan with monitoring and fixes.</p>
+      <p class="lead">Every plan includes setup, testing, training for your team and a monthly care plan with monitoring and fixes.</p>
     </div>
-    <div class="packs" id="packs"></div>
-    <p class="fine">Prices are for businesses in India and exclude GST. WhatsApp message charges from Meta and phone call minutes are billed at cost, separately, so you always see what you use. Outside India? Ask us for USD pricing.</p>
-    <div class="audit">
-      <div><h3>Not sure where to start? Book a 1-week automation audit.</h3><p>We map how leads, bookings and payments move through your business and hand you a plan with the expected time saved. ₹5,000, adjusted against your build if you go ahead.</p></div>
-      <a class="btn b1" href="#contact" data-pack="Automation audit">Book an audit</a>
+    <div class="region" role="tablist" aria-label="Pricing region">
+      <button role="tab" id="tab-in" aria-controls="price-in" aria-selected="true">India · ₹</button>
+      <button role="tab" id="tab-ww" aria-controls="price-ww" aria-selected="false" tabindex="-1">Worldwide · USD</button>
+    </div>
+    <div role="tabpanel" id="price-in" aria-labelledby="tab-in">
+      <div class="packs" id="packs"></div>
+      <p class="fine">Prices exclude GST. WhatsApp message charges from Meta and phone call minutes are billed at cost, separately, so you always see what you use. Outside India? <button type="button" class="link-btn" data-region="ww">See worldwide pricing</button>.</p>
+      <div class="audit">
+        <div><h3>Not sure where to start? Book a 1-week automation audit.</h3><p>We map how leads, bookings and payments move through your business and hand you a plan with the expected time saved. ₹5,000, adjusted against your build if you go ahead.</p></div>
+        <a class="btn b1" href="#contact" data-pack="Automation audit">Book an audit</a>
+      </div>
+      <div class="addons">
+        <h3>Once the front desk runs, automate the rest</h3>
+        <div class="add" id="more"></div>
+      </div>
+    </div>
+    <div role="tabpanel" id="price-ww" aria-labelledby="tab-ww" hidden>
+      <div class="packs g3" id="glob"></div>
+      <p class="fine">Prices in USD, excluding local taxes. Phone minutes and messaging fees are billed at cost, separately. Custom agents and back-office automation are quoted in USD per project. In India? <button type="button" class="link-btn" data-region="in">See India pricing</button>.</p>
     </div>
   </div>
 </section>
@@ -379,16 +365,6 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
     </div>
     <div class="inds" role="tablist" id="inds"></div>
     <div class="panel" role="tabpanel" id="panel"></div>
-  </div>
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Also from VYRAIN</p>
-      <h2>Once the front desk runs, automate the rest.</h2>
-    </div>
-    <div class="more" id="more"></div>
   </div>
 </section>
 
@@ -436,14 +412,18 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
           <div class="field full"><label for="f-package">Interested in <span class="opt">Optional</span></label>
             <select class="input" id="f-package" name="package">
               <option value="">Not sure yet</option>
-              <option>Automation audit</option>
-              <option>Starter</option>
-              <option>Growth</option>
-              <option>Pro</option>
-              <option>Custom</option>
-              <option>AI Receptionist</option>
-              <option>Law Firm Intake Agent</option>
-              <option>Real Estate Lead Qualifier</option>
+              <optgroup label="India">
+                <option>Automation audit</option>
+                <option>Starter</option>
+                <option>Growth</option>
+                <option>Pro</option>
+                <option>Custom</option>
+              </optgroup>
+              <optgroup label="Worldwide">
+                <option>AI Receptionist</option>
+                <option>Law Firm Intake Agent</option>
+                <option>Real Estate Lead Qualifier</option>
+              </optgroup>
             </select></div>
           <div class="field full"><label for="f-requirements">What should the AI handle?</label><textarea class="input" id="f-requirements" name="requirements" rows="5" maxlength="3000" required placeholder="How do customers reach you today, and which questions or tasks take up your team's time?" aria-describedby="f-requirements-error"></textarea><p class="err" id="f-requirements-error" hidden></p></div>
           <div class="field full"><label for="f-budget">Estimated budget <span class="opt">Optional</span></label><input class="input" id="f-budget" name="budget" type="text" maxlength="100" placeholder="An approximate amount or range"></div>
@@ -462,7 +442,7 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
 <footer>
   <div class="foot">
     <div><a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true" width="28" height="28"><circle cx="50" cy="50" r="50" fill="#050505"/><path fill="#fff" d="M24.08 31.99L40.70 63.33L56.52 31.99L51.20 31.99L41.36 51.25L31.23 31.99ZM69.98 31.99L61.43 46.25L55.73 36.41L52.80 42.20L57.64 50.49L57.64 62.21L63.69 62.21L63.69 51.95L75.75 31.99Z"/></svg>VYRAIN</a><p style="margin-top:10px">AI Front Desk and business automation.</p><p style="margin-top:6px"><a href="mailto:vyrain.co@gmail.com">vyrain.co@gmail.com</a></p></div>
-    <nav aria-label="Footer"><a href="#front-desk">AI Front Desk</a><a href="#packages">Packages</a><a href="#industries">Industries</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="https://vyrain-platform.onrender.com/login">Client login</a></nav>
+    <nav aria-label="Footer"><a href="#services">What we build</a><a href="#pricing">Pricing</a><a href="#industries">Industries</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="https://vyrain-platform.onrender.com/login">Client login</a></nav>
     <div><p>© <span id="year">2026</span> VYRAIN. All rights reserved.</p><p style="margin-top:6px"><button type="button" class="link-btn" data-open-dialog="privacy">Privacy Policy</button> · <button type="button" class="link-btn" data-open-dialog="terms">Terms of Use</button></p></div>
   </div>
 </footer>
@@ -523,16 +503,11 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const hot=[
-['WhatsApp AI Sales & Support Agent','Replies to every WhatsApp enquiry in seconds, answers questions, books and collects payment.',['English, Hindi and Hinglish','Booking and payment links in chat','Hands over to your team'],'₹25,000','setup + from ₹5,000/month','Starter'],
-['AI Voice Receptionist','Answers your calls when the line is busy or the office is closed, then books visits and qualifies callers.',['Hindi and English calls','Books appointments','Missed-call follow-up on WhatsApp'],'₹1,00,000','setup, in Pro','Pro'],
-['Speed-to-Lead System','Pulls leads from ads, forms and DMs into one place, replies in 60 seconds and follows up until they answer.',['Leads from ads, forms and DMs','CRM update and hot-lead alerts','Automatic follow-up sequences'],'₹50,000','setup, in Growth','Growth']];
-$('hot').innerHTML=hot.map((h,i)=>`<div class="hc${i?'':' first'}"><span class="badge">${i?'High demand':'Most requested'}</span><h3>${h[0]}</h3><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="hp2"><b>${h[3]}</b> ${h[4]}</p><a class="btn" href="#contact" data-pack="${h[5]}">Get this</a></div>`).join('');
 const glob=[
-['AI Receptionist','Answers every call 24/7, books jobs and appointments into your scheduling software, and texts back callers you missed.',['Home services and dental clinics','Books into your calendar or CRM','After-hours and overflow calls'],'$1,500','setup + from $300/month','AI Receptionist','USA · UK · Australia'],
-['Law Firm Intake Agent','Answers calls, chats and web forms day and night, collects case details and books the consultation.',['Personal injury, immigration and family law','Intake questions you approve','Books consultations and alerts your team'],'$3,000','setup + from $500/month','Law Firm Intake Agent','USA · UK'],
-['Real Estate Lead Qualifier','Replies to portal and ad leads on WhatsApp and phone within a minute, checks budget and timeline, and books viewings.',['English, Arabic, Hindi and Urdu','Leads straight into your CRM','Hot-lead alerts for your agents'],'$2,000','setup + from $500/month','Real Estate Lead Qualifier','UAE · Saudi Arabia']];
-$('glob').innerHTML=glob.map((h,i)=>`<div class="hc${i?'':' first'}"><span class="badge">${h[6]}</span><h3>${h[0]}</h3><p>${h[1]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="hp2"><b>${h[3]}</b> ${h[4]}</p><a class="btn" href="#contact" data-pack="${h[5]}">Get this</a></div>`).join('');
+['AI Receptionist','Answers every call 24/7, books jobs and appointments into your scheduling software, and texts back callers you missed.',['Home services and dental clinics','Books into your calendar or CRM','After-hours and overflow calls'],'$1,500','from $300/month','AI Receptionist','USA · UK · Australia'],
+['Law Firm Intake Agent','Answers calls, chats and web forms day and night, collects case details and books the consultation.',['Personal injury, immigration and family law','Intake questions you approve','Books consultations and alerts your team'],'$3,000','from $500/month','Law Firm Intake Agent','USA · UK'],
+['Real Estate Lead Qualifier','Replies to portal and ad leads on WhatsApp and phone within a minute, checks budget and timeline, and books viewings.',['English, Arabic, Hindi and Urdu','Leads straight into your CRM','Hot-lead alerts for your agents'],'$2,000','from $500/month','Real Estate Lead Qualifier','UAE · Saudi Arabia']];
+$('glob').innerHTML=glob.map(h=>`<div class="pk"><p class="where">${h[6]}</p><h3>${h[0]}</h3><p class="for">${h[1]}</p><div class="price">${h[3]} <small>setup</small></div><p class="mo">${h[4]}</p><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn b2" href="#contact" data-pack="${h[5]}">Choose ${h[0]}</a></div>`).join('');
 const ico={
 reply:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>',
 cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/>',
@@ -541,7 +516,7 @@ fol:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-
 pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/>',
 crm:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2"/>'};
 const jobs=[
-['reply','Replies in under 60 seconds','Answers questions about your services, prices, timings and location on WhatsApp, in English, Hindi or Hinglish.'],
+['reply','Replies in under 60 seconds','Answers questions about your services, prices, timings and location in your customers’ language, including English, Hindi, Hinglish and Arabic.'],
 ['cal','Books appointments','Shows real free slots from your calendar, books the one the customer picks and sends reminders.'],
 ['phone','Answers calls','A voice agent picks up when your line is busy or closed, answers questions and books visits.'],
 ['fol','Follows up every lead','Sends polite follow-ups to people who went quiet, so no enquiry depends on someone remembering.'],
@@ -550,16 +525,17 @@ const jobs=[
 $('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[j[0]]}</svg></div><h3>${j[1]}</h3><p>${j[2]}</p></div>`).join('');
 
 const packs=[
-['Starter','Your first AI agent on WhatsApp','₹25,000','₹5,000/month',['WhatsApp AI agent for FAQs and enquiries','English, Hindi and Hinglish','Hand-over to your team','Leads saved to a Google Sheet','Monthly care plan'],0],
-['Growth','Never miss or forget a lead','₹50,000','₹10,000/month',['Everything in Starter','Appointment booking with reminders','Payment links in chat','Follow-up sequences','CRM connection and hot-lead alerts'],1],
-['Pro','WhatsApp and phone, covered 24/7','₹1,00,000','₹15,000/month + call minutes',['Everything in Growth','AI voice agent for calls','Missed-call follow-up on WhatsApp','Weekly performance report','Priority support'],0],
+['Starter','WhatsApp AI Sales & Support Agent','₹25,000','₹5,000/month',['WhatsApp AI agent for FAQs and enquiries','English, Hindi and Hinglish','Hand-over to your team','Leads saved to a Google Sheet','Monthly care plan'],0],
+['Growth','Speed-to-Lead System: never miss a lead','₹50,000','₹10,000/month',['Everything in Starter','Appointment booking with reminders','Payment links in chat','Follow-up sequences','CRM connection and hot-lead alerts'],1],
+['Pro','AI Voice Receptionist plus WhatsApp, 24/7','₹1,00,000','₹15,000/month + call minutes',['Everything in Growth','AI voice agent for calls','Missed-call follow-up on WhatsApp','Weekly performance report','Priority support'],0],
 ['Custom','Agents built around your systems','From ₹60,000','Quoted per project',['Custom AI agents and integrations','Knowledge assistant on your documents','Back-office automation','For India and international teams'],0]];
 $('packs').innerHTML=packs.map(p=>`<div class="pk${p[5]?' top':''}">${p[5]?'<span class="tag">Most popular</span>':''}<h3>${p[0]}</h3><p class="for">${p[1]}</p><div class="price">${p[2]} <small>setup</small></div><p class="mo">${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[5]?'acc':'b2'}" href="#contact" data-pack="${p[0]}">Choose ${p[0]}</a></div>`).join('');
 
 const inds=[
-['Clinics','Clinics and diagnostic centres','Patients message at night and call during OPD rush. The agent books, reminds and collects advances so fewer slots go empty.',['Patient asks for a slot on WhatsApp','Agent shows free times and books','Advance collected with a payment link','Reminder sent the day before'],'Growth or Pro'],
+['Clinics','Clinics and diagnostic centres','Patients message at night and call during OPD rush. The agent books, reminds and collects advances so fewer slots go empty.',['Patient asks for a slot on WhatsApp','Agent shows free times and books','Advance collected with a payment link','Reminder sent the day before'],'Growth or Pro in India, AI Receptionist worldwide'],
 ['Coaching','Coaching institutes and schools','Parents ask the same questions about fees, batches and demo classes, mostly after office hours.',['Parent enquires about a course','Agent shares batches and fees','Demo class booked in the calendar','Follow-up until admission or no'],'Growth'],
-['Real estate','Real estate brokers and builders','Leads from ads go cold within hours. The agent qualifies budget and location and books site visits.',['Lead arrives from an ad form','Agent replies and asks budget, area, timeline','Site visit booked with the right agent','Hot leads alerted to your sales team'],'Pro'],
+['Real estate','Real estate brokers and builders','Leads from ads go cold within hours. The agent qualifies budget and location and books site visits.',['Lead arrives from an ad form','Agent replies and asks budget, area, timeline','Site visit booked with the right agent','Hot leads alerted to your sales team'],'Pro in India, Real Estate Lead Qualifier in the Gulf'],
+['Law firms','Law firms','Callers who reach voicemail ring the next firm. The agent answers day and night, collects case details and books the consultation.',['Caller or web visitor asks for help','Agent asks the intake questions you approve','Consultation booked in your calendar','Your team alerted with the case summary'],'Law Firm Intake Agent'],
 ['D2C and retail','D2C brands and online stores','Order status, returns and product questions flood WhatsApp and Instagram DMs.',['Customer asks where their order is','Agent looks up the order and replies','Return or exchange started by the rules','Complex cases handed to your team'],'Growth or Custom'],
 ['Salons and hotels','Salons, spas and hotels','Bookings come by call and WhatsApp, and no-shows cost money.',['Customer asks for a booking','Agent books and takes an advance','Reminder before the visit','Review request after the visit'],'Starter or Growth']];
 let cur=0;
@@ -577,7 +553,7 @@ const more=[
 ['AI knowledge assistant','Your staff and customers ask questions, and the assistant answers from your own documents, SOPs and price lists.','From ₹60,000 setup'],
 ['AI content and Reels engine','One video or article becomes Reels scripts, captions and posts for every platform, published after you approve.','From ₹15,000/month'],
 ['Back-office automation','Invoices, payment reminders, reports and data entry run on their own, with alerts when something needs you.','From ₹20,000 per workflow']];
-$('more').innerHTML=more.map(m=>`<div class="mc"><h3>${m[0]}</h3><p>${m[1]}</p><span class="from">${m[2]}</span><a href="#contact" data-pack="Custom">Ask about this</a></div>`).join('');
+$('more').innerHTML=more.map(m=>`<div><h3>${m[0]}</h3><p>${m[1]}</p><span class="from">${m[2]}</span><a href="#contact" data-pack="Custom">Ask about this</a></div>`).join('');
 
 const steps=[
 ['Audit','We map how enquiries, bookings and payments move today.','A clear plan and quote'],
@@ -588,13 +564,23 @@ $('steps').innerHTML=steps.map((s,i)=>`<div class="st"><p class="n">Step ${i+1}<
 
 const faqs=[
 ['Will it work on my existing WhatsApp number?','We set it up on the official WhatsApp Business API. You can move your current number or use a new one, and we explain the trade-offs during the audit.'],
-['Which languages does the agent speak?','English, Hindi and Hinglish on chat and calls. We can add other Indian languages for Custom projects.'],
-['What do WhatsApp messages and calls cost?','Meta charges per message and phone providers charge per minute. We bill these at cost, separately from our fee, and show you the usage every month.'],
+['Which languages does the agent speak?','English, Hindi and Hinglish in India, and English, Arabic, Hindi and Urdu for Gulf clients, on chat and calls. We can add other languages for Custom projects.'],
+['What do messages and calls cost?','Meta charges per WhatsApp message and phone providers charge per minute. We bill these at cost, separately from our fee, and show you the usage every month.'],
 ['What happens when the AI cannot answer?','It hands the conversation to your team with the full chat attached, and you can set topics it must always pass to a person.'],
 ['How long does it take to go live?','Starter and Growth usually go live in one to two weeks after the audit. Pro and Custom depend on your systems, and we give you a date before work starts.'],
 ['How do you handle our customer data?','We request only the access each automation needs, keep credentials secure and show you how data moves before anything goes live.'],
-['Do you work with businesses outside India?','Yes. We build the same agents for international teams and quote in USD.']];
+['Do you work with businesses outside India?','Yes. We build agents for businesses in the US, UK, Australia and the Gulf, priced in USD. Pick Worldwide under Pricing to see them.']];
 $('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* pricing region */
+const tabs={in:$('tab-in'),ww:$('tab-ww')},panes={in:$('price-in'),ww:$('price-ww')};
+function region(r,focus){for(const k in tabs){const on=k===r;tabs[k].setAttribute('aria-selected',on);tabs[k].tabIndex=on?0:-1;panes[k].hidden=!on}if(focus)tabs[r].focus()}
+let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+region(/^Asia\/(Kolkata|Calcutta)$/.test(tz)||location.hash==='#packages'?'in':'ww');
+if(location.hash==='#global')region('ww');
+tabs.in.addEventListener('click',()=>region('in'));tabs.ww.addEventListener('click',()=>region('ww'));
+document.querySelector('.region').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){region(tabs.in.getAttribute('aria-selected')==='true'?'ww':'in',true)}});
+document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{region(b.dataset.region,true)}));
 
 /* menu */
 const menu=$('menu'),links=$('links');
