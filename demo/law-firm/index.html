@@ -156,7 +156,7 @@ const $=id=>document.getElementById(id);
 const C=window.CFG;
 const U={
 en:{kicker:"AI front desk demo",back:"← All demos",reset:"Reset",play:"Play sample chat",ph:"Type a message…",online:"online",typing:"typing…",backChat:"Back to chat",copy:"Copy",copied:"Copied",built:"Built by VYRAIN · vyrain.onrender.com",
- today:"Today",tomorrow:"Tomorrow",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],am:"AM",pm:"PM",
+ today:"Today",tomorrow:"Tomorrow",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],am:"AM",pm:"PM",sec:"s",
  whichDay:"Which day suits you?",nothingFree:"*{d}* has nothing free. Please pick another day:",freeTimes:"Free times on *{d}*:",held:"*{d}, {t}* is held for you. What's your full name?",typeName:"Please type your full name.",
  confirm:"Please confirm:",confirmB:"Confirm",changeB:"Change time",taken:"That time is taken. These are free on *{d}*:",instead:"Sure, which day suits you instead?",cont:"Shall we continue your booking?",yesB:"Yes",
  welcome:"You're welcome! Message here any time.",noProb:"No problem. I'm here if you need anything else.",hoursMsg:"We're open *{h}*.\nYou can message here any time, I reply 24/7.",whereMsg:"We're at *{a}*.",
@@ -169,7 +169,7 @@ en:{kicker:"AI front desk demo",back:"← All demos",reset:"Reset",play:"Play sa
   today:/\btoday\b|\btonight\b/i,tomorrow:/\btomorrow\b/i,days:[/\bsun(day)?\b/i,/\bmon(day)?\b/i,/\btue(s|sday)?\b/i,/\bwed(nesday)?\b/i,/\bthu(rs|rsday)?\b/i,/\bfri(day)?\b/i,/\bsat(urday)?\b/i],
   name:/^(my name is|name is|i am|i'm|it's)\s*/i}},
 es:{kicker:"Demo de recepción con IA",back:"← Todas las demos",reset:"Reiniciar",play:"Ver chat de ejemplo",ph:"Escribe un mensaje…",online:"en línea",typing:"escribiendo…",backChat:"Volver al chat",copy:"Copiar",copied:"Copiado",built:"Creado por VYRAIN · vyrain.onrender.com",
- today:"Hoy",tomorrow:"Mañana",wd:["dom","lun","mar","mié","jue","vie","sáb"],mo:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],am:"AM",pm:"PM",
+ today:"Hoy",tomorrow:"Mañana",wd:["dom","lun","mar","mié","jue","vie","sáb"],mo:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],am:"AM",pm:"PM",sec:"s",
  whichDay:"¿Qué día te viene bien?",nothingFree:"No quedan horarios libres para *{d}*. Elige otro día, por favor:",freeTimes:"Horarios libres para *{d}*:",held:"Aparté *{d}, {t}* para ti. ¿Cuál es tu nombre completo?",typeName:"Escribe tu nombre completo, por favor.",
  confirm:"Confirma, por favor:",confirmB:"Confirmar",changeB:"Cambiar hora",taken:"Esa hora ya está ocupada. Estas están libres para *{d}*:",instead:"Claro, ¿qué otro día te viene bien?",cont:"¿Seguimos con tu reserva?",yesB:"Sí",
  welcome:"¡De nada! Escríbenos cuando quieras.",noProb:"Sin problema. Aquí estoy si necesitas algo más.",hoursMsg:"Abrimos *{h}*.\nPuedes escribir aquí a cualquier hora, respondo 24/7.",whereMsg:"Estamos en *{a}*.",
@@ -182,7 +182,7 @@ es:{kicker:"Demo de recepción con IA",back:"← Todas las demos",reset:"Reinici
   today:/\bhoy\b|esta noche/i,tomorrow:/\bma[ñn]ana\b/i,days:[/domingo/i,/lunes/i,/martes/i,/mi[eé]rcoles/i,/jueves/i,/viernes/i,/s[aá]bado/i],
   name:/^(me llamo|mi nombre es|soy)\s*/i}},
 ar:{kicker:"عرض تجريبي لمساعد ذكي",back:"→ كل العروض",reset:"إعادة",play:"شغّل محادثة تجريبية",ph:"اكتب رسالة…",online:"متصل",typing:"يكتب…",backChat:"رجوع للمحادثة",copy:"نسخ",copied:"تم النسخ",built:"من تطوير VYRAIN · vyrain.onrender.com",
- today:"اليوم",tomorrow:"غداً",wd:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],mo:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],am:"ص",pm:"م",
+ today:"اليوم",tomorrow:"غداً",wd:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],mo:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],am:"ص",pm:"م",sec:"ث",
  whichDay:"أي يوم يناسبك؟",nothingFree:"لا توجد مواعيد متاحة: *{d}*. اختر يوماً آخر من فضلك:",freeTimes:"المواعيد المتاحة: *{d}*",held:"حجزت لك *{d}، {t}*. ما اسمك الكامل؟",typeName:"اكتب اسمك الكامل من فضلك.",
  confirm:"يرجى التأكيد:",confirmB:"تأكيد",changeB:"تغيير الموعد",taken:"هذا الموعد محجوز. المواعيد المتاحة: *{d}*",instead:"أكيد، أي يوم آخر يناسبك؟",cont:"هل نكمل الحجز؟",yesB:"نعم",
  welcome:"العفو! راسلنا في أي وقت.",noProb:"لا مشكلة. أنا هنا إذا احتجت أي شيء.",hoursMsg:"نعمل *{h}*.\nيمكنك المراسلة هنا في أي وقت، أرد على مدار الساعة.",whereMsg:"مكتبنا في *{a}*.",
@@ -293,7 +293,7 @@ function drawAll(){const box=$("msgs");box.textContent="";const d=document.creat
   if(m.chips&&m.chips.length)box.append(chipRow(m.chips,i===S.msgs.length-1))});
  if(!S.msgs.length)box.append(chipRow(L.starters,true));
  box.scrollTop=box.scrollHeight;drawDash()}
-function drawDash(){const avg=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" s":"–";
+function drawDash(){const avg=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" "+u.sec:"–";
  $("stats").innerHTML=[[S.chats,L.stMsgs],[avg,u.stAvg],[S.bookings.length,L.bookPlural],[S.alerts.length,u.stTeam]].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
  const bk=$("bookings");bk.textContent="";if(!S.bookings.length)bk.innerHTML='<p class="empty">'+esc(u.emptyBook)+'</p>';
  S.bookings.forEach(b=>{const r=document.createElement("div");r.className="row";r.innerHTML='<div class="who"><b></b><span></span></div>';r.querySelector("b").textContent=b.name;
