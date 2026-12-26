@@ -3,57 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRAIN | Try a live AI front desk demo</title>
-<meta name="description" content="Pick an industry and chat with a sample VYRAIN AI front desk: dental clinic, real estate, law firm, med spa and salon, or gym.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>VYRAIN | Live AI front desk demos</title>
+<meta name="description" content="Chat with a sample VYRAIN AI front desk for a dental clinic, real estate agency, law firm, med spa or gym, in English, Spanish, Arabic or Hindi.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#050505);--card:light-dark(#fff,#121212);--ink:light-dark(#050505,#f5f5f5);--ink2:light-dark(#555,#a8a8a8);--rule:light-dark(#e2e2e2,#262626);--acc:light-dark(#3d5afe,#8c9eff)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#070707);--card:light-dark(#fff,#121212);--ink:light-dark(#0a0a0a,#f4f4f4);--ink2:light-dark(#5b5b5b,#a3a3a3);--ink3:light-dark(#8a8a8a,#777);--rule:light-dark(#e6e6e3,#232323);--acc:light-dark(#3d5afe,#8c9eff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.top{background:#050505;color:#fff;display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans Arabic","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:3;background:#050505;color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);min-height:60px}
 .top a{color:#fff;text-decoration:none}
-.top b{font-weight:700;letter-spacing:.06em}
-.top .grow{flex:1}
-.top .home{border:1px solid #444;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
-main{max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px) 64px}
-.kicker{color:var(--acc);font-weight:500;font-size:15px;margin:0 0 10px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600;max-width:20ch}
-.lead{color:var(--ink2);font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin:16px 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:24px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s;min-height:220px}
-.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.brand{font-weight:700;letter-spacing:.08em;font-size:15px}
+.grow{flex:1}
+.home{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #333;border-radius:999px;font-size:14px}
+.home:hover{background:#1a1a1a}
+main{max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,76px) max(4vw,14px) 64px}
+.kick{color:var(--acc);font-weight:500;font-size:14px;margin:0 0 12px;display:inline-flex;align-items:center;gap:8px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.03;letter-spacing:-.03em;margin:0;font-weight:600;max-width:17ch}
+.lead{color:var(--ink2);font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:18px 0 0}
+.langs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 38px;font-size:14px;color:var(--ink2)}
+.langs b{font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:24px;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35);border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
 .card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.where{font-size:13px;font-weight:500;color:var(--acc)}
-.card h2{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
-.card p{margin:0;color:var(--ink2);font-size:15px;flex:1}
-.biz{font-size:14px;color:var(--ink2)}
-.go{font-weight:600;font-size:15px}
-.fine{margin-top:28px;font-size:14px;color:var(--ink2);max-width:80ch}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.ico svg{width:26px;height:26px}
+.where{font-size:13px;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:4px 11px}
+.card h2{font-size:23px;line-height:1.2;margin:0;letter-spacing:-.015em;font-weight:600}
+.val{margin:6px 0 16px;color:var(--ink2);font-size:15.5px}
+ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--c)}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.biz{font-size:13px;color:var(--ink3)}
+.go{font-weight:600;font-size:15px;white-space:nowrap}
+.card:hover .go span{display:inline-block;transform:translateX(3px);transition:transform .18s}
+.how{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{border-top:1px solid var(--rule);padding-top:18px}
+.how b{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:6px}
+.how h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.how p{margin:0;color:var(--ink2);font-size:15px}
+.fine{margin-top:40px;font-size:14px;color:var(--ink3);max-width:80ch}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card,.card .go span{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="top"><a href="../index.html"><b>VYRAIN</b></a><div class="grow"></div><a class="home" href="../index.html">Back to site</a></div>
+<header class="top"><a class="brand" href="../index.html">VYRAIN</a><div class="grow"></div><a class="home" href="../index.html">Back to site</a></header>
 <main>
-  <p class="kicker">Live demo</p>
-  <h1>Pick your industry and chat with the AI front desk.</h1>
-  <p class="lead">Type like a customer would. Next to the chat you'll see what the business sees: bookings, qualified leads and anything handed to the team.</p>
-  <div class="grid" id="grid"></div>
-  <p class="fine">Every demo uses a sample business with example prices. Nothing you type is sent anywhere or saved by us.</p>
+ <p class="kick"><i></i>Live demo</p>
+ <h1>See the AI front desk at work in your industry.</h1>
+ <p class="lead">Pick a business and chat like a customer on WhatsApp. Next to the chat you see what the owner sees: bookings, qualified leads and anything handed to the team.</p>
+ <div class="langs"><span>Every demo speaks</span><b>English</b><b>Español</b><b lang="ar">العربية</b><b lang="hi">हिन्दी</b><span>and answers in the visitor's language.</span></div>
+ <div class="grid"><a class="card" href="dental/index.html" style="--c:#0f766e"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.6-1.4-3.4-2-5-1.5C4.6 4.7 4 7.4 4.6 10c.5 2.3 1.2 4.4 1.7 6.8.4 2 .9 3.7 2.1 3.7 1.6 0 1.4-5 3.6-5s2 5 3.6 5c1.2 0 1.7-1.7 2.1-3.7.5-2.4 1.2-4.5 1.7-6.8.6-2.6 0-5.3-2.4-6-1.6-.5-3.4.1-5 1.5z"/></svg></span><span class="where">Mumbai, India</span></div><h2>Dental clinic</h2><p class="val">Answers patients 24/7 and fills the doctor&#x27;s calendar.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Timings and fees answered instantly</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Check-ups booked into open slots</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Patients in pain flagged to staff at once</span></li></ul><div class="cf"><span class="biz">Sample: Sunrise Dental Care</span><span class="go">Open demo <span aria-hidden="true">→</span></span></div></a><a class="card" href="real-estate/index.html" style="--c:#b45309"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg></span><span class="where">Dubai, UAE</span></div><h2>Real estate</h2><p class="val">Qualifies every portal lead before an agent picks up the phone.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Budget, purpose and timeline captured</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Property viewings booked with an agent</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hot leads marked for a fast call back</span></li></ul><div class="cf"><span class="biz">Sample: Palm Crest Properties</span><span class="go">Open demo <span aria-hidden="true">→</span></span></div></a><a class="card" href="law-firm/index.html" style="--c:#1e3a8a"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0zM12 3l-1 4h2z"/></svg></span><span class="where">Boston, USA</span></div><h2>Law firm</h2><p class="val">Handles new-client intake day and night.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Case details collected in a few questions</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Consultations booked by phone</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Urgent matters flagged for an attorney</span></li></ul><div class="cf"><span class="biz">Sample: Harbor &amp; Lane Law</span><span class="go">Open demo <span aria-hidden="true">→</span></span></div></a><a class="card" href="med-spa/index.html" style="--c:#be185d"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="where">Los Angeles, USA</span></div><h2>Med spa &amp; salon</h2><p class="val">Books treatments and keeps clients safe.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Treatment prices on request</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Appointments booked in seconds</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Any reaction sent straight to the nurse</span></li></ul><div class="cf"><span class="biz">Sample: Glow Studio</span><span class="go">Open demo <span aria-hidden="true">→</span></span></div></a><a class="card" href="gym/index.html" style="--c:#c2410c"><div class="ch"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="where">Austin, USA</span></div><h2>Gym</h2><p class="val">Turns membership questions into trial classes.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Plans and prices answered</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Free trial classes booked with each goal</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Freeze and contract questions handled</span></li></ul><div class="cf"><span class="biz">Sample: IronPeak Fitness</span><span class="go">Open demo <span aria-hidden="true">→</span></span></div></a></div>
+ <section class="how" aria-label="How the demo works">
+  <div><b>1</b><h3>Chat like a customer</h3><p>Ask prices, book a slot or try a tricky question. Or press Watch a sample chat.</p></div>
+  <div><b>2</b><h3>Watch the business view</h3><p>Bookings, lead details and team alerts appear the moment the chat creates them.</p></div>
+  <div><b>3</b><h3>Switch the language</h3><p>Pick a language at the top, or just type in it. The assistant follows.</p></div>
+ </section>
+ <p class="fine">Every demo uses a sample business with example prices and runs on a fixed script in your browser. Nothing you type is sent anywhere or saved by us.</p>
 </main>
-<script>
-{
-const demos=[
- ["dental","Dental clinic","India","Sunrise Dental Care","Answers timings and fees in English, Hindi or Hinglish, books check-ups and flags patients in pain."],
- ["real-estate","Real estate","Dubai","Palm Crest Properties","Asks budget, purpose and timeline, books property viewings and marks hot leads for agents."],
- ["law-firm","Law firm","USA","Harbor & Lane Law","Collects case details, books consultations and flags urgent matters for an attorney."],
- ["med-spa","Med spa & salon","USA","Glow Studio","Shares treatment prices, books appointments and sends any reaction straight to the nurse."],
- ["gym","Gym","USA","IronPeak Fitness","Shares membership plans and books a free trial class with each person's goal."]];
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-document.getElementById("grid").innerHTML=demos.map(([k,n,w,b,d])=>`<a class="card" href="${k}/index.html"><span class="where">${esc(w)}</span><h2>${esc(n)}</h2><span class="biz">Sample: ${esc(b)}</span><p>${esc(d)}</p><span class="go">Open demo →</span></a>`).join("");
-}
-</script>
 </body>
 </html>

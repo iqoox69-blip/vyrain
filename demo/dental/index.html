@@ -2,417 +2,477 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRAIN AI front desk demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYRAIN | Dental clinic AI front desk demo</title>
+<meta name="description" content="Every patient message answered in seconds, in English, Hindi or Hinglish. A sample VYRAIN AI front desk for a dental clinic.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f3f3f1,#050505);--ink:light-dark(#050505,#f5f5f5);--ink2:light-dark(#555,#a8a8a8);
---card:light-dark(#fff,#121212);--rule:light-dark(#e2e2e2,#262626);--acc:#3d5afe;--acc2:light-dark(#3d5afe,#8c9eff);
---wa:light-dark(#008069,#1f2c34);--wabg:light-dark(#efeae2,#0b141a);--in:light-dark(#fff,#202c33);--out:light-dark(#d9fdd3,#005c4b);
---wink:light-dark(#111b21,#e9edef);--wmeta:light-dark(#667781,#8696a0);--chip:light-dark(#fff,#202c33);--chipink:light-dark(#008069,#00a884);
---bar:light-dark(#f0f2f5,#1f2c34);--field:light-dark(#fff,#2a3942);--tick:#53bdeb;--bad:light-dark(#b3261e,#ff9a8f);--good:light-dark(#0a7a3d,#5fd18a)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#070707);--card:light-dark(#fff,#121212);--ink:light-dark(#0a0a0a,#f4f4f4);--ink2:light-dark(#5b5b5b,#a3a3a3);--ink3:light-dark(#8a8a8a,#777);
+--rule:light-dark(#e6e6e3,#232323);--soft:light-dark(#f6f6f4,#181818);--acc:light-dark(#3d5afe,#8c9eff);--ok:light-dark(#0f7b4f,#5fd39b);--okbg:light-dark(#e7f6ee,#0f2a1d);--urg:light-dark(#b3261e,#ff9a8f);--urgbg:light-dark(#fdecea,#2d1311);
+--wa:#008069;--wa2:#00a884;--wabg:#efeae2;--out:#d9fdd3;--brand:#0f766e;
+--f:"Geist","Noto Sans Arabic","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.top{background:#050505;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
-.top b{font-weight:700;letter-spacing:.02em}
-.top span{color:#a8a8a8;font-size:14px}
-.top .grow{flex:1}
-.top button{background:#fff;color:#050505;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;min-height:40px}
-.top .ghost{background:transparent;color:#fff;border:1px solid #444}
-main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:20px;height:calc(100dvh - 60px)}
-.phone{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--wabg);box-shadow:0 10px 40px rgba(0,0,0,.18);height:100%}
-.wh{background:var(--wa);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px}
-.av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.wh .nm{font-weight:600;line-height:1.2}
-.wh .st{font-size:13px;opacity:.85}
-.wh .grow{flex:1}
-.wh .tab{display:none;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
-.msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:4px;
-background-image:radial-gradient(light-dark(rgba(0,0,0,.035),rgba(255,255,255,.03)) 1px,transparent 1px);background-size:18px 18px}
-.day{align-self:center;background:var(--in);color:var(--wmeta);font-size:12.5px;padding:4px 10px;border-radius:8px;margin:4px 0 8px}
-.note{align-self:center;background:light-dark(#fff5c4,#2a2a1a);color:light-dark(#54471b,#e6d9a2);font-size:13px;padding:8px 12px;border-radius:8px;max-width:92%;text-align:center;margin-bottom:6px}
-.b{max-width:84%;padding:6px 9px 4px;border-radius:9px;color:var(--wink);font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13);margin-top:4px}
-.b.in{align-self:flex-start;background:var(--in);border-top-left-radius:2px}
-.b.out{align-self:flex-end;background:var(--out);border-top-right-radius:2px}
-.meta{display:block;text-align:right;font-size:11px;color:var(--wmeta);margin-top:2px;white-space:nowrap}
-.meta .tk{color:var(--tick);margin-left:3px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;max-width:92%}
-.chips button{background:var(--chip);color:var(--chipink);border:1px solid var(--rule);border-radius:18px;padding:7px 13px;font-size:14px;font-weight:500;min-height:36px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+svg{width:18px;height:18px;flex:none}
+.top{position:sticky;top:0;z-index:5;background:#050505;color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);min-height:60px}
+.top a{color:#fff;text-decoration:none}
+.brand{font-weight:700;letter-spacing:.08em;font-size:15px;font-family:Geist,system-ui,sans-serif}
+.crumb{display:inline-flex;align-items:center;gap:6px;color:#bdbdbd!important;font-size:14px;padding:8px 12px;border-radius:999px;min-height:40px}
+.crumb:hover{background:#1a1a1a;color:#fff!important}
+[dir=rtl] .crumb svg{transform:scaleX(-1)}
+.grow{flex:1}
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #333;border-radius:999px;padding:0 10px 0 12px;min-height:40px;background:#0f0f0f}
+.lang:focus-within{outline:2px solid #8c9eff;outline-offset:2px}
+.lang select{appearance:none;background:transparent;border:0;color:#fff;padding:8px 18px 8px 0;font-size:14px;cursor:pointer;outline:none}
+[dir=rtl] .lang select{padding:8px 0 8px 18px}
+.lang select option{color:#111;background:#fff}
+.lang .chev{position:absolute;inset-inline-end:10px;pointer-events:none;width:12px;height:12px;opacity:.7}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #333;background:transparent;color:#fff;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#1a1a1a}.btn.primary{background:#fff;color:#050505;border-color:#fff}.btn.primary:hover{background:#e9e9e9}
+.btn:focus-visible,.tabs button:focus-visible,.chips button:focus-visible,.mini:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.playing #play,body.playing #reset{opacity:.5;pointer-events:none}
+#app{transition:opacity .16s}#app.fade{opacity:0}
+.intro{max-width:1320px;margin:0 auto;padding:28px max(3vw,14px) 6px;display:flex;flex-direction:column;gap:6px}
+.kick{margin:0;font-size:13px;font-weight:500;color:var(--acc);letter-spacing:.01em}
+.intro h1{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:34ch}
+.intro p#lede{margin:0;color:var(--ink2);max-width:80ch;font-size:15.5px}
+.tabs{display:none}
+.stage{max-width:1320px;margin:0 auto;padding:18px max(3vw,14px) 28px;display:grid;grid-template-columns:392px minmax(0,1fr);gap:28px;align-items:start}
+.phone{position:sticky;top:78px;background:#0b0b0b;border-radius:52px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06) inset}
+.screen{border-radius:42px;overflow:hidden;background:var(--wabg);height:min(780px,calc(100vh - 120px));min-height:600px;display:flex;flex-direction:column;color:#111b21;color-scheme:light}
+.sbar{background:var(--wa);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:13px;font-weight:600;font-family:Geist,system-ui,sans-serif;direction:ltr}
+.sbar .sic{display:inline-flex;gap:5px}.sbar svg{width:15px;height:15px}
+.wa-h{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px 10px 10px}
+.wa-h .bk{opacity:.95}[dir=rtl] .wa-h .bk{transform:scaleX(-1)}
+.wa-h .av{width:38px;height:38px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;border:2px solid rgba(255,255,255,.25);flex:none;font-family:Geist,sans-serif}
+.wa-h .nm{display:flex;flex-direction:column;line-height:1.2;flex:1}
+.wa-h .nm b{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.wa-h .nm b svg{width:15px;height:15px;color:#25d366}
+.wa-h .nm span{font-size:12.5px;opacity:.9}
+.wa-h .ic{display:inline-flex;gap:16px;opacity:.95}
+.msgs{flex:1;overflow-y:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;background-color:var(--wabg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth}
+.day{align-self:center;margin:6px 0 8px}.day span{background:#fff;color:#54656f;font-size:12px;padding:4px 10px;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.enc{align-self:center;background:#ffeecd;color:#54656f;font-size:12.5px;line-height:1.45;text-align:center;padding:7px 12px;border-radius:8px;margin:0 6px 10px;max-width:92%;box-shadow:0 1px .5px rgba(11,20,26,.1)}
+.b{max-width:84%;padding:6px 9px 8px;border-radius:9px;font-size:14.5px;line-height:1.42;position:relative;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-top:5px;word-wrap:break-word}
+.b.in{align-self:flex-start;background:#fff;border-start-start-radius:2px}
+.b.out{align-self:flex-end;background:var(--out);border-start-end-radius:2px}
+.b .tx{padding-inline-end:58px}
+.b .meta{position:absolute;inset-inline-end:8px;bottom:4px;font-size:11px;color:#667781;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.b .tk{font-style:normal;color:#8696a0;letter-spacing:-3px;font-size:11px;padding-inline-end:3px}.b .tk.rd{color:#53bdeb}
+.b.pop{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:4px;padding:12px 14px!important}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.mcard{background:#f7f8fa;border-radius:8px;margin:2px 0 6px;overflow:hidden;border:1px solid #e9edef;min-width:230px}
+.mcard .mh{display:flex;align-items:center;gap:7px;padding:9px 11px;font-weight:600;font-size:13.5px;border-bottom:1px solid #e9edef}
+.mcard.ok .mh{background:#e7f8ee;color:#0b6b3a}.mcard.ok .mh svg{width:16px;height:16px;background:#25d366;color:#fff;border-radius:50%;padding:2px}
+.mcard .mr{display:flex;justify-content:space-between;gap:14px;padding:6px 11px;font-size:13px;border-bottom:1px solid #eef0f2}
+.mcard .mr span{color:#667781}.mcard .mr b{font-weight:600;text-align:end}
+.mcard .mf{padding:7px 11px;font-size:12px;color:#667781;display:flex;gap:6px;align-items:center}
+.mcard .mf::before{content:"";width:6px;height:6px;border-radius:50%;background:#25d366;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;max-width:92%}
+.chips.start{flex-direction:column;align-items:flex-start;margin-top:4px}
+.chips button{background:#fff;color:#027eb5;border:0;border-radius:18px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;box-shadow:0 1px .5px rgba(11,20,26,.13);text-align:start;min-height:36px}
+.chips button:hover{background:#f5f6f6}
 .chips button:disabled{opacity:.45;cursor:default}
-.typing{align-self:flex-start;background:var(--in);border-radius:9px;padding:10px 14px;display:flex;gap:4px;margin-top:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--wmeta);animation:bl 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
-@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
-form.send{display:flex;gap:8px;padding:8px;background:var(--bar)}
-form.send input{flex:1;border:0;border-radius:22px;padding:11px 16px;font-size:16px;background:var(--field);color:var(--wink)}
-form.send button{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center;flex:none}
-.side{overflow-y:auto;padding-right:4px}
-.side h1{font-size:34px;line-height:1.08;margin:6px 0 8px;font-weight:700}
-.side .lede{color:var(--ink2);margin:0 0 18px;max-width:62ch}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-size:28px;line-height:1.1}
-.stat span{font-size:13px;color:var(--ink2)}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin-bottom:14px}
-.panel h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
-.panel h2 .grow{flex:1}
-.panel .empty{color:var(--ink2);font-size:14px;margin:0}
-.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
-.row:first-of-type{border-top:0}
-.row .who{flex:1;min-width:160px}
-.row .who b{display:block}
-.row .who span{font-size:13.5px;color:var(--ink2)}
-.sm{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13.5px;min-height:36px}
-.sm.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:light-dark(#eef1ff,#1b2140);color:var(--acc2)}
-.tag.urg{background:light-dark(#fde8e6,#3a1714);color:var(--bad)}
-.tag.ok{background:light-dark(#e3f6ea,#12301f);color:var(--good)}
-pre.sum{white-space:pre-wrap;font:14px/1.5 Geist,system-ui,sans-serif;background:var(--bg);border-radius:10px;padding:10px 12px;margin:0}
-.mode{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink2)}
-.switch{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
-.switch button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font-size:13.5px;min-height:36px}
-.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.switch button:disabled{opacity:.4;cursor:default}
-.small{font-size:13px;color:var(--ink2)}
-.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:14px}
-.info div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--rule);padding:3px 0}
-.info div span:last-child{font-weight:600;white-space:nowrap}
-@media (max-width:900px){
- main{grid-template-columns:minmax(0,1fr);padding:0;gap:0;height:calc(100dvh - 60px)}
- .phone{border-radius:0;box-shadow:none}
- .wh .tab{display:inline-block}
- .side{display:none;padding:16px}
- body.dash .phone{display:none}
- body.dash .side{display:block}
- .side h1{font-size:28px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .top{padding:8px 12px}
- .top span{display:none}
+.chips.old{display:none}
+.comp{display:flex;align-items:center;gap:8px;padding:8px 10px 12px;background:#f0f2f5}
+.comp .inp{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:24px;padding:0 14px;min-height:46px;color:#54656f}
+.comp .inp:focus-within{outline:2px solid var(--wa2)}
+.comp input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:#111b21;padding:11px 0}
+.comp button{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa2);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.comp button svg{width:20px;height:20px}[dir=rtl] .comp button svg{transform:scaleX(-1)}
+.dash{display:flex;flex-direction:column;gap:14px}
+.dh{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
+.dh .logo{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:Geist,sans-serif}
+.dh b{display:block;font-size:16px;font-weight:600}
+.dh .sub{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;font-family:Geist,var(--f)}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px 18px}
+.panel.wide{grid-column:1/-1}
+.panel h2{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.panel summary::after{content:"+";font-size:20px;color:var(--ink3);font-weight:400}.panel[open] summary::after{content:"–"}
+.panel[open] summary{margin-bottom:10px}
+.empty{margin:0;color:var(--ink3);font-size:14px;padding:10px 0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.row:first-child{border-top:0}
+.row.fresh{animation:fl 1.6s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--acc) 16%,transparent)}100%{background:transparent}}
+.row.gone{opacity:.55}.row.gone .who b{text-decoration:line-through}
+.row .av{width:36px;height:36px;border-radius:50%;background:var(--soft);border:1px solid var(--rule);display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none}
+.row .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;margin:0 6px}.row .dot.urg{background:var(--urg)}
+.who{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.who b{font-weight:600;font-size:14.5px}
+.who span{font-size:13px;color:var(--ink2)}.who .det{color:var(--ink3);font-size:12.5px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.tag.urg{background:var(--urgbg);color:var(--urg);border-color:transparent}.tag.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.tag.off{color:var(--ink3)}
+.kv>div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.kv>div:first-child{border-top:0}
+.kv span{color:var(--ink2)}.kv b{font-weight:500;text-align:end}
+.kv b.st{font-weight:600}.kv b.st.booked{color:var(--ok)}.kv b.st.team{color:var(--urg)}
+pre#summary{margin:0;white-space:pre-wrap;font:13.5px/1.55 var(--f);background:var(--soft);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.mini{border:1px solid var(--rule);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.fine{margin:2px 4px 0;font-size:13px;color:var(--ink2);line-height:1.5}
+.foot{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px) 28px;font-size:13px;color:var(--ink3)}
+.foot a{color:inherit}
+#badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--wa2);color:#fff;font-size:11.5px;font-weight:700;margin-inline-start:6px}
+#badge[hidden]{display:none}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .top{padding:8px 10px;gap:6px;min-height:56px}.crumb span{display:none}.crumb{padding:8px}
+ #reset{display:none}.btn{padding:0 12px}#play span{display:none}#play{padding:0 11px}
+ .intro{display:none}
+ .tabs{display:flex;gap:4px;margin:0;padding:6px 10px;background:var(--bg);position:sticky;top:56px;z-index:4}
+ .tabs button{flex:1;min-height:40px;border:1px solid var(--rule);background:var(--card);border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+ .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ .stage{display:block;padding:0}
+ .phone{position:static;border-radius:0;padding:0;box-shadow:none;background:none}
+ .screen{border-radius:0;height:calc(100dvh - 108px);min-height:0}
+ .sbar{display:none}
+ .dash{display:none;padding:12px 10px 24px}
+ body.dash .phone{display:none}body.dash .dash{display:flex}
+ .foot{display:none}
 }
-@media (max-width:520px){.info{grid-template-columns:minmax(0,1fr)}}
-.top select{background:#151515;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 30px 6px 12px;min-height:40px;font:500 14px Geist,system-ui,sans-serif;max-width:52vw}
-.top label{font-size:14px;color:#a8a8a8}
-@media (max-width:520px){.top label,.top .ghost{display:none}.top button{padding:8px 12px}}
-.top .back{color:#fff;text-decoration:none;border:1px solid #444;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.msgs{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="top">
-  <a href="../../index.html" style="color:inherit;text-decoration:none"><b>VYRAIN</b></a><span>AI front desk demo</span>
-  <a class="back" href="../index.html">← All demos</a>
-  <div class="grow"></div>
-  <button class="ghost" id="reset" type="button">Reset</button>
-  <button id="play" type="button">Play sample chat</button>
+<header class="top">
+ <a class="brand" href="../../index.html">VYRAIN</a>
+ <a class="crumb" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backT">All demos</span></a>
+ <div class="grow"></div>
+ <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><select id="langs" aria-label="Language"></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+ <button class="btn" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="resetT">Reset</span></button>
+ <button class="btn primary" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span id="playT">Watch a sample chat</span></button>
+</header>
+<div id="app">
+ <section class="intro"><p class="kick"><span id="kicker">Live demo</span> · Dental clinic · Mumbai, India</p><h1 id="h1"></h1><p id="lede"></p></section>
+ <div class="tabs"><button type="button" data-v="chat" aria-pressed="true" id="tabChat">Chat</button><button type="button" data-v="dash" aria-pressed="false"><span id="tabDash">Business view</span><b id="badge" hidden></b></button></div>
+ <main class="stage">
+  <div class="phone"><div class="screen">
+   <div class="sbar"><span id="clock">9:41</span><span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h2v-4H3zm5 0h2v-7H8zm5 0h2V9h-2zm5 0h2V4h-2z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5l3-3.2a4.3 4.3 0 0 0-6 0zM5.6 13.4a9 9 0 0 1 12.8 0l1.7-1.8a11.5 11.5 0 0 0-16.2 0zM2 9.6a14 14 0 0 1 20 0l1-1.1a15.6 15.6 0 0 0-22 0z" fill="currentColor"/></svg><svg viewBox="0 0 28 24" aria-hidden="true" style="width:22px"><rect x="1" y="6" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="8.5" width="15" height="7" rx="1.5" fill="currentColor"/><rect x="24.5" y="10" width="2" height="4" rx="1" fill="currentColor"/></svg></span></div>
+   <div class="wa-h"><span class="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="av">SD</span><div class="nm"><b>Sunrise Dental Care<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7.9-2.9-.9-2.9 2.5-1.7.9-2.9 3 .2z" fill="currentColor"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span id="st">online</span></div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8.5l5-3v13l-5-3zM3 7h12v10H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div>
+   <form class="comp" id="send" autocomplete="off"><div class="inp"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/></svg><input id="txt" aria-label="Message" maxlength="500" enterkeyhint="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M16.5 7.5l-7.6 7.6a2 2 0 0 0 2.8 2.8l7.8-7.8a4 4 0 0 0-5.7-5.7l-7.8 7.8a6 6 0 0 0 8.5 8.5l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.5-7.6a.9.9 0 0 0 0-1.6L3.4 3.6a.9.9 0 0 0-1.2 1.1L4.4 11l8.6 1-8.6 1-2.2 6.3a.9.9 0 0 0 1.2 1.1z" fill="currentColor"/></svg></button></form>
+  </div></div>
+  <section class="dash" aria-label="Business view">
+   <div class="dh"><span class="logo">SD</span><div><b>Sunrise Dental Care</b><span class="sub"><i class="pulse"></i><span id="liveT">Live</span> · <span id="deskT">AI front desk</span></span></div></div>
+   <div class="kpis">
+    <div class="kpi"><div class="v" id="vChats">0</div><div class="l" id="kChats"></div></div>
+    <div class="kpi"><div class="v" id="vAvg">–</div><div class="l" id="kAvg"></div></div>
+    <div class="kpi"><div class="v" id="vBook">0</div><div class="l" id="kBook"></div></div>
+    <div class="kpi"><div class="v" id="vTeam">0</div><div class="l" id="kTeam"></div></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><h2 id="bookTitle"></h2><div id="bookings"></div></div>
+    <div class="panel"><h2 id="convoTitle"></h2><div id="convo" class="kv"></div></div>
+    <div class="panel"><h2 id="alertsTitle"></h2><div id="alerts"></div></div>
+    <div class="panel"><h2><span id="sumTitle"></span><button class="mini" id="copy" type="button">Copy</button></h2><pre id="summary"></pre></div>
+    <details class="panel wide"><summary id="infoTitle"></summary><div id="info" class="kv"></div></details>
+   </div>
+   <p class="fine" id="sample"></p>
+  </section>
+ </main>
+ <p class="foot">VYRAIN · <a href="../../index.html">vyrain.onrender.com</a></p>
 </div>
-<main>
-  <section class="phone" aria-label="Patient chat">
-    <div class="wh">
-      <div class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#008069" d="M12 3c-2 0-3 1-4.5 1S5 3 4 4.2C2.5 6 3.4 9.7 4.6 12.6c.7 1.8 1 4 1.4 5.8.3 1.6.9 2.6 1.8 2.6 1.4 0 1.5-2.3 1.9-4 .3-1.3.8-2 2.3-2s2 .7 2.3 2c.4 1.7.5 4 1.9 4 .9 0 1.5-1 1.8-2.6.4-1.8.7-4 1.4-5.8C20.6 9.7 21.5 6 20 4.2 19 3 17.6 4 16.5 4S14 3 12 3z"/></svg></div>
-      <div class="grow"><div class="nm">Sunrise Dental Care</div><div class="st" id="st">online</div></div>
-      <button class="tab" id="toDash" type="button">Clinic view</button>
-    </div>
-    <div class="msgs" id="msgs" aria-live="polite"></div>
-    <form class="send" id="send">
-      <input id="txt" autocomplete="off" placeholder="Type like a patient…" aria-label="Message">
-      <button type="submit" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.5v-6.2L12 12 3 9.7V3.5L22 12z"/></svg></button>
-    </form>
-  </section>
-  <section class="side" aria-label="Clinic dashboard">
-    <button class="sm" id="toChat" type="button" style="display:none">Back to chat</button>
-    <h1>Every patient answered in seconds, even at 11 PM</h1>
-    <p class="lede">Chat on the left like a patient would. This is what the clinic sees: bookings, cases handed to staff, reminders and the daily summary.</p>
-    <div class="stats" id="stats"></div>
-    <div class="panel">
-      <h2>Appointments booked<span class="grow"></span></h2>
-      <div id="bookings"></div>
-    </div>
-    <div class="panel">
-      <h2>Handed to staff<span class="grow"></span></h2>
-      <div id="alerts"></div>
-    </div>
-    <div class="panel">
-      <h2>Daily summary for the doctor<span class="grow"></span><button class="sm" id="copy" type="button">Copy</button></h2>
-      <pre class="sum" id="sum"></pre>
-    </div>
-    <div class="panel">
-      <h2>What the AI knows about this clinic</h2>
-      <div class="info" id="info"></div>
-      <p class="small" style="margin:10px 0 0">Sunrise Dental Care is a sample clinic made for this demo. For a real clinic we load its own timings, fees, doctors and booking calendar.</p>
-    </div>
-    <p class="small">Built by VYRAIN · vyrain.onrender.com</p>
-  </section>
-</main>
+<script>window.CFG={"slug": "dental", "langs": ["en", "es", "ar", "hi", "hn"], "closed": [0], "slots": ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30"], "tag": null, "tagDefault": null, "L": {"en": {"title": "Dental clinic AI front desk demo", "biz": "Sunrise Dental Care", "view": "Clinic view", "h1": "Every patient message answered in seconds, in English, Hindi or Hinglish", "lede": "Chat like a patient. This is what the clinic sees: appointments booked, patients in pain flagged at once, and a daily summary for the doctor.", "bookTitle": "Appointments booked", "alertsTitle": "Handed to the staff", "sample": "Sunrise Dental Care is a sample clinic made for this demo, and its fees are examples. For a real clinic we load its own fees, timings and doctor's calendar.", "intro": "Demo: you are a patient. Ask timings or fees, book a check-up, or say you have tooth pain. Type in English, Hindi or Hinglish.", "starters": ["What are your timings?", "Kal shaam ka slot milega?", "Root canal ka kitna kharcha hai?", "I have bad tooth pain"], "quick": ["Timings", "Fees", "Book appointment", "Talk to staff"], "greet": "Hi! 👋 Welcome to *Sunrise Dental Care*. I'm the clinic's AI front desk. I can share timings and fees, or book your appointment. How can I help?", "hours": "Mon–Sat, 10 AM–2 PM and 5–9 PM (Sunday closed)", "address": "Shop 4, Green Park Plaza, Powai, Mumbai", "items": [{"k": "consult", "name": "Check-up / consultation", "price": "₹500", "re": "check ?-?up|consult|dikha|checkup|जाँच|जांच|चेकअप|कंसल्ट"}, {"k": "clean", "name": "Scaling & cleaning", "price": "₹1,500", "re": "clean|scal|safai|saaf|सफ़ाई|सफाई"}, {"k": "fill", "name": "Tooth filling", "price": "from ₹1,200", "re": "fill|cavity|keeda|kida|फिलिंग|कीड़ा"}, {"k": "rct", "name": "Root canal (RCT)", "price": "from ₹6,000", "re": "root|rct|\\bnas\\b|रूट"}, {"k": "ext", "name": "Tooth extraction", "price": "from ₹1,000", "re": "extract|nikal|ukhad|remove (a |my )?tooth|निकाल|उखाड़"}, {"k": "white", "name": "Teeth whitening", "price": "₹8,000", "re": "whit|safed|chamak|सफ़ेद|सफेद"}, {"k": "braces", "name": "Braces / aligners", "price": "from ₹35,000", "re": "brace|align|tedh|teedh|clip|ब्रेसेस|टेढ़"}, {"k": "implant", "name": "Dental implant", "price": "from ₹25,000", "re": "implant|naya daant|इम्प्लांट"}], "itemQ": "Sure! What is the visit for?", "qualify": [], "bookNounCap": "Appointment", "bookPlural": "Appointments", "stMsgs": "patient messages", "bookChip": ["Book a slot"], "with": "Dr. Neha Rao", "booked": "You're booked ✅ *{d}, {t}*. We look forward to seeing you.\nMessage here any time to change it.", "afterPrice": "The doctor confirms the final cost after the check-up. Shall I book a slot?", "faq": [{"re": "\\bupi\\b|card|cash|\\bemi\\b|payment|\\bpay\\b", "a": "We take cash, UPI and all cards. No-cost EMI is available on treatments above ₹10,000."}, {"re": "insurance|mediclaim", "a": "For insurance, our staff will check your policy and reply here soon.", "alert": "Insurance question"}], "urgent": {"re": "pain|\\bache|toothache|swell|bleed|blood|emergency|urgent|broke|broken|chipped", "reason": "Patient in pain, call back now", "msg": "Sorry you're in pain. I've flagged this to Dr. Neha's team as *urgent*, someone will call you shortly.\nThe earliest slot is *{d}, {t}*. Shall I book it?\nIf there's heavy bleeding, swelling near the eye or neck, or trouble breathing, please go to the nearest hospital emergency now.", "chips": ["Yes, book it", "No"]}, "humanMsg": "Sure, I've asked our staff to take over. Someone from the clinic will reply here within a few minutes during clinic hours.", "unknownMsg": "Good question. I've passed it to our staff so you get the right answer, they'll reply here soon.\nMeanwhile I can share timings, fees or book a slot.", "alertsEmpty": "Nothing yet. Patients in pain and questions the AI can't answer land here.", "info": [["Doctor", "Dr. Neha Rao (BDS, MDS)"], ["Timings", "Mon–Sat 10–2, 5–9"], ["Payment", "Cash, UPI, cards, EMI"]], "play": {"open": ["Hi, can I book a check-up?", "Tomorrow evening works"], "name": "Rohan Mehta", "after": "Do you take UPI?"}, "withL": "Doctor", "ui": {"held": "*{d}, {t}* is held for you. What's the patient's full name?", "fCust": "Patient", "remindLine": "Reminders the day before and 2 hours before", "sumFoot": "Sent to the doctor every evening."}}, "hi": {"title": "डेंटल क्लिनिक AI फ्रंट डेस्क डेमो", "biz": "Sunrise Dental Care", "view": "क्लिनिक व्यू", "h1": "हर मरीज़ के मैसेज का जवाब सेकंडों में, हिंदी, अंग्रेज़ी या हिंग्लिश में", "lede": "मरीज़ की तरह चैट कीजिए। क्लिनिक को यह दिखता है: बुक हुए अपॉइंटमेंट, दर्द वाले मरीज़ों का तुरंत अलर्ट, और डॉक्टर के लिए रोज़ का सारांश।", "bookTitle": "बुक हुए अपॉइंटमेंट", "alertsTitle": "स्टाफ़ को भेजा गया", "sample": "Sunrise Dental Care इस डेमो के लिए बनाया गया सैंपल क्लिनिक है, और फीस सिर्फ़ उदाहरण है। असली क्लिनिक के लिए हम उसकी अपनी फीस, टाइमिंग और डॉक्टर का कैलेंडर जोड़ते हैं।", "intro": "डेमो: आप मरीज़ हैं। टाइमिंग या फीस पूछिए, जाँच बुक कीजिए, या बताइए कि दाँत में दर्द है। हिंदी, अंग्रेज़ी या हिंग्लिश में लिखिए।", "starters": ["क्लिनिक कब खुलता है?", "कल शाम का स्लॉट मिलेगा?", "रूट कैनाल की फीस कितनी है?", "दाँत में बहुत दर्द है"], "quick": ["समय", "फीस", "अपॉइंटमेंट बुक करें", "स्टाफ़ से बात"], "greet": "नमस्ते! 👋 मैं *Sunrise Dental Care* का AI फ्रंट डेस्क हूँ। टाइमिंग, फीस या अपॉइंटमेंट बुकिंग में मदद कर सकता हूँ। बताइए क्या चाहिए?", "hours": "सोम–शनि, सुबह 10 से 2 और शाम 5 से 9 (रविवार बंद)", "address": "शॉप 4, ग्रीन पार्क प्लाज़ा, पवई, मुंबई", "items": [{"k": "consult", "name": "जाँच / कंसल्टेशन", "price": "₹500", "re": "check ?-?up|consult|dikha|checkup|जाँच|जांच|चेकअप|कंसल्ट"}, {"k": "clean", "name": "दाँतों की सफ़ाई", "price": "₹1,500", "re": "clean|scal|safai|saaf|सफ़ाई|सफाई"}, {"k": "fill", "name": "फिलिंग", "price": "₹1,200 से शुरू", "re": "fill|cavity|keeda|kida|फिलिंग|कीड़ा"}, {"k": "rct", "name": "रूट कैनाल", "price": "₹6,000 से शुरू", "re": "root|rct|\\bnas\\b|रूट"}, {"k": "ext", "name": "दाँत निकालना", "price": "₹1,000 से शुरू", "re": "extract|nikal|ukhad|remove (a |my )?tooth|निकाल|उखाड़"}, {"k": "white", "name": "दाँत सफ़ेद करना", "price": "₹8,000", "re": "whit|safed|chamak|सफ़ेद|सफेद"}, {"k": "braces", "name": "ब्रेसेस / अलाइनर", "price": "₹35,000 से शुरू", "re": "brace|align|tedh|teedh|clip|ब्रेसेस|टेढ़"}, {"k": "implant", "name": "इम्प्लांट", "price": "₹25,000 से शुरू", "re": "implant|naya daant|इम्प्लांट"}], "itemQ": "ज़रूर! किस लिए आना है?", "qualify": [], "bookNounCap": "अपॉइंटमेंट", "bookPlural": "अपॉइंटमेंट", "stMsgs": "मरीज़ों के मैसेज", "bookChip": ["स्लॉट बुक करें"], "with": "डॉ. नेहा राव", "booked": "अपॉइंटमेंट बुक हो गया ✅ *{d}, {t}* को मिलते हैं।\nसमय बदलना हो तो यहीं मैसेज कीजिए।", "afterPrice": "इलाज का फ़ाइनल ख़र्च डॉक्टर जाँच के बाद बताएँगी। स्लॉट बुक कर दूँ?", "faq": [{"re": "UPI|कार्ड|कैश|EMI|पेमेंट|भुगतान", "a": "कैश, UPI और सभी कार्ड चलते हैं। ₹10,000 से ऊपर के इलाज पर नो-कॉस्ट EMI भी है।"}, {"re": "बीमा|इंश्योरेंस|मेडिक्लेम", "a": "बीमा के लिए स्टाफ़ आपकी पॉलिसी देखकर यहीं जवाब देगा।", "alert": "बीमा का सवाल"}], "urgent": {"re": "दर्द|सूजन|ख़ून|खून|इमरजेंसी|टूट गया|अर्जेंट", "reason": "मरीज़ को दर्द है, तुरंत कॉल करें", "msg": "दर्द के लिए माफ़ कीजिए। मैंने डॉ. नेहा की टीम को *अर्जेंट* अलर्ट भेज दिया है, वे जल्दी कॉल करेंगे।\nसबसे जल्दी स्लॉट *{d}, {t}* है। बुक कर दूँ?\nअगर बहुत ख़ून आ रहा है, आँख या गले तक सूजन है, या साँस में दिक़्क़त है, तो अभी नज़दीकी अस्पताल की इमरजेंसी जाइए।", "chips": ["हाँ, बुक करें", "नहीं"]}, "humanMsg": "ठीक है, मैंने स्टाफ़ को बता दिया है। क्लिनिक समय में कुछ ही मिनट में कोई यहीं जवाब देगा।", "unknownMsg": "अच्छा सवाल है। सही जवाब के लिए मैंने स्टाफ़ को भेज दिया है, वे जल्दी यहीं जवाब देंगे।\nतब तक मैं टाइमिंग, फीस या बुकिंग में मदद कर सकता हूँ।", "alertsEmpty": "अभी कुछ नहीं। दर्द वाले मरीज़ और जिन सवालों का जवाब AI नहीं दे सकता, वे यहाँ आते हैं।", "info": [["डॉक्टर", "डॉ. नेहा राव (BDS, MDS)"], ["टाइमिंग", "सोम–शनि 10–2, 5–9"], ["पेमेंट", "कैश, UPI, कार्ड, EMI"]], "play": {"open": ["नमस्ते, जाँच के लिए अपॉइंटमेंट चाहिए", "कल शाम ठीक रहेगा"], "name": "रोहन मेहता", "after": "UPI चलता है?"}, "withL": "डॉक्टर", "ui": {"held": "*{d}, {t}* आपके लिए होल्ड कर दिया। मरीज़ का पूरा नाम बताइए?", "typeName": "मरीज़ का नाम लिख दीजिए।", "fCust": "मरीज़", "remindLine": "एक दिन पहले और 2 घंटे पहले रिमाइंडर आएगा", "sumFoot": "हर शाम डॉक्टर को भेजा जाता है।", "hoursMsg": "क्लिनिक *{h}* खुला है।\nमैसेज आप कभी भी कर सकते हैं, मैं 24/7 जवाब देता हूँ।", "whereMsg": "क्लिनिक *{a}* पर है।"}}, "hn": {"title": "Dental clinic AI front desk demo", "biz": "Sunrise Dental Care", "view": "Clinic view", "h1": "Har patient ke message ka jawaab seconds mein, English, Hindi ya Hinglish mein", "lede": "Patient ki tarah chat kijiye. Clinic ko ye dikhta hai: booked appointments, dard wale patients ka turant alert, aur doctor ke liye daily summary.", "bookTitle": "Booked appointments", "alertsTitle": "Staff ko bheja gaya", "sample": "Sunrise Dental Care is demo ke liye banaya gaya sample clinic hai, aur fees sirf example hai. Asli clinic ke liye hum uski apni fees, timings aur doctor ka calendar daalte hain.", "intro": "Demo: aap patient hain. Timings ya fees poochiye, check-up book kijiye, ya bataiye ki daant mein dard hai. English, Hindi ya Hinglish mein likhiye.", "starters": ["Clinic kab khulta hai?", "Kal shaam ka slot milega?", "Root canal ka kitna kharcha hai?", "Daant mein bahut dard hai"], "quick": ["Timings?", "Fees kitni hai?", "Appointment book karna hai", "Staff se baat"], "greet": "Namaste! 👋 Main *Sunrise Dental Care* ka AI front desk hoon. Timings, fees ya appointment booking, sab mein help kar sakta hoon. Bataiye kya chahiye?", "hours": "Mon–Sat, subah 10 se 2 aur shaam 5 se 9 (Sunday band)", "address": "Shop 4, Green Park Plaza, Powai, Mumbai", "items": [{"k": "consult", "name": "Check-up / consultation", "price": "₹500", "re": "check ?-?up|consult|dikha|checkup|जाँच|जांच|चेकअप|कंसल्ट"}, {"k": "clean", "name": "Daant ki safai (scaling)", "price": "₹1,500", "re": "clean|scal|safai|saaf|सफ़ाई|सफाई"}, {"k": "fill", "name": "Filling", "price": "₹1,200 se shuru", "re": "fill|cavity|keeda|kida|फिलिंग|कीड़ा"}, {"k": "rct", "name": "Root canal (RCT)", "price": "₹6,000 se shuru", "re": "root|rct|\\bnas\\b|रूट"}, {"k": "ext", "name": "Daant nikalna", "price": "₹1,000 se shuru", "re": "extract|nikal|ukhad|remove (a |my )?tooth|निकाल|उखाड़"}, {"k": "white", "name": "Teeth whitening", "price": "₹8,000", "re": "whit|safed|chamak|सफ़ेद|सफेद"}, {"k": "braces", "name": "Braces / aligners", "price": "₹35,000 se shuru", "re": "brace|align|tedh|teedh|clip|ब्रेसेस|टेढ़"}, {"k": "implant", "name": "Implant", "price": "₹25,000 se shuru", "re": "implant|naya daant|इम्प्लांट"}], "itemQ": "Zaroor! Kis cheez ke liye aana hai?", "qualify": [], "bookNounCap": "Appointment", "bookPlural": "Appointments", "stMsgs": "patient messages", "bookChip": ["Slot book karo"], "with": "Dr. Neha Rao", "booked": "Appointment book ho gaya ✅ *{d}, {t}* ko milte hain.\nTime badalna ho to yahin message kar dijiye.", "afterPrice": "Final kharcha doctor check-up ke baad batayengi. Slot book kar doon?", "faq": [{"re": "\\bupi\\b|card|cash|\\bemi\\b|payment", "a": "Cash, UPI aur saare cards chalte hain. ₹10,000 se upar ke treatment pe no-cost EMI bhi hai."}, {"re": "insurance|mediclaim|bima", "a": "Insurance ke liye staff aapki policy check karke yahin reply karega.", "alert": "Insurance ka sawaal"}], "urgent": {"re": "dard|sujan|soojan|khoon|bleed|pain|emergency|urgent|toot gaya|tut gaya", "reason": "Patient ko dard hai, turant call karein", "msg": "Dard ke liye sorry. Maine Dr. Neha ki team ko *urgent* alert bhej diya hai, wo jaldi call karenge.\nSabse jaldi slot *{d}, {t}* hai. Book kar doon?\nAgar bahut khoon aa raha hai, aankh ya gale tak sujan hai, ya saans mein dikkat hai, to abhi nearest hospital emergency jaiye.", "chips": ["Haan, book karo", "Nahi"]}, "humanMsg": "Theek hai, maine staff ko bata diya hai. Clinic time mein kuch hi minute mein koi yahin reply karega.", "unknownMsg": "Achha sawaal hai. Sahi jawaab ke liye maine staff ko bhej diya, wo jaldi yahin reply karenge.\nTab tak main timings, fees ya booking mein help kar sakta hoon.", "alertsEmpty": "Abhi kuch nahi. Dard wale patients aur jin sawaalon ka jawaab AI nahi de sakta, wo yahan aate hain.", "info": [["Doctor", "Dr. Neha Rao (BDS, MDS)"], ["Timings", "Mon–Sat 10–2, 5–9"], ["Payment", "Cash, UPI, cards, EMI"]], "play": {"open": ["Hi, check-up ka appointment chahiye", "Kal shaam chalega"], "name": "Rohan Mehta", "after": "UPI chalta hai?"}, "withL": "Doctor"}, "es": {"title": "Demo de recepción con IA para clínica dental", "biz": "Sunrise Dental Care", "view": "Vista de la clínica", "h1": "Cada mensaje de un paciente respondido en segundos, en su idioma", "lede": "Escribe como un paciente. Esto es lo que ve la clínica: citas reservadas, pacientes con dolor señalados al instante y un resumen diario para la doctora.", "bookTitle": "Citas reservadas", "alertsTitle": "Pasado al personal", "sample": "Sunrise Dental Care es una clínica de ejemplo creada para esta demo, y sus tarifas son ejemplos. Para una clínica real cargamos sus propias tarifas, horarios y el calendario de la doctora.", "intro": "Demo: eres un paciente. Pregunta horarios o tarifas, reserva una revisión o cuenta que te duele una muela.", "starters": ["¿Cuál es su horario?", "¿Hay cita mañana por la tarde?", "¿Cuánto cuesta una endodoncia?", "Me duele mucho una muela"], "quick": ["Horario", "Tarifas", "Reservar cita", "Hablar con el personal"], "greet": "¡Hola! 👋 Bienvenido a *Sunrise Dental Care*. Soy la recepción con IA de la clínica. Puedo darte horarios y tarifas, o reservar tu cita. ¿En qué te ayudo?", "hours": "de lunes a sábado, 10 AM–2 PM y 5–9 PM (domingo cerrado)", "address": "Shop 4, Green Park Plaza, Powai, Mumbai", "items": [{"k": "consult", "name": "Revisión / consulta", "price": "₹500", "re": "revisi[oó]n|consulta|chequeo"}, {"k": "clean", "name": "Limpieza dental", "price": "₹1,500", "re": "limpieza|sarro"}, {"k": "fill", "name": "Empaste", "price": "desde ₹1,200", "re": "empaste|caries"}, {"k": "rct", "name": "Endodoncia", "price": "desde ₹6,000", "re": "endodoncia|conducto|ra[ií]z"}, {"k": "ext", "name": "Extracción dental", "price": "desde ₹1,000", "re": "extracci[oó]n|sacar (una|la) muela|quitar (una|la) muela"}, {"k": "white", "name": "Blanqueamiento dental", "price": "₹8,000", "re": "blanquea"}, {"k": "braces", "name": "Brackets / alineadores", "price": "desde ₹35,000", "re": "brackets|frenillos|alineador|ortodoncia"}, {"k": "implant", "name": "Implante dental", "price": "desde ₹25,000", "re": "implante"}], "itemQ": "¡Claro! ¿Para qué es la visita?", "qualify": [], "bookNounCap": "Cita", "bookPlural": "Citas", "stMsgs": "mensajes de pacientes", "bookChip": ["Reservar una cita"], "with": "Dra. Neha Rao", "withL": "Doctora", "booked": "Reservado ✅ Te esperamos: *{d}, {t}*.\nEscribe aquí cuando quieras para cambiarla.", "afterPrice": "La doctora confirma el costo final después de la revisión. ¿Te reservo una cita?", "faq": [{"re": "pago|pagar|tarjeta|efectivo|\\bupi\\b|\\bemi\\b|cuotas", "a": "Aceptamos efectivo, UPI y todas las tarjetas. Hay EMI sin intereses en tratamientos de más de ₹10,000."}, {"re": "seguro|p[oó]liza", "a": "Para el seguro, nuestro personal revisará tu póliza y te responderá aquí pronto.", "alert": "Pregunta sobre seguro"}], "urgent": {"re": "dolor|duele|hinchad|inflamad|sangr|emergencia|urgente|se me rompi|rota|partida", "reason": "Paciente con dolor, llamar ya", "msg": "Siento que tengas dolor. Marqué esto como *urgente* para el equipo de la Dra. Neha y te llamarán pronto.\nLa primera cita libre es *{d}, {t}*. ¿Te la reservo?\nSi tienes un sangrado fuerte, hinchazón cerca del ojo o del cuello, o te cuesta respirar, ve ahora a la sala de urgencias más cercana.", "chips": ["Sí, resérvala", "No"]}, "humanMsg": "Claro, le pedí al personal que continúe. Alguien de la clínica te responderá aquí en pocos minutos en horario de atención.", "unknownMsg": "Buena pregunta. La pasé al personal para que tengas la respuesta correcta; te responderán aquí pronto.\nMientras tanto, puedo darte horarios, tarifas o reservar una cita.", "alertsEmpty": "Nada todavía. Aquí llegan los pacientes con dolor y las preguntas que la IA no puede responder.", "info": [["Doctora", "Dra. Neha Rao (BDS, MDS)"], ["Horario", "lun–sáb 10–2, 5–9"], ["Pago", "Efectivo, UPI, tarjetas, EMI"]], "play": {"open": ["Hola, quiero reservar una revisión", "Mañana por la tarde me viene bien"], "name": "Lucía Gómez", "after": "¿Aceptan tarjeta?"}, "ui": {"held": "Aparté *{d}, {t}* para ti. ¿Cuál es el nombre completo del paciente?", "fCust": "Paciente", "remindLine": "Recordatorios el día anterior y 2 horas antes", "sumFoot": "Se envía a la doctora cada tarde."}}, "ar": {"title": "عرض تجريبي لمساعد استقبال ذكي لعيادة أسنان", "biz": "Sunrise Dental Care", "view": "عرض العيادة", "h1": "الرد على كل رسالة من المرضى خلال ثوانٍ، وبلغتهم", "lede": "تحدث كمريض. هذا ما تراه العيادة: مواعيد محجوزة، تنبيه فوري للمرضى الذين يشعرون بالألم، وملخص يومي للطبيبة.", "bookTitle": "المواعيد المحجوزة", "alertsTitle": "محوّل إلى الموظفين", "sample": "Sunrise Dental Care عيادة تجريبية صُممت لهذا العرض، والرسوم أمثلة فقط. للعيادة الحقيقية نضيف رسومها ومواعيدها وتقويم الطبيبة.", "intro": "عرض تجريبي: أنت مريض. اسأل عن مواعيد العمل أو الرسوم، احجز فحصاً، أو أخبرنا أن لديك ألماً في الأسنان.", "starters": ["ما هي مواعيد العمل؟", "هل يوجد موعد غداً مساءً؟", "كم تكلفة علاج العصب؟", "عندي ألم شديد في ضرسي"], "quick": ["مواعيد العمل", "الرسوم", "حجز موعد", "التحدث مع موظف"], "greet": "أهلاً! 👋 مرحباً في *Sunrise Dental Care*. أنا مساعد الاستقبال الذكي للعيادة. أشاركك مواعيد العمل والرسوم، أو أحجز لك موعداً. كيف أساعدك؟", "hours": "من الاثنين إلى السبت، 10 ص–2 م و5–9 م (الأحد مغلق)", "address": "محل 4، جرين بارك بلازا، باواي، مومباي", "items": [{"k": "consult", "name": "فحص / استشارة", "price": "₹500", "re": "فحص|استشارة|كشف"}, {"k": "clean", "name": "تنظيف الأسنان", "price": "₹1,500", "re": "تنظيف|جير"}, {"k": "fill", "name": "حشوة", "price": "ابتداءً من ₹1,200", "re": "حشو|تسوس"}, {"k": "rct", "name": "علاج العصب", "price": "ابتداءً من ₹6,000", "re": "عصب|جذور"}, {"k": "ext", "name": "خلع ضرس", "price": "ابتداءً من ₹1,000", "re": "خلع|قلع"}, {"k": "white", "name": "تبييض الأسنان", "price": "₹8,000", "re": "تبييض"}, {"k": "braces", "name": "تقويم / مصففات", "price": "ابتداءً من ₹35,000", "re": "تقويم|مصفف"}, {"k": "implant", "name": "زراعة الأسنان", "price": "ابتداءً من ₹25,000", "re": "زراعة|زرع"}], "itemQ": "أكيد! ما سبب الزيارة؟", "qualify": [], "bookNounCap": "الموعد", "bookPlural": "المواعيد", "stMsgs": "رسائل المرضى", "bookChip": ["حجز موعد"], "with": "د. نيها راو", "withL": "الطبيبة", "booked": "تم الحجز ✅ نراك *{d}، {t}*.\nراسلنا هنا في أي وقت لتغيير الموعد.", "afterPrice": "تحدد الطبيبة التكلفة النهائية بعد الفحص. هل أحجز لك موعداً؟", "faq": [{"re": "دفع|بطاقة|كاش|نقد|تقسيط|UPI", "a": "نقبل الدفع نقداً وعبر UPI وجميع البطاقات. ويتوفر تقسيط بدون فوائد للعلاجات التي تزيد عن ₹10,000."}, {"re": "تأمين|بوليصة", "a": "بخصوص التأمين، سيراجع الموظفون وثيقتك ويردون عليك هنا قريباً.", "alert": "سؤال عن التأمين"}], "urgent": {"re": "ألم|(^|\\s)الم|وجع|يوجع|تورم|انتفاخ|نزيف|طوارئ|عاجل|انكسر|مكسور", "reason": "مريض يشعر بالألم، اتصل الآن", "msg": "سلامتك. أبلغت فريق د. نيها بحالتك كحالة *عاجلة*، وسيتصلون بك قريباً.\nأقرب موعد متاح *{d}، {t}*. هل أحجزه لك؟\nإذا كان هناك نزيف شديد، أو تورم قرب العين أو الرقبة، أو صعوبة في التنفس، فتوجه الآن إلى أقرب قسم طوارئ.", "chips": ["نعم، احجزه", "لا"]}, "humanMsg": "أكيد، طلبت من أحد الموظفين متابعة المحادثة. سيرد عليك أحد من العيادة هنا خلال دقائق في أوقات العمل.", "unknownMsg": "سؤال جيد. حوّلته إلى الموظفين ليعطوك الإجابة الصحيحة، وسيردون عليك هنا قريباً.\nوفي الأثناء يمكنني مشاركة مواعيد العمل أو الرسوم أو حجز موعد.", "alertsEmpty": "لا يوجد شيء بعد. هنا يظهر المرضى الذين يشعرون بالألم والأسئلة التي لا يجيب عنها المساعد.", "info": [["الطبيبة", "د. نيها راو (BDS, MDS)"], ["ساعات العمل", "الاثنين–السبت 10–2، 5–9"], ["الدفع", "نقداً، UPI، بطاقات، تقسيط"]], "play": {"open": ["مرحبا، أريد حجز موعد فحص", "غداً مساءً يناسبني"], "name": "رامي خوري", "after": "هل تقبلون الدفع بالبطاقة؟"}, "ui": {"held": "حجزت لك مبدئياً *{d}، {t}*. ما اسم المريض الكامل؟", "fCust": "المريض", "remindLine": "تذكير قبل يوم وقبل ساعتين", "sumFoot": "يُرسل إلى الطبيبة كل مساء."}}}};</script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const C={
-  name:"Sunrise Dental Care",doctor:"Dr. Neha Rao (BDS, MDS)",
-  address:"Shop 4, Green Park Plaza, Powai, Mumbai",
-  hours:"Mon–Sat 10 AM–2 PM and 5 PM–9 PM, Sunday closed",
-  payment:"Cash, UPI and all cards. No-cost EMI on treatments above ₹10,000.",
-  services:[
-   {k:"consult",re:/check ?-?up|consult|dikha|checkup|जाँच|जांच|चेकअप/i,fee:"₹500",en:"Check-up / consultation",hn:"Check-up / consultation",hi:"जाँच / कंसल्टेशन"},
-   {k:"clean",re:/clean|scal|safai|saaf|सफ़ाई|सफाई/i,fee:"₹1,500",en:"Scaling & cleaning",hn:"Daant ki safai (scaling)",hi:"दाँतों की सफ़ाई"},
-   {k:"fill",re:/fill|cavity|keeda|kida|फिलिंग|कीड़ा/i,fee:"from ₹1,200",en:"Tooth filling",hn:"Filling",hi:"फिलिंग"},
-   {k:"rct",re:/root|rct|\bnas\b|रूट/i,fee:"from ₹6,000",en:"Root canal (RCT)",hn:"Root canal (RCT)",hi:"रूट कैनाल"},
-   {k:"ext",re:/extract|nikal|uKhad|ukhad|remove tooth|निकाल|उखाड़/i,fee:"from ₹1,000",en:"Tooth extraction",hn:"Daant nikalna",hi:"दाँत निकालना"},
-   {k:"white",re:/whit|safed|chamak|सफ़ेद|सफेद/i,fee:"₹8,000",en:"Teeth whitening",hn:"Teeth whitening",hi:"दाँत सफ़ेद करना"},
-   {k:"braces",re:/brace|align|teedh|tedh|clip|ब्रेसेस|टेढ़/i,fee:"from ₹35,000 (consult ₹500)",en:"Braces / aligners",hn:"Braces / aligners",hi:"ब्रेसेस / अलाइनर"},
-   {k:"implant",re:/implant|naya daant|इम्प्लांट/i,fee:"from ₹25,000",en:"Dental implant",hn:"Implant",hi:"इम्प्लांट"}
-  ]
+const C=window.CFG;
+const EN_DAYS=[/\bsun(day)?\b/i,/\bmon(day)?\b/i,/\btue(s|sday)?\b/i,/\bwed(nesday)?\b/i,/\bthu(r|rs|rsday)?\b/i,/\bfri(day)?\b/i,/\bsat(urday)?\b/i];
+const U={
+en:{closedDay:"We're closed that day (*{d}*). Please pick another day:",desk:"AI front desk",kicker:"Live demo",back:"All demos",reset:"Reset",play:"Watch a sample chat",ph:"Message",online:"online",typing:"typing…",biz:"Business account",copy:"Copy",copied:"Copied",tabChat:"Chat",tabDash:"Business view",live:"Live",today:"Today",tomorrow:"Tomorrow",
+ wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],am:"AM",pm:"PM",sec:"s",c:", ",
+ whichDay:"Which day suits you?",nothingFree:"Sorry, *{d}* is fully booked. Please pick another day:",freeTimes:"Here are the free times for *{d}*:",held:"*{d}, {t}* is held for you. What's your full name?",typeName:"Please type your full name.",
+ confirm:"Please confirm",confirmB:"Confirm",changeB:"Change time",taken:"That time was just taken. These are free on *{d}*:",instead:"Sure, which day suits you instead?",cont:"Shall we carry on with your booking?",yesB:"Yes, carry on",
+ welcome:"You're welcome! Message here any time.",noProb:"No problem. I'm here if you need anything else.",hoursMsg:"We're open *{h}*.\nYou can message here any time, I reply 24/7.",whereMsg:"We're at *{a}*.",
+ who:"I'm the AI assistant for *{b}*. I answer questions and book appointments 24/7, and a person from the team can take over any time.",how:"All good here, thanks for asking! How can I help you today?",
+ langsMsg:"I can chat in {l}. Just write in the language you prefer.",cancelled:"Done, your *{d}, {t}* booking is cancelled. Message any time to book again.",noBooking:"I don't see a booking from you yet. Shall I book one?",resched:"No problem, let's move your *{d}, {t}* booking. Which day suits you?",
+ cName:"Name",cDate:"Date",cTime:"Time",cWith:"With",bookedT:"{n} confirmed",pricesT:"Prices",remindLine:"Reminder set for the day before",
+ askedPerson:"Asked for a person",passed:"Question passed to the team",kChats:"Conversations",kAvg:"Avg. reply time",kTeam:"Needs the team",emptyBook:"No bookings yet. Book one in the chat.",urgTag:"Urgent",replyTag:"Reply",cancTag:"Cancelled",
+ convo:"Current conversation",fCust:"Customer",fLang:"Language",fInt:"Interested in",fStat:"Status",sNew:"Waiting for first message",sChat:"Chatting",sBooked:"Booked",sTeam:"Needs the team",unknownName:"New contact",
+ sumHead:"{b}, daily summary for {d}",sumMsgs:"Conversations: {n}",sumTeam:"Needs the team: {n}",sumUrg:"URGENT: ",sumFoot:"Sent to the manager every evening.",sumTitle:"Daily summary",knows:"What the assistant knows",msgLbl:"Message",
+ re:{greet:/^\s*(hi+|hello|hey|hiya|good (morning|evening|afternoon))\b/i,hours:/hours|timing|\bopen\b|close|when are you|what time/i,prices:/price|cost|how much|fee|rate|charge|plans?\b|membership|pricing/i,
+  book:/book|appoint|schedule|slot|viewing|\bview\b|visit|consult|trial|\btry\b|come in|\bsee (it|one|them|the|this|a)|available|this week|next week|weekend|tomorrow|today|reserve/i,
+  where:/address|location|where are|where is|directions|map|located/i,human:/human|real person|\bstaff\b|speak to|talk to|speak with|call me|\bagent\b|manager|receptionist/i,thanks:/thank|thx|cheers|appreciate/i,
+  yes:/^\s*(yes|y|yeah|yep|ok|okay|sure|please|confirm|book it|sounds good|perfect|great)\b/i,no:/^\s*(no|nope|not now|later|nah)\b/i,change:/change|another time|different time|reschedul|move (it|my)/i,cancel:/\bcancel/i,
+  who:/are you (a )?(bot|robot|human|real|ai)|who (are|is) (you|this)|am i (talking|chatting) to/i,how:/how are you|how's it going|how are things/i,langs:/language|speak (spanish|arabic|hindi|english)|habla|español|arabic/i,
+  today:/\btoday\b|\btonight\b/i,tomorrow:/\btomorrow\b|\btmrw?\b/i,days:EN_DAYS,name:/^(my name is|name is|i am|i'm|it's|this is)\s*/i}},
+es:{closedDay:"Ese día estamos cerrados (*{d}*). Elige otro día, por favor:",desk:"Recepción con IA",kicker:"Demo en vivo",back:"Todas las demos",reset:"Reiniciar",play:"Ver un chat de ejemplo",ph:"Mensaje",online:"en línea",typing:"escribiendo…",biz:"Cuenta de empresa",copy:"Copiar",copied:"Copiado",tabChat:"Chat",tabDash:"Vista del negocio",live:"En vivo",today:"Hoy",tomorrow:"Mañana",
+ wd:["dom","lun","mar","mié","jue","vie","sáb"],mo:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],am:"AM",pm:"PM",sec:"s",c:", ",
+ whichDay:"¿Qué día te viene bien?",nothingFree:"No quedan horarios libres para *{d}*. Elige otro día, por favor:",freeTimes:"Horarios libres para *{d}*:",held:"Aparté *{d}, {t}* para ti. ¿Cuál es tu nombre completo?",typeName:"Escribe tu nombre completo, por favor.",
+ confirm:"Confirma, por favor",confirmB:"Confirmar",changeB:"Cambiar hora",taken:"Esa hora se acaba de ocupar. Estas están libres para *{d}*:",instead:"Claro, ¿qué otro día te viene bien?",cont:"¿Seguimos con tu reserva?",yesB:"Sí, seguir",
+ welcome:"¡De nada! Escríbenos cuando quieras.",noProb:"Sin problema. Aquí estoy si necesitas algo más.",hoursMsg:"Abrimos *{h}*.\nPuedes escribir aquí a cualquier hora, respondo 24/7.",whereMsg:"Estamos en *{a}*.",
+ who:"Soy el asistente con IA de *{b}*. Respondo preguntas y reservo citas 24/7, y una persona del equipo puede continuar en cualquier momento.",how:"¡Todo bien por aquí, gracias! ¿En qué te puedo ayudar hoy?",
+ langsMsg:"Puedo conversar en {l}. Escribe en el idioma que prefieras.",cancelled:"Listo, cancelé tu reserva del *{d}, {t}*. Escríbenos cuando quieras para reservar de nuevo.",noBooking:"Todavía no veo una reserva tuya. ¿Te reservo una?",resched:"Sin problema, cambiemos tu reserva del *{d}, {t}*. ¿Qué día te viene bien?",
+ cName:"Nombre",cDate:"Fecha",cTime:"Hora",cWith:"Con",bookedT:"{n} confirmada",pricesT:"Precios",remindLine:"Recordatorio programado para el día anterior",
+ askedPerson:"Pidió hablar con una persona",passed:"Pregunta pasada al equipo",kChats:"Conversaciones",kAvg:"Respuesta media",kTeam:"Para el equipo",emptyBook:"Todavía no hay reservas. Haz una en el chat.",urgTag:"Urgente",replyTag:"Responder",cancTag:"Cancelada",
+ convo:"Conversación actual",fCust:"Cliente",fLang:"Idioma",fInt:"Le interesa",fStat:"Estado",sNew:"Esperando el primer mensaje",sChat:"Conversando",sBooked:"Reservado",sTeam:"Para el equipo",unknownName:"Contacto nuevo",
+ sumHead:"{b}, resumen del {d}",sumMsgs:"Conversaciones: {n}",sumTeam:"Para el equipo: {n}",sumUrg:"URGENTE: ",sumFoot:"Se envía al gerente cada tarde.",sumTitle:"Resumen del día",knows:"Lo que sabe el asistente",msgLbl:"Mensaje",
+ re:{greet:/^\s*(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|qu[eé] tal)\b/i,hours:/horario|abren|abierto|cierran|a qu[eé] hora/i,prices:/precio|cu[aá]nto|cuesta|costo|tarifa|cobran|planes?\b|membres[ií]a/i,
+  book:/reserv|cita|agendar|programar|consulta|prueba|probar|clase gratis|disponib|ma[ñn]ana|\bhoy\b|esta semana|el s[aá]bado|el domingo|ver (uno|una|la|el)/i,
+  where:/direcci[oó]n|d[oó]nde est[aá]n|ubicaci[oó]n|d[oó]nde queda/i,human:/persona real|una persona|humano|hablar con|el personal|ll[aá]m(ame|enme)|gerente|recepci/i,thanks:/gracias/i,
+  yes:/^\s*(s[ií]|claro|vale|ok|de acuerdo|confirm|perfecto|por favor|dale)/i,no:/^\s*(no|ahora no|luego)\b/i,change:/cambiar|otra hora|otro d[ií]a|reprogram|mover/i,cancel:/cancel/i,
+  who:/eres (un )?(bot|robot|humano|real|ia)|qui[eé]n eres|con qui[eé]n hablo/i,how:/c[oó]mo est[aá]s|qu[eé] tal est[aá]s/i,langs:/idioma|hablas (ingl[eé]s|espa[ñn]ol)|english/i,
+  today:/\bhoy\b|esta noche/i,tomorrow:/\bma[ñn]ana\b/i,days:[/domingo/i,/lunes/i,/martes/i,/mi[eé]rcoles/i,/jueves/i,/viernes/i,/s[aá]bado/i],name:/^(me llamo|mi nombre es|soy)\s*/i}},
+ar:{closedDay:"نكون مغلقين في ذلك اليوم (*{d}*). اختر يوماً آخر من فضلك:",desk:"الاستقبال الذكي",kicker:"عرض مباشر",back:"كل العروض",reset:"إعادة",play:"شاهد محادثة تجريبية",ph:"رسالة",online:"متصل",typing:"يكتب…",biz:"حساب تجاري",copy:"نسخ",copied:"تم النسخ",tabChat:"المحادثة",tabDash:"عرض الوكالة",live:"مباشر",today:"اليوم",tomorrow:"غداً",
+ wd:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],mo:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],am:"ص",pm:"م",sec:"ث",c:"، ",
+ whichDay:"أي يوم يناسبك؟",nothingFree:"لا توجد مواعيد متاحة: *{d}*. اختر يوماً آخر من فضلك:",freeTimes:"المواعيد المتاحة: *{d}*",held:"حجزت لك مبدئياً *{d}، {t}*. ما اسمك الكامل؟",typeName:"اكتب اسمك الكامل من فضلك.",
+ confirm:"يرجى التأكيد",confirmB:"تأكيد",changeB:"تغيير الموعد",taken:"هذا الموعد حُجز للتو. المواعيد المتاحة: *{d}*",instead:"أكيد، أي يوم آخر يناسبك؟",cont:"هل نكمل الحجز؟",yesB:"نعم، نكمل",
+ welcome:"العفو! راسلنا في أي وقت.",noProb:"لا مشكلة. أنا هنا إذا احتجت أي شيء.",hoursMsg:"نعمل *{h}*.\nيمكنك المراسلة هنا في أي وقت، أرد على مدار الساعة.",whereMsg:"مكتبنا في *{a}*.",
+ who:"أنا المساعد الذكي لـ *{b}*. أجيب عن الأسئلة وأحجز المواعيد على مدار الساعة، ويمكن لأحد أفراد الفريق متابعة المحادثة في أي وقت.",how:"بخير، شكراً لسؤالك! كيف يمكنني مساعدتك اليوم؟",
+ langsMsg:"يمكنني التحدث بـ {l}. اكتب باللغة التي تفضلها.",cancelled:"تم، ألغيت حجزك يوم *{d}، {t}*. راسلنا في أي وقت لحجز جديد.",noBooking:"لا أرى حجزاً باسمك بعد. هل أحجز لك؟",resched:"لا مشكلة، لنغيّر موعدك *{d}، {t}*. أي يوم يناسبك؟",
+ cName:"الاسم",cDate:"التاريخ",cTime:"الوقت",cWith:"مع",bookedT:"تم تأكيد {n}",pricesT:"الأسعار",remindLine:"سيصلك تذكير قبل يوم",
+ askedPerson:"طلب التحدث مع شخص",passed:"سؤال حُوّل إلى الفريق",kChats:"المحادثات",kAvg:"متوسط وقت الرد",kTeam:"تحتاج الفريق",emptyBook:"لا توجد حجوزات بعد. احجز من المحادثة.",urgTag:"عاجل",replyTag:"رد",cancTag:"ملغى",
+ convo:"المحادثة الحالية",fCust:"العميل",fLang:"اللغة",fInt:"مهتم بـ",fStat:"الحالة",sNew:"بانتظار أول رسالة",sChat:"يتحدث",sBooked:"تم الحجز",sTeam:"تحتاج الفريق",unknownName:"جهة اتصال جديدة",
+ sumHead:"{b}، ملخص يوم {d}",sumMsgs:"المحادثات: {n}",sumTeam:"تحتاج الفريق: {n}",sumUrg:"عاجل: ",sumFoot:"يُرسل إلى المدير كل مساء.",sumTitle:"الملخص اليومي",knows:"ما يعرفه المساعد",msgLbl:"الرسالة",
+ re:{greet:/^\s*(مرحبا|مرحباً|هلا|السلام عليكم|اهلا|أهلا|صباح الخير|مساء الخير)/,hours:/ساعات|مواعيد العمل|متى تفتح|دوام|مفتوح/,prices:/سعر|أسعار|اسعار|(^|\s)كم(\s|$)|تكلفة|بكم|رسوم/,
+  book:/حجز|احجز|موعد|معاينة|زيارة|أشوف|اشوف|متاح|بكرة|غدا|غداً|اليوم|هالأسبوع|هذا الأسبوع|تجربة|حصة|استشارة/,
+  where:/عنوان|وين|أين|موقع|لوكيشن/,human:/موظف|(^|\s)شخص(?=$|\s|[؟?.!،])|مع شخص|وكيل|أكلم|اكلم|اتصلوا بي|مدير|الاستقبال|التحدث مع/,thanks:/شكرا|شكراً|مشكور/,
+  yes:/^\s*(نعم|ايوه|أيوه|اي(?=\s|$)|تمام|اوكي|أكيد|اكيد|موافق|تأكيد)/,no:/^\s*(لا(?=\s|$|[؟?.!،])|مو الحين|بعدين)/,change:/تغيير|غيّر|وقت ثاني|موعد آخر|يوم آخر/,cancel:/إلغاء|الغاء|ألغي|الغي/,
+  who:/مين انت|من أنت|من انت|هل انت (بوت|روبوت|انسان)|هل أنت (بوت|روبوت|إنسان)/,how:/كيف حالك|شلونك|كيفك/,langs:/لغة|لغات|إنجليزي|انجليزي/,
+  today:/اليوم/,tomorrow:/بكرة|غدا|غداً|بكره/,days:[/الأحد|الاحد/,/الاثنين|الإثنين/,/الثلاثاء/,/الأربعاء|الاربعاء/,/الخميس/,/الجمعة/,/السبت/],name:/^(اسمي|أنا|انا)\s*/}},
+hi:{closedDay:"उस दिन (*{d}*) हम बंद रहते हैं। कोई और दिन चुनिए:",desk:"AI फ्रंट डेस्क",kicker:"लाइव डेमो",back:"सभी डेमो",reset:"रीसेट",play:"सैंपल चैट देखें",ph:"मैसेज",online:"ऑनलाइन",typing:"लिख रहा है…",biz:"बिज़नेस अकाउंट",copy:"कॉपी",copied:"कॉपी हो गया",tabChat:"चैट",tabDash:"बिज़नेस व्यू",live:"लाइव",today:"आज",tomorrow:"कल",
+ wd:["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],mo:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],am:"AM",pm:"PM",sec:"से",c:", ",
+ whichDay:"कौन सा दिन ठीक रहेगा?",nothingFree:"*{d}* को कोई समय खाली नहीं है। कोई और दिन चुनिए:",freeTimes:"*{d}* के खाली समय:",held:"*{d}, {t}* आपके लिए होल्ड कर दिया। आपका पूरा नाम बताइए?",typeName:"अपना पूरा नाम लिख दीजिए।",
+ confirm:"कृपया कन्फ़र्म करें",confirmB:"कन्फ़र्म",changeB:"समय बदलें",taken:"यह समय अभी बुक हो गया। *{d}* को ये खाली हैं:",instead:"ठीक है, कौन सा दूसरा दिन ठीक रहेगा?",cont:"बुकिंग आगे बढ़ाएँ?",yesB:"हाँ, आगे बढ़ें",
+ welcome:"आपका स्वागत है! कभी भी मैसेज कीजिए।",noProb:"कोई बात नहीं। कुछ और चाहिए तो बताइए।",hoursMsg:"हम *{h}* खुले हैं।\nमैसेज आप कभी भी कर सकते हैं, मैं 24/7 जवाब देता हूँ।",whereMsg:"हमारा पता: *{a}*",
+ who:"मैं *{b}* का AI असिस्टेंट हूँ। मैं 24/7 सवालों के जवाब देता हूँ और बुकिंग करता हूँ, और टीम का कोई भी सदस्य कभी भी बात सँभाल सकता है।",how:"मैं ठीक हूँ, पूछने के लिए धन्यवाद! बताइए, मैं कैसे मदद करूँ?",
+ langsMsg:"मैं {l} में बात कर सकता हूँ। जिस भाषा में चाहें, लिखिए।",cancelled:"हो गया, *{d}, {t}* की बुकिंग रद्द कर दी। फिर से बुक करना हो तो मैसेज कीजिए।",noBooking:"आपकी कोई बुकिंग अभी नहीं दिख रही। बुक कर दूँ?",resched:"कोई बात नहीं, *{d}, {t}* वाली बुकिंग बदलते हैं। कौन सा दिन ठीक रहेगा?",
+ cName:"नाम",cDate:"तारीख़",cTime:"समय",cWith:"किसके साथ",bookedT:"{n} कन्फ़र्म",pricesT:"कीमतें",remindLine:"एक दिन पहले रिमाइंडर आएगा",
+ askedPerson:"किसी व्यक्ति से बात करनी है",passed:"सवाल टीम को भेजा",kChats:"बातचीत",kAvg:"औसत जवाब समय",kTeam:"टीम के लिए",emptyBook:"अभी कोई बुकिंग नहीं। चैट से बुक कीजिए।",urgTag:"अर्जेंट",replyTag:"जवाब दें",cancTag:"रद्द",
+ convo:"अभी की बातचीत",fCust:"ग्राहक",fLang:"भाषा",fInt:"रुचि",fStat:"स्थिति",sNew:"पहले मैसेज का इंतज़ार",sChat:"बात चल रही है",sBooked:"बुक हो गया",sTeam:"टीम के लिए",unknownName:"नया संपर्क",
+ sumHead:"{b}, {d} का सारांश",sumMsgs:"बातचीत: {n}",sumTeam:"टीम के लिए: {n}",sumUrg:"अर्जेंट: ",sumFoot:"हर शाम मैनेजर को भेजा जाता है।",sumTitle:"दिन का सारांश",knows:"असिस्टेंट क्या जानता है",msgLbl:"मैसेज",
+ re:{greet:/^\s*(नमस्ते|नमस्कार|हेलो|हाय)/,hours:/(^|\s)समय|कब खुल|खुलता|खुलते|बंद होता|बंद होते|टाइमिंग|कब तक/,prices:/फीस|फ़ीस|कितना|कितनी|कितने|ख़र्च|खर्च|पैसे|चार्ज|कीमत|क़ीमत|दाम|रेट/,
+  book:/बुक|अपॉइंटमेंट|स्लॉट|मिलेगा|आना है|दिखाना|विज़िट|विजिट|कंसल्टेशन|ट्रायल|ट्राई|रिज़र्व|इस हफ़्ते|(^|\s)(आज|कल)(?=$|\s|[?,।!.])/,where:/पता|कहाँ|कहां|लोकेशन/,human:/स्टाफ़|स्टाफ|किसी से बात|इंसान|एजेंट से बात|रिसेप्शन|किसी व्यक्ति|मैनेजर/,thanks:/धन्यवाद|शुक्रिया/,
+  yes:/^\s*(हाँ|हां|जी|ठीक|ओके|कन्फ़र्म)/,no:/^\s*(नहीं|ना(?=\s|$))/,change:/बदल|शिफ़्ट|दूसरा समय/,cancel:/रद्द|कैंसल/,
+  who:/तुम कौन|आप कौन|रोबोट|बॉट/,how:/कैसे हो|कैसे हैं/,langs:/भाषा|अंग्रेज़ी|इंग्लिश/,
+  today:/(^|\s)आज(?=$|\s|[?,।!.])/,tomorrow:/(^|\s)कल(?=$|\s|[?,।!.])/,days:[/रविवार|इतवार/,/सोमवार/,/मंगलवार/,/बुधवार/,/गुरुवार/,/शुक्रवार/,/शनिवार/],name:/^(मेरा नाम|नाम)\s*(है)?\s*/}},
+hn:{closedDay:"Us din (*{d}*) clinic band rehta hai. Koi aur din chuniye:",desk:"AI front desk",kicker:"Live demo",back:"All demos",reset:"Reset",play:"Sample chat dekho",ph:"Message",online:"online",typing:"typing…",biz:"Business account",copy:"Copy",copied:"Copied",tabChat:"Chat",tabDash:"Clinic view",live:"Live",today:"Aaj",tomorrow:"Kal",
+ wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],am:"AM",pm:"PM",sec:"s",c:", ",
+ whichDay:"Kaunsa din theek rahega?",nothingFree:"*{d}* ko koi slot free nahi hai. Koi aur din chuniye:",freeTimes:"*{d}* ke free slots:",held:"*{d}, {t}* aapke liye hold kar diya. Patient ka poora naam bataiye?",typeName:"Patient ka naam type kar dijiye.",
+ confirm:"Confirm kar dijiye",confirmB:"Confirm",changeB:"Time badlo",taken:"Ye time abhi book ho gaya. *{d}* ko ye free hain:",instead:"Theek hai, kaunsa doosra din chalega?",cont:"Booking aage badhayein?",yesB:"Haan, aage badho",
+ welcome:"Welcome ji! Apna khayal rakhiye 😊",noProb:"Koi baat nahi. Kuch aur chahiye to bataiye.",hoursMsg:"Clinic *{h}* khula hai.\nMessage aap kabhi bhi kar sakte hain, main 24/7 reply karta hoon.",whereMsg:"Clinic *{a}* pe hai.",
+ who:"Main *{b}* ka AI assistant hoon. 24/7 sawaalon ke jawaab deta hoon aur appointment book karta hoon, aur staff kabhi bhi baat sambhaal sakta hai.",how:"Main badhiya hoon, poochne ke liye thanks! Bataiye, kaise help karoon?",
+ langsMsg:"Main {l} mein baat kar sakta hoon. Jis language mein chahein, likhiye.",cancelled:"Ho gaya, *{d}, {t}* ka appointment cancel kar diya. Dobara book karna ho to message kijiye.",noBooking:"Aapki koi booking abhi nahi dikh rahi. Book kar doon?",resched:"Koi baat nahi, *{d}, {t}* wala appointment shift karte hain. Kaunsa din theek rahega?",
+ cName:"Naam",cDate:"Date",cTime:"Time",cWith:"Doctor",bookedT:"{n} confirm",pricesT:"Fees",remindLine:"Ek din pehle aur 2 ghante pehle reminder aayega",
+ askedPerson:"Staff se baat karni hai",passed:"Sawaal staff ko bheja",kChats:"Conversations",kAvg:"Avg. reply time",kTeam:"Staff ke liye",emptyBook:"Abhi koi booking nahi. Chat se book kijiye.",urgTag:"Urgent",replyTag:"Reply",cancTag:"Cancelled",
+ convo:"Abhi ki baatcheet",fCust:"Patient",fLang:"Language",fInt:"Interest",fStat:"Status",sNew:"Pehle message ka wait",sChat:"Baat chal rahi hai",sBooked:"Booked",sTeam:"Staff ke liye",unknownName:"Naya contact",
+ sumHead:"{b}, {d} ka summary",sumMsgs:"Conversations: {n}",sumTeam:"Staff ke liye: {n}",sumUrg:"URGENT: ",sumFoot:"Roz shaam doctor ko bheja jaata hai.",sumTitle:"Daily summary",knows:"Assistant kya jaanta hai",msgLbl:"Message",
+ re:{greet:/^\s*(namaste|namaskar|hello|hi+|hey)\b/i,hours:/timing|kab tak|kab khul|khula|\bband\b|samay|time kya/i,prices:/kitna|kitni|kitne|fees?\b|charge|kharcha|paisa|paise|rate/i,
+  book:/book|appoint|slot|milega|milna|aana|aa sakt|dikhana|visit/i,where:/kahan|kaha\b|address|pata\b|location/i,human:/staff|insaan|baat kar|baat karni|call karo|doctor se baat/i,thanks:/thank|shukriya|dhanyavad/i,
+  yes:/^\s*(haan|ha|han|ji|theek|thik|ok|okay|done|chalega|confirm)\b/i,no:/^\s*(nahi|nhi|na|mat)\b/i,change:/badal|badl|shift|postpone|doosra time/i,cancel:/cancel|radd/i,
+  who:/tum kaun|aap kaun|bot ho|robot ho|insaan ho/i,how:/kaise ho|kaise hain|kya haal/i,langs:/language|bhasha|english mein|hindi mein/i,
+  today:/\baaj\b/i,tomorrow:/\bkal\b/i,days:[/ravivar|itwar|sunday/i,/somvar|monday/i,/mangalvar|tuesday/i,/budhvar|wednesday/i,/guruvar|thursday/i,/shukravar|friday/i,/shanivar|saturday/i],name:/^(mera naam|naam)\s*(hai)?\s*/i}}
 };
-const SLOTS=["10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"];
-const L={
- greet:{en:"Hi! 👋 Welcome to *Sunrise Dental Care*. I'm the clinic's AI front desk. I can share timings and fees, or book your appointment. How can I help?",hn:"Namaste! 👋 Main *Sunrise Dental Care* ka AI front desk hoon. Timings, fees ya appointment booking, sab mein help kar sakta hoon. Bataiye kya chahiye?",hi:"नमस्ते! 👋 मैं *Sunrise Dental Care* का AI फ्रंट डेस्क हूँ। टाइमिंग, फीस या अपॉइंटमेंट बुकिंग में मदद कर सकता हूँ। बताइए क्या चाहिए?"},
- timing:{en:"We're open *Mon–Sat, 10 AM–2 PM and 5–9 PM*. Sunday closed.\nYou can message here anytime, I reply 24/7.",hn:"Clinic *Mon–Sat, subah 10 se 2 aur shaam 5 se 9* khula hai. Sunday band rehta hai.\nMessage aap kabhi bhi kar sakte hain, main 24/7 reply karta hoon.",hi:"क्लिनिक *सोम–शनि, सुबह 10 से 2 और शाम 5 से 9* खुला है। रविवार बंद रहता है।\nमैसेज आप कभी भी कर सकते हैं, मैं 24/7 जवाब देता हूँ।"},
- feesHead:{en:"Here are our fees:",hn:"Hamari fees ye hai:",hi:"हमारी फीस:"},
- feesTail:{en:"Treatment cost is confirmed by the doctor after the check-up. Shall I book a slot?",hn:"Final kharcha doctor check-up ke baad batayenge. Slot book kar doon?",hi:"इलाज का फ़ाइनल ख़र्च डॉक्टर जाँच के बाद बताएँगे। स्लॉट बुक कर दूँ?"},
- feeOne:{en:"*{n}*: {f}.\nThe doctor confirms the final cost after the check-up. Shall I book a slot?",hn:"*{n}*: {f}.\nFinal kharcha doctor check-up ke baad batayenge. Slot book kar doon?",hi:"*{n}*: {f}।\nफ़ाइनल ख़र्च डॉक्टर जाँच के बाद बताएँगे। स्लॉट बुक कर दूँ?"},
- services:{en:"We offer:",hn:"Ye treatments hote hain:",hi:"हमारे यहाँ ये इलाज होते हैं:"},
- location:{en:"We're at *{a}*.\nDr. Neha Rao sees all patients.",hn:"Clinic *{a}* pe hai.\nDr. Neha Rao saare patients dekhti hain.",hi:"क्लिनिक *{a}* पर है।\nडॉ. नेहा राव सभी मरीज़ों को देखती हैं।"},
- payment:{en:"We take cash, UPI and all cards. No-cost EMI is available on treatments above ₹10,000.",hn:"Cash, UPI aur saare cards chalte hain. ₹10,000 se upar ke treatment pe no-cost EMI bhi hai.",hi:"कैश, UPI और सभी कार्ड चलते हैं। ₹10,000 से ऊपर के इलाज पर नो-कॉस्ट EMI भी है।"},
- askService:{en:"Sure! What is the visit for?",hn:"Zaroor! Kis cheez ke liye aana hai?",hi:"ज़रूर! किस लिए आना है?"},
- askDay:{en:"Which day suits you?",hn:"Kaunsa din theek rahega?",hi:"कौन सा दिन ठीक रहेगा?"},
- sunday:{en:"The clinic is closed on Sunday. Please pick another day:",hn:"Sunday clinic band rehta hai. Koi aur din chuniye:",hi:"रविवार क्लिनिक बंद रहता है। कोई और दिन चुनिए:"},
- askSlot:{en:"Free slots on *{d}*:",hn:"*{d}* ke free slots:",hi:"*{d}* के खाली स्लॉट:"},
- full:{en:"*{d}* is fully booked. Please pick another day:",hn:"*{d}* full hai. Koi aur din chuniye:",hi:"*{d}* पूरा बुक है। कोई और दिन चुनिए:"},
- taken:{en:"That time is taken. These are free on *{d}*:",hn:"Ye time book ho chuka hai. *{d}* ko ye free hain:",hi:"यह समय बुक है। *{d}* को ये खाली हैं:"},
- askName:{en:"*{d}, {t}* is held for you. What's the patient's name?",hn:"*{d}, {t}* aapke liye hold kar diya. Patient ka naam bataiye?",hi:"*{d}, {t}* आपके लिए होल्ड कर दिया। मरीज़ का नाम बताइए?"},
- confirm:{en:"Please confirm:\n*{nm}*\n{s}\n{d}, {t}\nDr. Neha Rao",hn:"Confirm kar dijiye:\n*{nm}*\n{s}\n{d}, {t}\nDr. Neha Rao",hi:"कन्फ़र्म कर दीजिए:\n*{nm}*\n{s}\n{d}, {t}\nडॉ. नेहा राव"},
- booked:{en:"Booked ✅ See you on *{d} at {t}*.\nI'll send a reminder the day before and 2 hours before. Message here anytime to change it.",hn:"Appointment book ho gaya ✅ *{d}, {t}* ko milte hain.\nEk din pehle aur 2 ghante pehle reminder aayega. Time badalna ho to yahin message kar dijiye.",hi:"अपॉइंटमेंट बुक हो गया ✅ *{d}, {t}* को मिलते हैं।\nएक दिन पहले और 2 घंटे पहले रिमाइंडर आएगा। समय बदलना हो तो यहीं मैसेज कीजिए।"},
- pain:{en:"Sorry you're in pain. I've flagged this to Dr. Neha's team as *urgent*, someone will call you shortly.\nThe earliest slot is *{d}, {t}*. Shall I book it?\nIf there's heavy bleeding, swelling near the eye or neck, or trouble breathing, please go to the nearest hospital emergency now.",hn:"Dard ke liye sorry. Maine Dr. Neha ki team ko *urgent* alert bhej diya hai, wo jaldi call karenge.\nSabse jaldi slot *{d}, {t}* hai. Book kar doon?\nAgar bahut khoon aa raha hai, aankh ya gale tak sujan hai, ya saans mein dikkat hai, to abhi nearest hospital emergency jaiye.",hi:"दर्द के लिए माफ़ कीजिए। मैंने डॉ. नेहा की टीम को *अर्जेंट* अलर्ट भेज दिया है, वे जल्दी कॉल करेंगे।\nसबसे जल्दी स्लॉट *{d}, {t}* है। बुक कर दूँ?\nअगर बहुत ख़ून आ रहा है, आँख या गले तक सूजन है, या साँस में दिक़्क़त है, तो अभी नज़दीकी अस्पताल की इमरजेंसी जाइए।"},
- human:{en:"Sure, I've asked our staff to take over. Someone from the clinic will reply here within a few minutes during clinic hours.",hn:"Theek hai, maine staff ko bata diya hai. Clinic time mein kuch hi minute mein koi yahin reply karega.",hi:"ठीक है, मैंने स्टाफ़ को बता दिया है। क्लिनिक समय में कुछ ही मिनट में कोई यहीं जवाब देगा।"},
- unknown:{en:"Good question. I've passed it to our staff so you get the right answer, they'll reply here soon.\nMeanwhile I can share timings, fees or book a slot.",hn:"Achha sawaal hai. Sahi jawaab ke liye maine staff ko bhej diya, wo jaldi yahin reply karenge.\nTab tak main timings, fees ya booking mein help kar sakta hoon.",hi:"अच्छा सवाल है। सही जवाब के लिए मैंने स्टाफ़ को भेज दिया है, वे जल्दी यहीं जवाब देंगे।\nतब तक मैं टाइमिंग, फीस या बुकिंग में मदद कर सकता हूँ।"},
- thanks:{en:"You're welcome! Take care 😊",hn:"Welcome ji! Apna khayal rakhiye 😊",hi:"आपका स्वागत है! अपना ख़याल रखिए 😊"},
- resched:{en:"No problem, let's move your *{d}, {t}* appointment. Pick a new day:",hn:"Koi baat nahi, *{d}, {t}* wala appointment shift karte hain. Naya din chuniye:",hi:"कोई बात नहीं, *{d}, {t}* वाला अपॉइंटमेंट बदलते हैं। नया दिन चुनिए:"},
- cancelled:{en:"Done, your *{d}, {t}* appointment is cancelled. Message anytime to book again.",hn:"Ho gaya, *{d}, {t}* ka appointment cancel kar diya. Dobara book karna ho to message kijiye.",hi:"हो गया, *{d}, {t}* का अपॉइंटमेंट रद्द कर दिया। फिर से बुक करना हो तो मैसेज कीजिए।"},
- noBooking:{en:"I don't see a booking on this number yet. Shall I book one?",hn:"Is number pe abhi koi booking nahi hai. Book kar doon?",hi:"इस नंबर पर अभी कोई बुकिंग नहीं है। बुक कर दूँ?"},
- reminder:{en:"Reminder: *{nm}*, your appointment at Sunrise Dental Care is *{d} at {t}* with Dr. Neha Rao.\nReply *1* to confirm or *2* to reschedule.",hn:"Reminder: *{nm}* ji, Sunrise Dental Care mein aapka appointment *{d}, {t}* ko hai.\nConfirm ke liye *1*, time badalne ke liye *2* bhejiye.",hi:"रिमाइंडर: *{nm}* जी, Sunrise Dental Care में आपका अपॉइंटमेंट *{d}, {t}* को है।\nकन्फ़र्म के लिए *1*, समय बदलने के लिए *2* भेजिए।"},
- insure:{en:"For insurance, our staff will check your policy and reply here soon.",hn:"Insurance ke liye staff aapki policy check karke yahin reply karega.",hi:"बीमा के लिए स्टाफ़ आपकी पॉलिसी देखकर यहीं जवाब देगा।"},
- seeYou:{en:"Thank you, see you then!",hn:"Thank you, milte hain!",hi:"धन्यवाद, मिलते हैं!"},
- continue:{en:"Shall we continue the booking?",hn:"Booking aage badhayein?",hi:"बुकिंग आगे बढ़ाएँ?"},
- nameAgain:{en:"Please type the patient's name.",hn:"Patient ka naam type kar dijiye.",hi:"मरीज़ का नाम लिख दीजिए।"}
-};
-const CH={
- quick:{en:["Timings","Fees","Book appointment","Talk to staff"],hn:["Timings?","Fees kitni hai?","Appointment book karna hai","Staff se baat"],hi:["समय","फीस","अपॉइंटमेंट बुक करें","स्टाफ़ से बात"]},
- conf:{en:["Confirm","Change time"],hn:["Confirm","Time badlo"],hi:["कन्फ़र्म","समय बदलें"]},
- yn:{en:["Yes, book it","No"],hn:["Haan, book karo","Nahi"],hi:["हाँ, बुक करें","नहीं"]},
- book:{en:["Book a slot"],hn:["Slot book karo"],hi:["स्लॉट बुक करें"]}
-};
-let S,busy=false;
-const fresh=()=>({msgs:[],bookings:[],alerts:[],flow:null,pend:null,lang:"hn",lastSvc:null,times:[],chats:0,remind:null});
+const LN={en:"English",es:"Español",ar:"العربية",hi:"हिन्दी",hn:"Hinglish"};
+const ENR=U.en.re;
+const BKW=/book|appoint|reserv|cita|trial|class|viewing|consult|visita|clase|حجز|موعد|حصة|معاينة|استشارة|बुकिंग|अपॉइंटमेंट|क्लास|विज़िट|कंसल्टेशन|ट्रायल/i;
+let drawn=0,lang,u,L,items,bitems,faq,urgentRx,S,busy=false,playing=false,seen=0;
+function setLang(lg,keep){lang=C.langs.includes(lg)?lg:C.langs[0];L=C.L[lang];u=Object.assign({},U[lang],L.ui||{});u.re=U[lang].re;
+ items=L.items.map(x=>({...x,rx:new RegExp(x.re,"i")}));bitems=(L.bookItems||L.items).map(x=>({...x,rx:new RegExp(x.re,"i")}));
+ faq=L.faq.map(f=>({...f,rx:new RegExp(f.re,"i")}));urgentRx=new RegExp(L.urgent.re,"i");
+ document.documentElement.lang=lang==="hn"?"en-IN":lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ try{sessionStorage.setItem("vy-lang-"+C.slug,lang)}catch(e){}
+ if(!keep){S=fresh();drawn=0}else drawn=S.msgs.length;drawStatic();drawAll()}
+const R=(k,t)=>u.re[k].test(t)||ENR[k].test(t);
+const fresh=()=>({msgs:[],bookings:[],alerts:[],flow:null,last:null,times:[],chats:0,name:null,offer:null,status:null,newB:-1,newA:-1});
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const parseYmd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
-const t12=hm=>{let[h,m]=hm.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+pad(m)+" "+ap};
+const pymd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const t12=hm=>{let[h,m]=hm.split(":").map(Number);const ap=h>=12?u.pm:u.am;h=h%12||12;return h+":"+pad(m)+" "+ap};
 const now=()=>new Date();
-const clock=()=>{const d=now();let h=d.getHours()%12||12;return h+":"+pad(d.getMinutes())+" "+(d.getHours()>=12?"PM":"AM")};
-const WD={en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],hi:["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"]};
-const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function dayLabel(s,lg){const d=parseYmd(s),t=parseYmd(ymd(now())),diff=Math.round((d-t)/864e5);
- if(diff===0)return{en:"Today",hn:"Aaj",hi:"आज"}[lg];if(diff===1)return{en:"Tomorrow",hn:"Kal",hi:"कल"}[lg];
- return (lg==="hi"?WD.hi:WD.en)[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()]}
+const clock=()=>t12(pad(now().getHours())+":"+pad(now().getMinutes()));
+function dayLabel(s){const d=pymd(s),t=pymd(ymd(now())),diff=Math.round((d-t)/864e5);if(diff===0)return u.today;if(diff===1)return u.tomorrow;return u.wd[d.getDay()]+" "+d.getDate()+" "+u.mo[d.getMonth()]}
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
-function isFree(date,hm){
- if(parseYmd(date).getDay()===0)return false;
+function isFree(date,hm){const d=pymd(date);if(C.closed.includes(d.getDay()))return false;
  if(date===ymd(now())){const n=now();const[h,m]=hm.split(":").map(Number);if(h*60+m<=n.getHours()*60+n.getMinutes()+30)return false}
- if(S.bookings.some(b=>b.date===date&&b.time===hm))return false;
- return hash(date+hm)%100>=38}
-function freeSlots(date,period){return SLOTS.filter(t=>isFree(date,t)&&(!period||(period==="am"?+t.slice(0,2)<14:+t.slice(0,2)>=17)))}
-function openDays(n=6){const out=[];const d=parseYmd(ymd(now()));for(let i=0;out.length<n&&i<20;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=ymd(x);if(x.getDay()!==0&&freeSlots(s).length)out.push(s)}return out}
-function fill(str,o){return str.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"")}
-const tr=(k,o={})=>fill(L[k][S.lang],o);
-function detectLang(t){if(/[\u0900-\u097F]/.test(t))return"hi";
- if(/\b(kya|hai|hain|kitna|kitni|kitne|kab|mujhe|muje|chahiye|karna|karo|kar|ho|nahi|nhi|haan|han|aap|mera|meri|dard|kal|aaj|baje|bhai|ji|theek|thik|milega|hoga|daant|dant|safai|kaise|kaha|kahan|shaam|subah|wala|wali|ka|ki|ke|se|mein|pe|bata|batao|dikhana)\b/i.test(t))return"hn";
- if(/[a-z]{3,}/i.test(t))return"en";return null}
-function svcOf(t){return C.services.find(s=>s.re.test(t))||null}
-function svcName(s){return s?s[S.lang]:""}
-function parseDay(t){const d=parseYmd(ymd(now()));
- if(/parso|day after|परसों/i.test(t)){d.setDate(d.getDate()+2);return ymd(d)}
- if(/\b(kal|tomorrow|tmrw|tmr)\b|कल/i.test(t)){d.setDate(d.getDate()+1);return ymd(d)}
- if(/\b(aaj|today|abhi)\b|आज/i.test(t))return ymd(d);
- const names=[/\b(sun|sunday|ravivar|itwar)\b|रविवार|इतवार/i,/\b(mon|monday|somvar)\b|सोम/i,/\b(tue|tues|tuesday|mangalvar)\b|मंगल/i,/\b(wed|wednesday|budhvar)\b|बुध/i,/\b(thu|thur|thursday|guruvar)\b|गुरु/i,/\b(fri|friday|shukravar)\b|शुक्र/i,/\b(sat|saturday|shanivar)\b|शनि/i];
- for(let i=0;i<7;i++)if(names[i].test(t)){const x=new Date(d);let k=(i-d.getDay()+7)%7;x.setDate(d.getDate()+k);return ymd(x)}
- const m=t.match(/\b(\d{1,2})\s*(dec|jan|feb)/i);if(m){const mo=MO.findIndex(x=>x.toLowerCase()===m[2].toLowerCase());let x=new Date(d.getFullYear(),mo,+m[1]);if(x<d)x.setFullYear(x.getFullYear()+1);return ymd(x)}
- return null}
-function parsePeriod(t){if(/shaam|sham|evening|eve\b|night|raat|शाम|रात/i.test(t))return"pm";if(/subah|morning|सुबह/i.test(t))return"am";return null}
-function parseTime(t,period){const m=t.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|baje|बजे)?/i);if(!m)return null;let h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;
- const ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;else if(ap!=="am"&&h>=1&&h<=8)h+=12;if(period==="pm"&&h<12)h+=12;
- return pad(h)+":"+(mi>=30?"30":"00")}
-const has=(t,re)=>re.test(t);
-const RE={
- greet:/^\s*(hi+|hello|hey|hii+|namaste|namaskar|good (morning|evening|afternoon)|नमस्ते|नमस्कार)\b/i,
- timing:/timing|\btimes?\b|open|close|hours|kab tak|kab khul|khula|\bband\b|samay|समय|खुल|बंद|टाइमिंग/i,
- fees:/fee|price|cost|charge|kitna|kitni|kitne|rate|kharcha|paisa|paise|पैसे|फीस|कितना|कितनी|ख़र्च|खर्च/i,
- services:/service|treatment|kya kya|offer|ilaaj|इलाज/i,
- book:/book|appoint|slot|milega|milna|visit|aana|aa sakt|बुक|अपॉइंटमेंट|स्लॉट|मिलेगा/i,
- where:/address|location|where|kahan|kaha\b|map|pata\b|पता|कहाँ|कहां/i,
- pain:/pain|dard|\bache|toothache|swell|sujan|soojan|bleed|khoon|blood|emergency|urgent|toot gaya|tut gaya|broken|दर्द|सूजन|ख़ून|खून|इमरजेंसी/i,
- human:/human|staff|person|receptionist|insaan|talk to|speak to|speak with|doctor se|call me|call karo|doctor se baat|baat kar|स्टाफ़|स्टाफ|बात/i,
- resched:/reschedul|change|badl|badal|shift|postpone|aage|बदल/i,
- cancel:/cancel|radd|रद्द|कैंसल/i,
- pay:/upi|card|cash|\bemi\b|insurance|mediclaim|\bpay|payment|पेमेंट|बीमा/i,
- thanks:/thank|thx|shukriya|dhanyavad|धन्यवाद|शुक्रिया/i,
- yes:/^\s*(yes|y|yeah|yep|haan|ha|han|ok|okay|sure|book|confirm|हाँ|हां|जी|कन्फ़र्म|ठीक)/i,
- no:/^\s*(no|nahi|nhi|nope|नहीं|ना)\b/i
-};
-/* ---------- rendering ---------- */
-function fmt(el,text){el.textContent="";text.split(/(\*[^*\n]+\*)/).forEach(p=>{if(/^\*[^*]+\*$/.test(p)){const b=document.createElement("b");b.textContent=p.slice(1,-1);el.append(b)}else el.append(document.createTextNode(p))})}
-function drawMsg(m,i){const box=$("msgs");
- if(m.who==="note"){const n=document.createElement("div");n.className="note";n.textContent=m.text;box.append(n);return}
- const b=document.createElement("div");b.className="b "+(m.who==="me"?"out":"in");const s=document.createElement("span");fmt(s,m.text);b.append(s);
- const meta=document.createElement("span");meta.className="meta";meta.textContent=m.at;if(m.who==="me"){const k=document.createElement("span");k.className="tk";k.textContent="✓✓";meta.append(k)}
- b.append(meta);box.append(b);
- if(m.chips&&m.chips.length){const c=document.createElement("div");c.className="chips";const last=i===S.msgs.length-1;
-  m.chips.forEach(x=>{const bt=document.createElement("button");bt.type="button";bt.textContent=x;bt.disabled=!last;bt.onclick=()=>userSend(x);c.append(bt)});box.append(c)}}
-function drawAll(){const box=$("msgs");box.textContent="";const d=document.createElement("div");d.className="day";d.textContent="Today";box.append(d);
- if(!S.msgs.length){const n=document.createElement("div");n.className="note";n.textContent="Demo: you are the patient. Ask timings or fees, book a slot, or say you have tooth pain. English, Hindi or Hinglish all work.";box.append(n)}
- S.msgs.forEach(drawMsg);
- if(!S.msgs.length){const c=document.createElement("div");c.className="chips";["Hi, what are your timings?","Cleaning ki fees kitni hai?","Daant mein bahut dard hai","कल का अपॉइंटमेंट मिलेगा?"].forEach(x=>{const bt=document.createElement("button");bt.type="button";bt.textContent=x;bt.onclick=()=>userSend(x);c.append(bt)});box.append(c)}
- box.scrollTop=box.scrollHeight;drawDash()}
-function drawDash(){
- const avg=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" s":"–";
- $("stats").innerHTML=[[S.chats,"patient messages"],[avg,"avg reply time"],[S.bookings.length,"bookings"],[S.alerts.length,"for staff"]].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join("");
- const bk=$("bookings");bk.textContent="";
- if(!S.bookings.length)bk.innerHTML='<p class="empty">No bookings yet. Book one from the chat.</p>';
- S.bookings.forEach((b,i)=>{const r=document.createElement("div");r.className="row";r.innerHTML=`<div class="who"><b></b><span></span></div>`;r.querySelector("b").textContent=b.name;
-  r.querySelector("span").textContent=b.service+" · "+dayLabel(b.date,"en")+", "+t12(b.time);
-  const tg=document.createElement("span");tg.className="tag"+(b.confirmed?" ok":"");tg.textContent=b.confirmed?"Confirmed by patient":"Reminder due";r.append(tg);
-  if(!b.confirmed){const bt=document.createElement("button");bt.type="button";bt.className="sm pri";bt.textContent="Send reminder";bt.onclick=()=>sendReminder(i);r.append(bt)}
-  bk.append(r)});
- const al=$("alerts");al.textContent="";
- if(!S.alerts.length)al.innerHTML='<p class="empty">Nothing yet. Pain, emergencies and questions the AI can\'t answer land here.</p>';
- S.alerts.forEach(a=>{const r=document.createElement("div");r.className="row";r.innerHTML='<div class="who"><b></b><span></span></div>';r.querySelector("b").textContent=a.reason;r.querySelector("span").textContent=a.at+" · patient message: "+a.msg;
-  const tg=document.createElement("span");tg.className="tag"+(a.urgent?" urg":"");tg.textContent=a.urgent?"Urgent, call back":"Reply in chat";r.append(tg);al.append(r)});
- $("sum").textContent=summary();save()}
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function summary(){const d=now();const lines=["Sunrise Dental Care, daily summary for "+d.getDate()+" "+MO[d.getMonth()],"",
- "Patient messages answered: "+S.chats+(S.times.length?" (average reply "+(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" s)":""),
- "New bookings: "+S.bookings.length];
- S.bookings.forEach(b=>lines.push("  • "+b.name+", "+b.service+", "+dayLabel(b.date,"en")+" "+t12(b.time)));
- lines.push("Needs staff: "+S.alerts.length);S.alerts.forEach(a=>lines.push("  • "+(a.urgent?"URGENT: ":"")+a.reason));
- lines.push("","Sent to the doctor every evening at 9 PM.");return lines.join("\n")}
-function bot(text,chips){S.msgs.push({who:"bot",text,chips,at:clock()})}
-function note(text){S.msgs.push({who:"note",text})}
-function staffAlert(reason,msg,urgent){S.alerts.unshift({reason,msg:msg.slice(0,80),urgent:!!urgent,at:clock()})}
-/* ---------- script engine ---------- */
-function dayChips(){return openDays(5).map(s=>dayLabel(s,S.lang))}
-function chipToDay(t){return openDays(10).find(s=>dayLabel(s,S.lang).toLowerCase()===t.trim().toLowerCase())}
-function svcChips(){return C.services.slice(0,6).map(s=>s[S.lang])}
-function offerSlots(date,period,key="askSlot"){
- if(parseYmd(date).getDay()===0){S.flow.step="day";bot(tr("sunday"),dayChips());return}
- let fs=freeSlots(date,period);if(!fs.length&&period)fs=freeSlots(date);
- if(!fs.length){S.flow.step="day";bot(tr("full",{d:dayLabel(date,S.lang)}),dayChips());return}
- S.flow.date=date;S.flow.step="slot";bot(tr(key,{d:dayLabel(date,S.lang)}),fs.slice(0,6).map(t12))}
-function startBook(t){const sv=svcOf(t)||S.lastSvc;S.flow={step:"service",svc:sv?sv.k:null};
- const day=parseDay(t),per=parsePeriod(t);S.flow.period=per;
- if(!sv){if(day)S.flow.date=day;bot(tr("askService"),svcChips());return}
- nextAfterService(day,per,t)}
-function nextAfterService(day,per,t){day=day||S.flow.date;
- if(!day){S.flow.step="day";bot(tr("askDay"),dayChips());return}
- const tm=t?parseTime(t,per):null;
- if(tm&&isFree(day,tm)){S.flow.date=day;S.flow.time=tm;askName();return}
- offerSlots(day,per||S.flow.period,tm?"taken":"askSlot")}
-function askName(){if(S.flow.name&&S.flow.replace){S.flow.step="confirm";const f=S.flow;bot(tr("confirm",{nm:f.name,s:svcName(svcByK(f.svc)),d:dayLabel(f.date,S.lang),t:t12(f.time)}),CH.conf[S.lang]);return}S.flow.step="name";bot(tr("askName",{d:dayLabel(S.flow.date,S.lang),t:t12(S.flow.time)}))}
-function svcByK(k){return C.services.find(s=>s.k===k)}
+ if(S.bookings.some(b=>!b.cancelled&&b.date===date&&b.time===hm))return false;return hash(C.slug+date+hm)%100>=35}
+const freeSlots=date=>C.slots.filter(t=>isFree(date,t));
+function openDays(n){const out=[];const d=pymd(ymd(now()));for(let i=0;out.length<n&&i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=ymd(x);if(freeSlots(s).length)out.push(s)}return out}
+function parseDay(t){const d=pymd(ymd(now()));
+ if(/day after tomorrow|pasado ma[ñn]ana|parso|परसों|بعد بكرة|بعد غد/i.test(t)){d.setDate(d.getDate()+2);return ymd(d)}
+ if(u.re.tomorrow.test(t)||ENR.tomorrow.test(t)){d.setDate(d.getDate()+1);return ymd(d)}if(u.re.today.test(t)||ENR.today.test(t))return ymd(d);
+ for(let i=0;i<7;i++)if(u.re.days[i].test(t)||ENR.days[i].test(t)){const x=new Date(d);x.setDate(d.getDate()+((i-d.getDay()+7)%7));return ymd(x)}return null}
+function parseTime(t){const m=t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.\s?m\.|p\.\s?m\.|ص|م|baje|बजे)/i);if(!m)return null;let h=+m[1];const mi=m[2]?+m[2]:0;if(h>12||mi>59)return null;
+ const ap=m[3].toLowerCase();let pm=/^p|م/.test(ap);if(/baje|बजे/.test(ap)){pm=h>=1&&h<=8||/shaam|sham|raat|शाम|रात/i.test(t)}
+ if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;return pad(h)+":"+pad(mi)}
+const parsePeriod=t=>/evening|afternoon|tonight|after work|tarde|noche|مساء|المساء|بعد الظهر|शाम|रात|दोपहर|shaam|sham\b|raat|dopahar/i.test(t)?"pm":/morning|por la ma[ñn]ana|صباح|सुबह|subah/i.test(t)?"am":null;
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
+const itemOf=t=>items.find(x=>x.rx.test(t))||null;
+const bitemOf=t=>bitems.find(x=>x.rx.test(t)||x.name.toLowerCase()===t.trim().toLowerCase())||null;
+function bot(text,chips,card){S.msgs.push({who:"bot",text,chips,card,at:clock()})}
+function alertStaff(reason,msg,urgent){S.alerts.unshift({reason,msg:String(msg).slice(0,90),urgent:!!urgent,at:clock()});S.newA=0;S.status="team"}
+const dayChips=()=>openDays(5).map(dayLabel);
+const chipToDay=t=>openDays(12).find(s=>dayLabel(s).toLowerCase()===t.trim().toLowerCase());
+const lastB=()=>{for(let i=S.bookings.length-1;i>=0;i--)if(!S.bookings[i].cancelled)return S.bookings[i];return null};
+function startFlow(t,pre){const it=bitemOf(t)||(L.bookItems?null:S.last);S.flow={step:"item",item:it?it.k:null,ans:{},qi:0,date:parseDay(t),time:parseTime(t),period:parsePeriod(t),pre:pre||""};
+ if(S.offer){S.flow.date=S.offer.date;S.flow.time=S.offer.time;S.offer=null}
+ if(S.name)S.flow.name=S.name;
+ if(!it){say(L.itemQ,bitems.map(x=>x.name));return}nextStep()}
+function say(text,chips,card){const f=S.flow;if(f&&f.pre){text=f.pre+"\n\n"+text;f.pre=""}bot(text,chips,card)}
+function nextStep(){const f=S.flow;
+ if(f.qi<L.qualify.length){const q=L.qualify[f.qi];f.step="q";say(q.q,q.chips);return}
+ if(!f.date){f.step="day";say(u.whichDay,dayChips());return}
+ if(f.time&&isFree(f.date,f.time)){askName();return}offer(f.date)}
+function offer(date){const f=S.flow;let fs=freeSlots(date);if(!fs.length){f.date=null;f.step="day";say(fill(C.closed.includes(pymd(date).getDay())?u.closedDay:u.nothingFree,{d:dayLabel(date)}),dayChips());return}
+ if(f.period){const p=fs.filter(t=>f.period==="pm"?+t.slice(0,2)>=16:+t.slice(0,2)<12);if(p.length)fs=p}
+ f.date=date;f.step="slot";say(fill(u.freeTimes,{d:dayLabel(date)}),fs.slice(0,6).map(t12))}
+function askName(){const f=S.flow;if(f.name){f.step="confirm";say(u.confirm,[u.confirmB,u.changeB],confirmCard());return}f.step="name";say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}))}
+const bname=k=>(bitems.find(x=>x.k===k)||{}).name||"";
+function confirmCard(){const f=S.flow;const r=[[u.cName,f.name],[L.bookNounCap,bname(f.item)],[u.cDate,dayLabel(f.date)],[u.cTime,t12(f.time)]];if(L.with)r.push([L.withL||u.cWith,L.with]);return{title:u.confirm,rows:r}}
 function flowInput(t){const f=S.flow;
- if(f.step==="service"){const sv=C.services.find(s=>s[S.lang].toLowerCase()===t.toLowerCase())||svcOf(t);if(!sv)return false;f.svc=sv.k;S.lastSvc=sv;nextAfterService(parseDay(t),parsePeriod(t)||f.period,t);return true}
- if(f.step==="day"){const cd=chipToDay(t);const d=cd||parseDay(t);if(!d)return false;const per=parsePeriod(t)||f.period;const tm=cd?null:parseTime(t,per);
-  if(tm&&isFree(d,tm)){f.date=d;f.time=tm;askName();return true}offerSlots(d,per,tm?"taken":"askSlot");return true}
- if(f.step==="slot"){const per=parsePeriod(t)||f.period;const d2=parseDay(t);if(d2&&d2!==f.date&&!parseTime(t,per)){offerSlots(d2,per);return true}
-  const tm=parseTime(t,per);if(!tm)return false;if(!isFree(f.date,tm)){const alt=freeSlots(f.date,per);bot(tr("taken",{d:dayLabel(f.date,S.lang)}),(alt.length?alt:freeSlots(f.date)).slice(0,6).map(t12));return true}
-  f.time=tm;askName();return true}
- if(f.step==="name"){if(RE.fees.test(t)||RE.timing.test(t)||RE.pain.test(t)||RE.human.test(t)||t.length>40)return false;
-  const nm=t.replace(/^(my name is|name is|mera naam|naam|i am|i'm|मेरा नाम)\s*/i,"").replace(/\s*(hai|है)\s*$/i,"").trim();if(!nm){bot(tr("nameAgain"));return true}
-  f.name=nm.replace(/\b\w/g,c=>c.toUpperCase());f.step="confirm";
-  bot(tr("confirm",{nm:f.name,s:svcName(svcByK(f.svc)),d:dayLabel(f.date,S.lang),t:t12(f.time)}),CH.conf[S.lang]);return true}
- if(f.step==="confirm"){if(RE.resched.test(t)||RE.no.test(t)){f.step="day";bot(tr("askDay"),dayChips());return true}
-  if(RE.yes.test(t)){if(f.replace)S.bookings=S.bookings.filter(b=>b.date+" "+b.time!==f.replace);S.bookings.push({name:f.name,service:svcByK(f.svc).en,date:f.date,time:f.time,confirmed:false,lang:S.lang});
-   bot(tr("booked",{d:dayLabel(f.date,S.lang),t:t12(f.time)}));S.flow=null;return true}return false}
+ if(f.step==="item"){const it=bitemOf(t);if(!it)return false;f.item=it.k;nextStep();return true}
+ if(f.step==="q"){const q=L.qualify[f.qi];const i=q.chips?q.chips.findIndex(c=>c.toLowerCase()===t.trim().toLowerCase()):-1;
+  if(!q.free&&i<0&&(t.length>80||/[?؟]/.test(t)))return false;if(t.length>300)return false;f.ans[q.key]={v:i>=0?q.chips[i]:t,i};f.qi++;nextStep();return true}
+ if(f.step==="day"){const d=chipToDay(t)||parseDay(t);if(!d)return false;f.period=parsePeriod(t)||f.period;const tm=parseTime(t);if(tm&&isFree(d,tm)){f.date=d;f.time=tm;askName();return true}offer(d);return true}
+ if(f.step==="slot"){const cs=freeSlots(f.date).find(hm=>t12(hm)===t.trim());if(cs){f.time=cs;askName();return true}
+  const d2=chipToDay(t)||parseDay(t);const tm=parseTime(t);if(d2&&!tm){offer(d2);return true}if(!tm)return false;
+  if(d2)f.date=d2;if(!isFree(f.date,tm)){say(fill(u.taken,{d:dayLabel(f.date)}),freeSlots(f.date).slice(0,6).map(t12));return true}f.time=tm;askName();return true}
+ if((f.step==="name"||f.step==="slot")&&R("change",t)){f.time=null;f.date=null;f.step="day";say(u.instead,dayChips());return true}
+ if(f.step==="name"){if(t.length>50||/[?؟\d]/.test(t)||R("book",t)||R("prices",t)||R("yes",t)||R("no",t)||R("cancel",t)||R("thanks",t)||R("greet",t))return false;const nm=t.replace(u.re.name,"").replace(ENR.name,"").trim();if(!nm||nm.length<2){say(u.typeName);return true}
+  f.name=/[a-z]/i.test(nm)?nm.replace(/(^|\s)(\p{L})/gu,(a,s,c)=>s+c.toUpperCase()):nm;S.name=f.name;f.step="confirm";say(u.confirm,[u.confirmB,u.changeB],confirmCard());return true}
+ if(f.step==="confirm"){if(t===u.changeB||R("change",t)||R("no",t)){f.time=null;f.date=null;f.step="day";say(u.instead,dayChips());return true}
+  if(t===u.confirmB||R("yes",t)){const it=bitems.find(x=>x.k===f.item);const b={name:f.name,item:bname(f.item),date:f.date,time:f.time,ans:f.ans,lang};b.tag=tagOf(b);
+   if(f.moving){f.moving.cancelled=true;f.moving.moved=true}S.bookings.push(b);S.newB=S.bookings.length-1;S.status="booked";
+   const r=[[u.cName,b.name],[L.bookNounCap,b.item],[u.cDate,dayLabel(b.date)],[u.cTime,t12(b.time)]];if(L.with)r.push([L.withL||u.cWith,L.with]);
+   say(fill(L.booked,{d:dayLabel(f.date),t:t12(f.time)})+(it&&it.note?"\n\n"+it.note:""),null,{ok:true,title:fill(u.bookedT,{n:L.bookNounCap}),rows:r,foot:u.remindLine});S.flow=null;return true}return false}
  return false}
+function tagOf(b){for(const r of (C.tag||[])){const a=b.ans[r.q];if(a&&r.idx.includes(a.i))return{label:r.label,cls:r.cls}}return C.tagDefault?{label:C.tagDefault.label,cls:C.tagDefault.cls}:null}
+function repeatStep(){const f=S.flow;if(f.step==="item")return bitems.map(x=>x.name);if(f.step==="q")return L.qualify[f.qi].chips;if(f.step==="day")return dayChips();if(f.step==="slot")return freeSlots(f.date).slice(0,6).map(t12);if(f.step==="confirm")return[u.confirmB,u.changeB];return null}
+function reprompt(){const f=S.flow;if(f.step==="item")say(L.itemQ,bitems.map(x=>x.name));else if(f.step==="q"){const q=L.qualify[f.qi];say(q.q,q.chips)}else if(f.step==="day")say(u.whichDay,dayChips());else if(f.step==="slot")say(fill(u.freeTimes,{d:dayLabel(f.date)}),freeSlots(f.date).slice(0,6).map(t12));else if(f.step==="name")say(fill(u.held,{d:dayLabel(f.date),t:t12(f.time)}));else say(u.confirm,[u.confirmB,u.changeB],confirmCard())}
+function priceCard(){return{title:u.pricesT,rows:items.map(x=>[x.name,x.price])}}
+function earliest(){for(const d of openDays(3)){const fs=freeSlots(d);if(fs.length)return{date:d,time:fs[0]}}return null}
 function script(t){
- const prev=[...S.msgs].reverse().find(m=>m.who==="bot");const chip=!!(prev&&prev.chips&&prev.chips.includes(t));
- const lg=chip?null:detectLang(t);if(lg&&!(lg==="en"&&t.trim().split(/\s+/).length<3&&S.msgs.length>1))S.lang=lg;
- if(S.pend&&S.pend.type==="reminder"){const b=S.bookings[S.pend.i];S.pend=null;
-  if(/^\s*1\b/.test(t)||RE.yes.test(t)){if(b)b.confirmed=true;bot(tr("seeYou"));return}
-  if(/^\s*2\b/.test(t)||RE.resched.test(t)){if(b){S.flow={step:"day",svc:C.services.find(s=>s.en===b.service)?.k||"consult",replace:b.date+" "+b.time,name:b.name};bot(tr("resched",{d:dayLabel(b.date,S.lang),t:t12(b.time)}),dayChips())}return}}
- if(S.pend&&S.pend.type==="urgent"){const p=S.pend;S.pend=null;
-  if(RE.yes.test(t)){S.flow={step:"name",svc:"consult",date:p.date,time:p.time};askName();return}
-  if(RE.no.test(t)){bot(tr("thanks"));return}}
- if(RE.pain.test(t)){const d=openDays(3)[0];const tm=freeSlots(d)[0];staffAlert("Patient in pain, wants to be seen soon",t,true);
-  if(d&&tm){S.pend={type:"urgent",date:d,time:tm};bot(tr("pain",{d:dayLabel(d,S.lang),t:t12(tm)}),CH.yn[S.lang])}else bot(tr("human"));S.flow=null;return}
- const mv=(RE.cancel.test(t)||RE.resched.test(t))&&S.bookings.length&&!(S.flow&&S.flow.step==="confirm");
- if(S.flow&&!mv&&!RE.cancel.test(t)&&flowInput(t))return;
- if(mv||RE.cancel.test(t)||(RE.resched.test(t)&&!S.flow)){const b=S.bookings[S.bookings.length-1];
-  if(!b){bot(tr("noBooking"),CH.book[S.lang]);return}
-  if(RE.cancel.test(t)){S.bookings.splice(S.bookings.length-1,1);bot(tr("cancelled",{d:dayLabel(b.date,S.lang),t:t12(b.time)}));S.flow=null;return}
-  S.flow={step:"day",svc:C.services.find(s=>s.en===b.service)?.k||"consult",replace:b.date+" "+b.time,name:b.name};bot(tr("resched",{d:dayLabel(b.date,S.lang),t:t12(b.time)}),dayChips());return}
- if(RE.human.test(t)&&!RE.book.test(t)){staffAlert("Patient asked to talk to staff",t,false);bot(tr("human"));return}
- const sv=svcOf(t);
- if(RE.fees.test(t)){if(sv){S.lastSvc=sv;bot(tr("feeOne",{n:sv[S.lang],f:sv.fee}),CH.book[S.lang])}
-  else bot(tr("feesHead")+"\n"+C.services.map(s=>"• "+s[S.lang]+": "+s.fee).join("\n")+"\n"+tr("feesTail"),CH.book[S.lang]);afterSide();return}
- if(RE.book.test(t)||(sv&&!RE.services.test(t))){startBook(t);return}
- if(RE.timing.test(t)){bot(tr("timing"),CH.book[S.lang]);afterSide();return}
- if(RE.where.test(t)){bot(tr("location",{a:C.address}),CH.book[S.lang]);afterSide();return}
- if(RE.pay.test(t)){if(/insurance|mediclaim|बीमा/i.test(t)){staffAlert("Insurance question",t,false);bot(tr("payment")+"\n"+tr("insure"));}else bot(tr("payment"));afterSide();return}
- if(RE.services.test(t)){bot(tr("services")+"\n"+C.services.map(s=>"• "+s[S.lang]).join("\n"),CH.book[S.lang]);return}
- if(RE.thanks.test(t)){bot(tr("thanks"));return}
- if(RE.yes.test(t)&&!S.flow){startBook(t);return}
- if(RE.greet.test(t)&&t.length<40){bot(tr("greet"),CH.quick[S.lang]);return}
- if(S.flow){staffAlert("Question the AI passed to staff",t,false);bot(tr("unknown").split("\n")[0]+"\n\n"+tr("continue"),stepChips());return}
- staffAlert("Question the AI passed to staff",t,false);bot(tr("unknown"),CH.quick[S.lang])}
-function afterSide(){if(S.flow){const m=S.msgs[S.msgs.length-1];m.text+="\n\n"+tr("continue");m.chips=stepChips()}}
-function stepChips(){const f=S.flow;return f.step==="service"?svcChips():f.step==="day"?dayChips():f.step==="slot"?freeSlots(f.date).slice(0,6).map(t12):f.step==="confirm"?CH.conf[S.lang]:null}
-function repeatStep(silent){const f=S.flow;
- if(f.step==="service")bot(tr("askService"),svcChips());
- else if(f.step==="day")bot(tr("askDay"),dayChips());
- else if(f.step==="slot")bot(tr("askSlot",{d:dayLabel(f.date,S.lang)}),freeSlots(f.date).slice(0,6).map(t12));
- else if(f.step==="name")bot(tr("nameAgain"));
- else if(f.step==="confirm")bot(tr("confirm",{nm:f.name,s:svcName(svcByK(f.svc)),d:dayLabel(f.date,S.lang),t:t12(f.time)}),CH.conf[S.lang])}
-/* ---------- send loop ---------- */
-async function userSend(raw){const t=String(raw).trim().slice(0,500);if(!t||busy)return;busy=true;
- S.msgs.push({who:"me",text:t,at:clock()});S.chats++;S.lastUser=t;drawAll();
- const t0=performance.now();$("st").textContent="typing…";
- const box=$("msgs");const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";box.append(ty);box.scrollTop=box.scrollHeight;
- let done=false;
- if(!done){await new Promise(r=>setTimeout(r,650+Math.random()*700));script(t)}
- S.times.push(performance.now()-t0);$("st").textContent="online";busy=false;drawAll()}
-function sendReminder(i){const b=S.bookings[i];if(!b||busy)return;const keep=S.lang;S.lang=b.lang||S.lang;
- note("Reminder the AI sends automatically the day before. Sent now for the demo.");bot(tr("reminder",{nm:b.name,d:dayLabel(b.date,S.lang),t:t12(b.time)}),["1","2"]);
- S.pend={type:"reminder",i};S.flow=null;drawAll();if(innerWidth<=900)show("chat")}
-/* ---------- autoplay ---------- */
+ const urg=urgentRx.test(t),hum=R("human",t);
+ if(S.flow&&S.flow.step!=="item"&&R("book",t)){const nb=bitemOf(t);if(nb&&nb.k!==S.flow.item){startFlow(t);return}}
+ if(S.flow&&t===u.yesB){reprompt();return}
+ if(S.flow&&!urg&&!hum&&flowInput(t))return;
+ const side=!!S.flow;
+ const done=(text,chips,card)=>{if(side)bot(text+"\n\n"+u.cont,repeatStep()||[u.yesB],card);else bot(text,chips,card)};
+ if(urg){alertStaff(L.urgent.reason,t,true);S.flow=null;let m=L.urgent.msg;if(/\{d\}/.test(m)){const e=earliest();if(e){S.offer=e;m=fill(m,{d:dayLabel(e.date),t:t12(e.time)})}else m=m.split("\n").filter(x=>!/\{d\}/.test(x)).join("\n")}bot(m,L.urgent.chips||L.bookChip);return}
+ if(hum){alertStaff(u.askedPerson,t,false);S.flow=null;bot(L.humanMsg);return}
+ const fq=faq.find(f=>f.rx.test(t));
+ if(R("cancel",t)&&(lastB()?(!fq||BKW.test(t)):!fq)){const b=lastB();if(!b){bot(u.noBooking,L.bookChip);return}b.cancelled=true;S.flow=null;S.status="chat";bot(fill(u.cancelled,{d:dayLabel(b.date),t:t12(b.time)}),L.bookChip);return}
+ if(!side&&R("change",t)&&lastB()){const b=lastB();S.flow={step:"day",item:bitems.find(x=>x.name===b.item)?.k||bitems[0].k,ans:b.ans,qi:L.qualify.length,date:null,time:null,name:b.name,moving:b,pre:""};bot(fill(u.resched,{d:dayLabel(b.date),t:t12(b.time)}),dayChips());return}
+ for(const f of faq)if(f.rx.test(t)){if(f.alert)alertStaff(f.alert,t,false);done(f.a,f.chips||L.bookChip);return}
+ const it=itemOf(t);const pr=R("prices",t);const bk=R("book",t);
+ if(R("who",t)){done(fill(u.who,{b:L.biz}),L.quick);return}
+ if(R("langs",t)){done(fill(u.langsMsg,{l:C.langs.map(x=>LN[x]).join(lang==="ar"?" و":" / ")}),L.quick);return}
+ if(it&&bk&&!side){S.last=it;startFlow(t,"*"+it.name+"*: "+it.price+(lang==="hi"?"।":"."));return}
+ if(bk&&!side&&!pr){startFlow(t);return}
+ if(it){S.last=it;done("*"+it.name+"*: "+it.price+(lang==="hi"?"।":".")+(it.note?"\n"+it.note:"")+"\n"+L.afterPrice,L.bookChip);return}
+ if(pr){done(L.afterPrice,L.bookChip,priceCard());return}
+ if(R("hours",t)){done(fill(u.hoursMsg,{h:L.hours}),L.bookChip);return}
+ if(R("where",t)){done(fill(u.whereMsg,{a:L.address}),L.bookChip);return}
+ if(R("thanks",t)){bot(u.welcome);return}
+ if(R("how",t)){done(u.how,L.quick);return}
+ if(R("greet",t)){bot(L.greet,L.quick);return}
+ if(!side&&(L.bookChip.includes(t)||R("yes",t))){startFlow(S.last?S.last.name:t);return}
+ if(R("no",t)&&!side){bot(u.noProb);return}
+ if(side&&(R("book",t)||R("yes",t))){reprompt();return}
+ alertStaff(u.passed,t,false);done(L.unknownMsg,L.quick)}
+/* language detection */
+function detect(t){const has=l=>C.langs.includes(l);
+ if(has("ar")&&/[\u0600-\u06FF]/.test(t))return"ar";
+ if(has("hi")&&/[\u0900-\u097F]/.test(t))return"hi";
+ if(/[\u0600-\u06FF\u0900-\u097F]/.test(t))return null;
+ if(has("es")&&(/[ñ¿¡]/.test(t)||/\b(hola|quiero|cu[aá]nto|cuesta|gracias|necesito|puedo|tengo|precio|cita|reservar|buenas|ustedes|est[aá]n|tienen|hacen|d[oó]nde|cu[aá]ndo|qu[eé])\b/i.test(t)))return"es";
+ if(has("hn")&&/\b(kya|hai|hain|kitna|kitni|kitne|chahiye|karna|karni|karo|nahi|nhi|haan|mujhe|muje|aap|aapka|daant|dant|dard|batao|bataiye|kab|kahan|kaise|mera|meri|hoga|milega|theek|thik|kijiye|bhai)\b/i.test(t))return"hn";
+ if(/\b(the|is|what|how|can|you|my|do|does|have|book|price|need|want|hello|please|when|where|i'm|are)\b/i.test(t))return"en";
+ return null}
+/* render */
+const ICON={ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(text){return esc(text).replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/\n/g,"<br>")}
+function cardHTML(c){return `<div class="mcard${c.ok?" ok":""}"><div class="mh">${c.ok?ICON.ok:""}<span>${esc(c.title)}</span></div>${c.rows.map(([a,b])=>`<div class="mr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}${c.foot?`<div class="mf">${esc(c.foot)}</div>`:""}</div>`}
+function drawStatic(){document.title="VYRAIN | "+L.title;
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+ set("kicker",u.kicker);set("backT",u.back);set("resetT",u.reset);set("playT",u.play);set("copy",u.copy);
+ set("h1",L.h1);set("lede",L.lede);set("bookTitle",L.bookTitle);set("alertsTitle",L.alertsTitle);set("sumTitle",u.sumTitle);set("infoTitle",u.knows);set("sample",L.sample);set("convoTitle",u.convo);
+ set("tabChat",u.tabChat);set("tabDash",L.view||u.tabDash);set("kChats",u.kChats);set("kAvg",u.kAvg);set("kBook",L.bookPlural);set("kTeam",u.kTeam);set("liveT",u.live);set("bizSub",u.biz);
+ $("txt").placeholder=u.ph;$("st").textContent=u.online;
+ $("langs").value=lang;set("deskT",u.desk);
+ $("info").innerHTML=[[u.fLang,C.langs.map(x=>LN[x]).join(", ")]].concat(L.info,items.map(x=>[x.name,x.price])).map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
+function drawAll(){const box=$("msgs");let h=`<div class="day"><span>${esc(u.today)}</span></div><div class="enc">${esc(L.intro)}</div>`;
+ const lastBot=S.msgs.length-1;
+ S.msgs.forEach((m,i)=>{const me=m.who==="me";const read=me&&S.msgs.slice(i+1).some(x=>x.who==="bot");
+  h+=`<div class="b ${me?"out":"in"}${i>=drawn?" pop":""}">${m.card?cardHTML(m.card):""}${m.text?`<div class="tx">${fmt(m.text)}</div>`:""}<span class="meta">${esc(m.at)}${me?`<i class="tk${read?" rd":""}">✓✓</i>`:""}</span></div>`;
+  if(!me&&m.chips&&m.chips.length)h+=`<div class="chips${i===lastBot?"":" old"}">${m.chips.map(c=>`<button type="button" ${i===lastBot&&!busy?"":"disabled"} data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>`});
+ if(!S.msgs.length)h+=`<div class="chips start">${L.starters.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+ if(busy)h+=`<div class="b in typing"><i></i><i></i><i></i></div>`;
+ box.innerHTML=h;drawn=S.msgs.length;requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight});box.scrollTop=box.scrollHeight;drawDash();save()}
+function drawDash(){const avg=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" "+u.sec:"–";
+ const act=S.bookings.filter(b=>!b.cancelled);
+ $("vChats").textContent=S.chats;$("vAvg").textContent=avg;$("vBook").textContent=act.length;$("vTeam").textContent=S.alerts.length;
+ const bk=$("bookings");if(!S.bookings.length)bk.innerHTML=`<p class="empty">${esc(u.emptyBook)}</p>`;
+ else bk.innerHTML=S.bookings.map((b,i)=>{const det=L.qualify.filter(q=>b.ans[q.key]).map(q=>b.ans[q.key].v).join(" · ");const tg=b.cancelled?{label:{[lang]:u.cancTag},cls:"off"}:b.tag;
+  return `<div class="row${i===S.newB?" fresh":""}${b.cancelled?" gone":""}"><span class="av">${esc(ini(b.name))}</span><div class="who"><b>${esc(b.name)}</b><span>${esc(b.item)} · ${esc(dayLabel(b.date))}, ${esc(t12(b.time))}</span>${det?`<span class="det">${esc(det)}</span>`:""}</div>${tg?`<span class="tag ${tg.cls||""}">${esc(tg.label[lang]||tg.label.en||tg.label)}</span>`:""}</div>`}).reverse().join("");
+ const al=$("alerts");if(!S.alerts.length)al.innerHTML=`<p class="empty">${esc(L.alertsEmpty)}</p>`;
+ else al.innerHTML=S.alerts.map((a,i)=>`<div class="row${i===S.newA?" fresh":""}"><span class="dot ${a.urgent?"urg":""}"></span><div class="who"><b>${esc(a.reason)}</b><span>${esc(a.at)} · “${esc(a.msg)}”</span></div><span class="tag ${a.urgent?"urg":""}">${esc(a.urgent?u.urgTag:u.replyTag)}</span></div>`).join("");
+ const lb=lastB();const st=!S.chats?u.sNew:S.status==="team"&&S.alerts.length?u.sTeam:S.status==="booked"&&lb?u.sBooked:u.sChat;
+ const f=S.flow;const ans=Object.assign({},lb?lb.ans:{},f?f.ans:{});const rows=[[u.fCust,S.name||u.unknownName],[u.fLang,LN[lang]],[u.fInt,(f&&f.item?bname(f.item):"")||(S.last?S.last.name:"")||(lb?lb.item:"")||"–"]];
+ L.qualify.forEach(q=>{if(ans[q.key])rows.push([q.label||q.key,ans[q.key].v])});rows.push([u.fStat,st]);
+ $("convo").innerHTML=rows.map(([a,b],i)=>`<div><span>${esc(a)}</span><b${i===rows.length-1?` class="st ${S.status||""}"`:""}>${esc(b)}</b></div>`).join("");
+ $("summary").textContent=summary();
+ const n=act.length+S.alerts.length;const bd=$("badge");if(bd){bd.textContent=n>seen&&!document.body.classList.contains("dash")?String(n-seen):"";bd.hidden=!(n>seen&&!document.body.classList.contains("dash"))}}
+const ini=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+function summary(){const d=now();const act=S.bookings.filter(b=>!b.cancelled);const l=[fill(u.sumHead,{b:L.biz,d:d.getDate()+" "+u.mo[d.getMonth()]}),"",fill(u.sumMsgs,{n:S.chats}),L.bookPlural+": "+act.length];
+ act.forEach(b=>l.push("  • "+b.name+", "+b.item+", "+dayLabel(b.date)+" "+t12(b.time)+(b.tag?" ("+(b.tag.label[lang]||b.tag.label.en)+")":"")));
+ l.push(fill(u.sumTeam,{n:S.alerts.length}));S.alerts.forEach(a=>l.push("  • "+(a.urgent?u.sumUrg:"")+a.reason));l.push("",u.sumFoot);return l.join("\n")}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function typeInto(text){const inp=$("txt");inp.value="";for(const ch of text){inp.value+=ch;await wait(35)}await wait(250);inp.value="";await userSend(text)}
-let playing=false;
-async function play(){if(playing)return;playing=true;$("play").disabled=true;S=fresh();drawAll();if(innerWidth<=900)show("chat");
- try{await typeInto("Hi, cleaning ki fees kitni hai?");await wait(900);await typeInto("Kal shaam ka slot milega?");
-  for(let n=0;n<6&&S.flow;n++){await wait(1000);const f=S.flow;const last=S.msgs[S.msgs.length-1];
-   if(f.step==="service")await typeInto("Cleaning");
-   else if(f.step==="day"&&last.chips){const td=dayLabel(ymd(now()),S.lang);await userSend(last.chips.find(c=>c!==td)||last.chips[0])}
-   else if(f.step==="slot"&&last.chips)await userSend(last.chips[0]);
-   else if(f.step==="name")await typeInto("Rahul Sharma");
-   else if(f.step==="confirm")await userSend(last.chips[0]);else break}
-  await wait(1400);await typeInto("Aur mere papa ke daant mein bahut dard hai");
- }finally{playing=false;$("play").disabled=false}}
-/* ---------- modes, views, state ---------- */
-function show(v){document.body.classList.toggle("dash",v==="dash");$("toChat").style.display=v==="dash"?"inline-block":"none";if(v==="chat")$("msgs").scrollTop=1e9}
-function save(){try{sessionStorage.setItem("vy-wa",JSON.stringify(S))}catch(e){}}
-$("send").addEventListener("submit",e=>{e.preventDefault();const v=$("txt").value;$("txt").value="";userSend(v)});
-$("reset").onclick=()=>{if(playing)return;S=fresh();drawAll()};
+async function userSend(raw,fromChip){const t=String(raw).trim().slice(0,500);if(!t||busy)return;
+ if(!fromChip&&!(S.flow&&S.flow.step==="name")){const d=detect(t);if(d&&d!==lang)setLang(d,true)}
+ S.msgs.push({who:"me",text:t,at:clock()});S.chats++;S.newB=-1;S.newA=-1;if(!S.status)S.status="chat";busy=true;drawAll();
+ const t0=performance.now();await wait(350);$("st").textContent=u.typing;
+ const n0=S.msgs.length;try{script(t)}catch(e){bot(L.unknownMsg,L.quick)}
+const added=S.msgs.splice(n0);const len=added.reduce((a,m)=>a+(m.text||"").length+(m.card?60:0),0);
+ await wait(Math.min(700+len*9,2200)+Math.random()*300);
+ S.msgs.push(...added);S.times.push(performance.now()-t0);$("st").textContent=u.online;busy=false;drawAll()}
+async function typeInto(text){const inp=$("txt");inp.value="";for(const ch of text){inp.value+=ch;await wait(28)}await wait(250);inp.value="";await userSend(text)}
+async function play(){if(playing||busy)return;playing=true;document.body.classList.add("playing");S=fresh();seen=0;drawn=0;drawAll();if(innerWidth<=900)show("chat");const P=L.play;
+ try{for(const m of P.open){await typeInto(m);await wait(1000)}
+  for(let n=0;n<10&&S.flow;n++){await wait(1000);const f=S.flow;const last=S.msgs[S.msgs.length-1];
+   if(f.step==="name")await typeInto(P.name);
+   else if(f.step==="day"&&last.chips)await userSend(last.chips.find(c=>c!==u.today)||last.chips[0],true);
+   else if(f.step==="q"&&L.qualify[f.qi].free)await typeInto(L.qualify[f.qi].sample);
+   else if(last.chips&&last.chips.length)await userSend(f.step==="q"?last.chips[L.qualify[f.qi].pick||0]:last.chips[0],true);else break}
+  if(P.after){await wait(1400);await typeInto(P.after)}
+ }finally{playing=false;document.body.classList.remove("playing")}}
+function show(v){document.body.classList.toggle("dash",v==="dash");document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+ if(v==="dash")seen=S.bookings.filter(b=>!b.cancelled).length+S.alerts.length;drawDash();if(v==="chat")$("msgs").scrollTop=1e9}
+function save(){try{sessionStorage.setItem("vy-"+C.slug,JSON.stringify({lang,S}))}catch(e){}}
+$("send").addEventListener("submit",e=>{e.preventDefault();if(playing)return;const v=$("txt").value;$("txt").value="";userSend(v)});
+$("msgs").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b||b.disabled||playing)return;userSend(b.dataset.c,!b.closest(".start"))});
+$("reset").onclick=()=>{if(playing||busy)return;S=fresh();seen=0;drawn=0;drawAll()};
 $("play").onclick=play;
-$("toDash").onclick=()=>show("dash");$("toChat").onclick=()=>show("chat");
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1600)};
-$("info").innerHTML=[["Timings","Mon–Sat 10–2, 5–9"],["Sunday","Closed"],["Doctor","Dr. Neha Rao"],["Languages","English, Hindi, Hinglish"]].concat(C.services.map(s=>[s.en,s.fee])).map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
-function start(data){S=Object.assign(fresh(),data&&data.msgs?data:(()=>{try{return JSON.parse(sessionStorage.getItem("vy-wa")||"null")||{}}catch(e){return{}}})());drawAll()}
-start({});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent=u.copied}catch(e){}setTimeout(()=>$("copy").textContent=u.copy,1600)};
+$("langs").innerHTML=C.langs.map(l=>`<option value="${l}" lang="${l==="hn"?"en":l}">${LN[l]}</option>`).join("");
+$("langs").addEventListener("change",e=>{const v=e.target.value;if(playing||busy){e.target.value=lang;return}if(v===lang)return;const m=$("app");m.classList.add("fade");setTimeout(()=>{setLang(v);m.classList.remove("fade")},160)});
+setInterval(()=>{const e=$("clock");if(e)e.textContent=pad(now().getHours())+":"+pad(now().getMinutes())},15000);
+{const e=$("clock");if(e)e.textContent=pad(now().getHours())+":"+pad(now().getMinutes())}
+/* start */
+let saved=null;try{saved=JSON.parse(sessionStorage.getItem("vy-"+C.slug)||"null")}catch(e){}
+let pick=null;try{pick=sessionStorage.getItem("vy-lang-"+C.slug)}catch(e){}
+if(!pick||!C.langs.includes(pick)){const nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]).map(x=>String(x).slice(0,2).toLowerCase());pick=nl.find(x=>C.langs.includes(x))||(C.defaultLang||"en")}
+if(saved&&saved.S&&saved.lang===pick){S=Object.assign(fresh(),saved.S);setLang(pick,true)}else setLang(pick)
 }
+
 </script>
 </body>
 </html>
