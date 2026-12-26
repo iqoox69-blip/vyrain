@@ -457,13 +457,13 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
       <button type="button" class="dialog-close" data-close-dialog aria-label="Close Privacy Policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="dialog-body">
-      <p class="dialog-meta">Last updated: December 25, 2026</p>
+      <p class="dialog-meta">Last updated: December 26, 2026</p>
       <h3>Information we collect</h3>
       <p>When you submit the contact form, we collect the details you provide: your name, business email, company or business name, website, the package you are interested in, what you want automated, and estimated budget.</p>
       <h3>How we use it</h3>
       <p>We use this information to review your request, reply to you, and discuss our services. We do not sell your personal information.</p>
       <h3>Storage and access</h3>
-      <p>When you send the form, your details reach us by email (your email app opens a message to us with them filled in). They can be accessed only by the VYRAIN team.</p>
+      <p>When you send the form, your details are delivered to our inbox by Web3Forms, a form delivery service. If that does not work, your email app opens a message to us with them filled in. Your details can be accessed only by the VYRAIN team and the services that deliver them.</p>
       <h3>Retention</h3>
       <p>We keep request details for as long as we need them to respond to you and to keep records of our business conversations. You can ask us to delete them at any time.</p>
       <h3>Cookies and analytics</h3>
@@ -600,7 +600,7 @@ if(still){msgs.forEach(m=>m.classList.add('on'))}else{
 let i=0;const tick=()=>{if(i<msgs.length){msgs[i++].classList.add('on');setTimeout(tick,1100)}else{setTimeout(()=>{msgs.forEach(m=>m.classList.remove('on'));i=0;setTimeout(tick,600)},4000)}};tick();}
 
 /* form */
-const form=$('lead-form'),TO='vyrain.co@gmail.com',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,opened=Date.now();let tried=false;
+const form=$('lead-form'),TO='vyrain.co@gmail.com',W3F_KEY='',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,opened=Date.now();let tried=false;
 const val=n=>(form.elements.namedItem(n)?.value||'').trim();
 const url=v=>{let s=v.trim();if(!s||/\s/.test(s))return'';if(!/^https?:\/\//i.test(s))s='https://'+s;try{const u=new URL(s);return /\.[a-z]{2,}$/i.test(u.hostname)?u.href:''}catch(e){return''}};
 const rules={name:v=>v?'':'Enter your full name.',email:v=>!v?'Enter your business email.':EMAIL.test(v)?'':'Enter a valid email address, like name@company.com.',company:v=>v?'':'Enter your company or business name.',website:v=>!v||url(v)?'':'Enter a valid website address, like yourbusiness.com.',requirements:v=>v?'':'Tell us what the AI should handle.'};
@@ -616,10 +616,20 @@ const done=html=>{form.hidden=true;$('form-success').hidden=false;$('form-succes
 if(val('company_fax')||Date.now()-opened<1500){$('success-text').textContent='Thanks'+(first?', '+first:'')+'. We’ll reply by email.';done();return}
 const l={name:val('name').slice(0,100),email:val('email').toLowerCase().slice(0,160),company:val('company').slice(0,160),website:url(val('website')),package:val('package'),requirements:val('requirements').slice(0,3000),budget:val('budget').slice(0,100)};
 const link=mailto(l);
-try{window.location.href=link}catch(err){}
+const viaMail=()=>{try{window.location.href=link}catch(err){}
 const t=$('success-text');t.textContent='Thanks'+(first?', '+first:'')+'. Your email app has opened with your request filled in. Press Send there and we’ll reply to '+l.email+'. If nothing opened, write to us at ';
 const a=document.createElement('a');a.href=link;a.textContent=TO;t.appendChild(a);t.appendChild(document.createTextNode('.'));
-done();
+done()};
+if(!W3F_KEY){viaMail();return}
+const btn=$('f-submit'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';$('form-status').textContent='Sending your request…';
+const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:ctl.signal,
+ body:JSON.stringify({access_key:W3F_KEY,subject:'AI Front Desk request from '+l.company,from_name:'VYRAIN website',replyto:l.email,botcheck:'',
+  name:l.name,email:l.email,company:l.company,website:l.website||'-',interested_in:l.package||'Not sure yet',estimated_budget:l.budget||'-',message:l.requirements})})
+.then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.success)throw new Error('fail')}))
+.then(()=>{$('form-status').textContent='';$('success-text').textContent='Thanks'+(first?', '+first:'')+'. We’ve got your request and will reply to '+l.email+' within one working day.';done()})
+.catch(()=>{$('form-status').textContent='';viaMail()})
+.finally(()=>{clearTimeout(timer);btn.disabled=false;btn.textContent=label});
 });
 
 /* dialogs */
