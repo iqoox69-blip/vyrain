@@ -600,7 +600,7 @@ if(still){msgs.forEach(m=>m.classList.add('on'))}else{
 let i=0;const tick=()=>{if(i<msgs.length){msgs[i++].classList.add('on');setTimeout(tick,1100)}else{setTimeout(()=>{msgs.forEach(m=>m.classList.remove('on'));i=0;setTimeout(tick,600)},4000)}};tick();}
 
 /* form */
-const form=$('lead-form'),TO='vyrain.co@gmail.com',W3F_KEY='',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,opened=Date.now();let tried=false;
+const form=$('lead-form'),TO='vyrain.co@gmail.com',W3F_KEY='f21de0d3-fa8b-4526-a554-b85a3974bef4',EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,opened=Date.now();let tried=false;
 const val=n=>(form.elements.namedItem(n)?.value||'').trim();
 const url=v=>{let s=v.trim();if(!s||/\s/.test(s))return'';if(!/^https?:\/\//i.test(s))s='https://'+s;try{const u=new URL(s);return /\.[a-z]{2,}$/i.test(u.hostname)?u.href:''}catch(e){return''}};
 const rules={name:v=>v?'':'Enter your full name.',email:v=>!v?'Enter your business email.':EMAIL.test(v)?'':'Enter a valid email address, like name@company.com.',company:v=>v?'':'Enter your company or business name.',website:v=>!v||url(v)?'':'Enter a valid website address, like yourbusiness.com.',requirements:v=>v?'':'Tell us what the AI should handle.'};
