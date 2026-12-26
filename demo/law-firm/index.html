@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRAIN | Law firm intake AI demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f1,#050505);--ink:light-dark(#050505,#f5f5f5);--ink2:light-dark(#555,#a8a8a8);
+--card:light-dark(#fff,#121212);--rule:light-dark(#e2e2e2,#262626);--acc:#3d5afe;--acc2:light-dark(#3d5afe,#8c9eff);
+--wa:light-dark(#008069,#1f2c34);--wabg:light-dark(#efeae2,#0b141a);--in:light-dark(#fff,#202c33);--out:light-dark(#d9fdd3,#005c4b);
+--wink:light-dark(#111b21,#e9edef);--wmeta:light-dark(#667781,#8696a0);--chip:light-dark(#fff,#202c33);--chipink:light-dark(#008069,#00a884);
+--bar:light-dark(#f0f2f5,#1f2c34);--field:light-dark(#fff,#2a3942);--tick:#53bdeb;--bad:light-dark(#b3261e,#ff9a8f);--good:light-dark(#0a7a3d,#5fd18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.top{background:#050505;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.top b{font-weight:700;letter-spacing:.02em}
+.top span{color:#a8a8a8;font-size:14px}
+.top .grow{flex:1}
+.top button{background:#fff;color:#050505;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;min-height:40px}
+.top .ghost{background:transparent;color:#fff;border:1px solid #444}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:20px;height:calc(100dvh - 60px)}
+.phone{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--wabg);box-shadow:0 10px 40px rgba(0,0,0,.18);height:100%}
+.wh{background:var(--wa);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wh .nm{font-weight:600;line-height:1.2}
+.wh .st{font-size:13px;opacity:.85}
+.wh .grow{flex:1}
+.wh .tab{display:none;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:4px;
+background-image:radial-gradient(light-dark(rgba(0,0,0,.035),rgba(255,255,255,.03)) 1px,transparent 1px);background-size:18px 18px}
+.day{align-self:center;background:var(--in);color:var(--wmeta);font-size:12.5px;padding:4px 10px;border-radius:8px;margin:4px 0 8px}
+.note{align-self:center;background:light-dark(#fff5c4,#2a2a1a);color:light-dark(#54471b,#e6d9a2);font-size:13px;padding:8px 12px;border-radius:8px;max-width:92%;text-align:center;margin-bottom:6px}
+.b{max-width:84%;padding:6px 9px 4px;border-radius:9px;color:var(--wink);font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(0,0,0,.13);margin-top:4px}
+.b.in{align-self:flex-start;background:var(--in);border-top-left-radius:2px}
+.b.out{align-self:flex-end;background:var(--out);border-top-right-radius:2px}
+.meta{display:block;text-align:right;font-size:11px;color:var(--wmeta);margin-top:2px;white-space:nowrap}
+.meta .tk{color:var(--tick);margin-left:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;max-width:92%}
+.chips button{background:var(--chip);color:var(--chipink);border:1px solid var(--rule);border-radius:18px;padding:7px 13px;font-size:14px;font-weight:500;min-height:36px}
+.chips button:disabled{opacity:.45;cursor:default}
+.typing{align-self:flex-start;background:var(--in);border-radius:9px;padding:10px 14px;display:flex;gap:4px;margin-top:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--wmeta);animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+form.send{display:flex;gap:8px;padding:8px;background:var(--bar)}
+form.send input{flex:1;border:0;border-radius:22px;padding:11px 16px;font-size:16px;background:var(--field);color:var(--wink)}
+form.send button{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;display:grid;place-items:center;flex:none}
+.side{overflow-y:auto;padding-right:4px}
+.side h1{font-size:34px;line-height:1.08;margin:6px 0 8px;font-weight:700}
+.side .lede{color:var(--ink2);margin:0 0 18px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.panel h2 .grow{flex:1}
+.panel .empty{color:var(--ink2);font-size:14px;margin:0}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.row:first-of-type{border-top:0}
+.row .who{flex:1;min-width:160px}
+.row .who b{display:block}
+.row .who span{font-size:13.5px;color:var(--ink2)}
+.sm{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13.5px;min-height:36px}
+.sm.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:light-dark(#eef1ff,#1b2140);color:var(--acc2)}
+.tag.urg{background:light-dark(#fde8e6,#3a1714);color:var(--bad)}
+.tag.ok{background:light-dark(#e3f6ea,#12301f);color:var(--good)}
+pre.sum{white-space:pre-wrap;font:14px/1.5 Geist,system-ui,sans-serif;background:var(--bg);border-radius:10px;padding:10px 12px;margin:0}
+.small{font-size:13px;color:var(--ink2)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:14px}
+.info div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--rule);padding:3px 0}
+.info div span:last-child{font-weight:600;white-space:nowrap}
+@media (max-width:900px){
+ main{grid-template-columns:minmax(0,1fr);padding:0;gap:0;height:calc(100dvh - 60px)}
+ .phone{border-radius:0;box-shadow:none}
+ .wh .tab{display:inline-block}
+ .side{display:none;padding:16px}
+ body.dash .phone{display:none}
+ body.dash .side{display:block}
+ .side h1{font-size:28px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top{padding:8px 12px}
+ .top span{display:none}
+}
+@media (max-width:520px){.info{grid-template-columns:minmax(0,1fr)}}
+.top select{background:#151515;color:#fff;border:1px solid #444;border-radius:999px;padding:6px 30px 6px 12px;min-height:40px;font:500 14px Geist,system-ui,sans-serif;max-width:52vw}
+.top label{font-size:14px;color:#a8a8a8}
+@media (max-width:520px){.top label,.top .ghost{display:none}.top button{padding:8px 12px}}
+.av{color:#008069;font-weight:700;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="/" style="color:inherit;text-decoration:none"><b>VYRAIN</b></a><span>AI front desk demo</span>
+  <label for="ind">Industry</label><select id="ind" aria-label="Pick an industry"><option value="/demo/">Dental clinic · India</option><option value="/demo/real-estate/">Real estate · Dubai</option><option value="/demo/law-firm/" selected>Law firm · USA</option><option value="/demo/med-spa/">Med spa & salon · USA</option><option value="/demo/gym/">Gym · USA</option></select>
+  <div class="grow"></div>
+  <button class="ghost" id="reset" type="button">Reset</button>
+  <button id="play" type="button">Play sample chat</button>
+</div>
+<main>
+  <section class="phone" aria-label="Customer chat">
+    <div class="wh">
+      <div class="av" aria-hidden="true">HL</div>
+      <div class="grow"><div class="nm">Harbor &amp; Lane Law</div><div class="st" id="st">online</div></div>
+      <button class="tab" id="toDash" type="button">Firm view</button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form class="send" id="send">
+      <input id="txt" autocomplete="off" placeholder="Type a message…" aria-label="Message">
+      <button type="submit" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.5v-6.2L12 12 3 9.7V3.5L22 12z"/></svg></button>
+    </form>
+  </section>
+  <section class="side" aria-label="Business dashboard">
+    <button class="sm" id="toChat" type="button" style="display:none">Back to chat</button>
+    <h1>Every new case answered in seconds, even after hours</h1>
+    <p class="lede">Chat on the left like a person looking for a lawyer. This is what the firm sees: intake details, consultations booked and urgent matters flagged for an attorney.</p>
+    <div class="stats" id="stats"></div>
+    <div class="panel"><h2>Consultations booked<span class="grow"></span></h2><div id="bookings"></div></div>
+    <div class="panel"><h2>Flagged for an attorney<span class="grow"></span></h2><div id="alerts"></div></div>
+    <div class="panel"><h2>Daily intake summary<span class="grow"></span><button class="sm" id="copy" type="button">Copy</button></h2><pre class="sum" id="sum"></pre></div>
+    <div class="panel"><h2>What the AI knows about this firm</h2><div class="info" id="info"></div>
+      <p class="small" style="margin:10px 0 0">Harbor &amp; Lane Law is a sample firm made for this demo, and its fees are examples. Nothing here is legal advice, and chatting does not create an attorney-client relationship. For a real firm we use its own intake questions, which its attorneys approve.</p></div>
+    <p class="small">Built by VYRAIN · vyrain.onrender.com</p>
+  </section>
+</main>
+<script>document.getElementById("ind").addEventListener("change",e=>{location.href=e.target.value})</script>
+<script>window.CFG={"slug": "law-firm", "biz": "Harbor & Lane Law", "who": "caller", "intro": "Demo: you are someone looking for a lawyer. Describe your situation, ask about fees or book a consultation. This is a sample firm and nothing here is legal advice.", "starters": ["I was in a car accident last week", "How much is an immigration consultation?", "I need help with a divorce", "Can I book a consultation tomorrow?"], "quick": ["Consultation fees", "Book a consultation", "Talk to someone"], "greet": "Hi, thanks for contacting *Harbor & Lane Law*. I'm the firm's AI intake assistant. I can collect a few details and book a consultation with an attorney. What can we help you with?", "hours": "Mon–Fri, 8 AM–6 PM (intake 24/7)", "address": "200 Harbor Street, Suite 410, Boston, MA", "closed": [0, 6], "slots": ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"], "items": [{"k": "pi", "name": "Personal injury", "price": "free consultation", "re": "injur|accident|crash|slip|fell|hurt|car|truck"}, {"k": "imm", "name": "Immigration", "price": "$150 consultation", "re": "immigra|visa|green card|citizen|asylum"}, {"k": "fam", "name": "Family law", "price": "$200 consultation", "re": "divorce|custody|child support|family|separat"}, {"k": "est", "name": "Wills & estate planning", "price": "$150 consultation", "re": "\\bwill\\b|wills|estate|trust|probate"}], "itemQ": "I can help with that. Which area is this about?", "qualify": [{"key": "when", "q": "When did this happen?", "chips": ["In the last 30 days", "1–6 months ago", "Over 6 months ago", "Not yet"]}, {"key": "lawyer", "q": "Have you already spoken to another lawyer about this?", "chips": ["No", "Yes"]}, {"key": "summary", "q": "In one or two sentences, what happened? Please keep private details for your call with the attorney.", "chips": null, "free": true, "sample": "Another driver ran a red light and hit my car. I hurt my back."}], "tag": [{"if": {"when": ["In the last 30 days"]}, "label": "Recent, review today", "cls": "urg"}], "tagDefault": {"label": "New intake", "cls": ""}, "bookNoun": "consultation", "bookPlural": "consultations", "bookChip": ["Book a consultation"], "booked": "Consultation booked ✅ *{d}, {t}* by phone. An attorney will call you at that time.\nI'll send a reminder the day before. Message here any time to change it.", "pricesHead": "Consultations by practice area:", "afterPrice": "Shall I book a consultation?", "faq": [{"re": "should i|can i sue|will i win|my rights|legal advice|is it legal|how much (is|will) my case", "a": "I can't give legal advice, but an attorney can answer that in your consultation."}, {"re": "contingency|no win|how do you charge|percent", "a": "Personal injury cases are on contingency, so you pay nothing unless the firm recovers money for you. Other areas have a fixed consultation fee."}], "urgent": {"re": "arrest|jail|detain|deport|\\bice\\b|court (today|tomorrow)|hearing (today|tomorrow)", "reason": "Urgent legal matter, call back now", "msg": "I've flagged this as urgent and someone from the firm will call you back as soon as possible. If anyone is in danger right now, call 911."}, "humanMsg": "Sure, I've asked our intake team to take over. Someone will reply here during office hours.", "unknownMsg": "Thanks. I've passed this to our intake team so you get the right answer, they'll reply here soon.\nMeanwhile I can book a consultation with an attorney.", "alertsEmpty": "Nothing yet. Urgent matters and questions the AI can't answer land here.", "info": [["Hours", "Mon–Fri 8–6"], ["Intake", "24/7"], ["Attorney", "Maria Lane"]], "play": {"open": ["I was in a car accident last week", "Can I book a consultation?"], "name": "Jordan Miller", "after": "Can I sue the other driver?"}, "with": "Attorney: Maria Lane"};</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=window.CFG;
+const R=s=>new RegExp(s,"i");
+const items=C.items.map(x=>({...x,rx:R(x.re)}));
+const bitems=(C.bookItems||C.items).map(x=>({...x,rx:R(x.re)}));
+const faq=C.faq.map(f=>({...f,rx:R(f.re)}));
+const RE={
+ greet:/^\s*(hi+|hello|hey|good (morning|evening|afternoon)|salam|marhaba)\b/i,
+ hours:/hours|timing|\bopen\b|close|when are you/i,
+ prices:/price|cost|how much|fee|rate|charge|plans?\b|membership/i,
+ book:/book|appoint|schedule|slot|viewing|visit|consult|trial|try|come in|available|tomorrow|today/i,
+ where:/address|location|where are|directions|map/i,
+ human:/human|real person|staff|speak to|talk to|call me|agent|manager/i,
+ thanks:/thank|thx|cheers|great, thanks/i,
+ yes:/^\s*(yes|y|yeah|yep|ok|okay|sure|please|confirm|book it|sounds good)/i,
+ no:/^\s*(no|nope|not now|later)\b/i,
+ change:/change|another time|different time|reschedul/i,
+ urgent:R(C.urgent.re)
+};
+let S,busy=false;
+const fresh=()=>({msgs:[],bookings:[],alerts:[],flow:null,last:null,times:[],chats:0});
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pymd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const t12=hm=>{let[h,m]=hm.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+pad(m)+" "+ap};
+const now=()=>new Date();
+const clock=()=>{const d=now();return (d.getHours()%12||12)+":"+pad(d.getMinutes())+" "+(d.getHours()>=12?"PM":"AM")};
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dayLabel(s){const d=pymd(s),t=pymd(ymd(now())),diff=Math.round((d-t)/864e5);if(diff===0)return"Today";if(diff===1)return"Tomorrow";return WD[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()]}
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function isFree(date,hm){const d=pymd(date);if(C.closed.includes(d.getDay()))return false;
+ if(date===ymd(now())){const n=now();const[h,m]=hm.split(":").map(Number);if(h*60+m<=n.getHours()*60+n.getMinutes()+30)return false}
+ if(S.bookings.some(b=>b.date===date&&b.time===hm))return false;return hash(C.slug+date+hm)%100>=35}
+const freeSlots=date=>C.slots.filter(t=>isFree(date,t));
+function openDays(n){const out=[];const d=pymd(ymd(now()));for(let i=0;out.length<n&&i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);const s=ymd(x);if(freeSlots(s).length)out.push(s)}return out}
+function parseDay(t){const d=pymd(ymd(now()));if(/\btomorrow\b/i.test(t)){d.setDate(d.getDate()+1);return ymd(d)}if(/\btoday\b|\btonight\b/i.test(t))return ymd(d);
+ const n=[/\bsun(day)?\b/i,/\bmon(day)?\b/i,/\btue(s|sday)?\b/i,/\bwed(nesday)?\b/i,/\bthu(rs|rsday)?\b/i,/\bfri(day)?\b/i,/\bsat(urday)?\b/i];
+ for(let i=0;i<7;i++)if(n[i].test(t)){const x=new Date(d);x.setDate(d.getDate()+((i-d.getDay()+7)%7));return ymd(x)}return null}
+function parseTime(t){const m=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);if(!m)return null;let h=+m[1];const mi=m[2]?+m[2]:0;if(h>12||mi>59)return null;
+ const ap=m[3].toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return pad(h)+":"+pad(mi)}
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
+const itemOf=t=>items.find(x=>x.rx.test(t))||null;
+const bitemOf=t=>bitems.find(x=>x.rx.test(t)||x.name.toLowerCase()===t.trim().toLowerCase())||null;
+function bot(text,chips){S.msgs.push({who:"bot",text,chips,at:clock()})}
+function note(text){S.msgs.push({who:"note",text})}
+function alertStaff(reason,msg,urgent){S.alerts.unshift({reason,msg:String(msg).slice(0,90),urgent:!!urgent,at:clock()})}
+const quick=()=>C.quick;
+const dayChips=()=>openDays(5).map(dayLabel);
+const chipToDay=t=>openDays(12).find(s=>dayLabel(s).toLowerCase()===t.trim().toLowerCase());
+/* flow */
+function startFlow(t){const it=bitemOf(t)||(C.bookItems?null:S.last);S.flow={step:"item",item:it?it.k:null,ans:{},qi:0,date:parseDay(t),time:parseTime(t)};
+ if(!it){bot(C.itemQ,bitems.map(x=>x.name));return}nextStep()}
+function nextStep(){const f=S.flow;
+ if(f.qi<C.qualify.length){const q=C.qualify[f.qi];f.step="q";bot(q.q,q.chips);return}
+ if(!f.date){f.step="day";bot("Which day suits you?",dayChips());return}
+ if(f.time&&isFree(f.date,f.time)){askName();return}
+ offer(f.date)}
+function offer(date){const f=S.flow;const fs=freeSlots(date);if(!fs.length){f.date=null;f.step="day";bot("*"+dayLabel(date)+"* has nothing free. Please pick another day:",dayChips());return}
+ f.date=date;f.step="slot";bot("Free times on *"+dayLabel(date)+"*:",fs.slice(0,6).map(t12))}
+function askName(){S.flow.step="name";bot("*"+dayLabel(S.flow.date)+", "+t12(S.flow.time)+"* is held for you. What's your full name?")}
+const bname=k=>(bitems.find(x=>x.k===k)||{}).name||"";
+function confirmMsg(){const f=S.flow;return "Please confirm:\n*"+f.name+"*\n"+C.bookNoun[0].toUpperCase()+C.bookNoun.slice(1)+": "+bname(f.item)+"\n"+dayLabel(f.date)+", "+t12(f.time)+(C.with?"\n"+C.with:"")}
+function flowInput(t){const f=S.flow;
+ if(f.step==="item"){const it=bitemOf(t);if(!it)return false;f.item=it.k;nextStep();return true}
+ if(f.step==="q"){if(t.length>300)return false;const q=C.qualify[f.qi];f.ans[q.key]=t;f.qi++;nextStep();return true}
+ if(f.step==="day"){const d=chipToDay(t)||parseDay(t);if(!d)return false;const tm=parseTime(t);if(tm&&isFree(d,tm)){f.date=d;f.time=tm;askName();return true}offer(d);return true}
+ if(f.step==="slot"){const d2=parseDay(t);const tm=parseTime(t);if(d2&&!tm){offer(d2);return true}if(!tm)return false;
+  if(!isFree(f.date,tm)){bot("That time is taken. These are free on *"+dayLabel(f.date)+"*:",freeSlots(f.date).slice(0,6).map(t12));return true}f.time=tm;askName();return true}
+ if(f.step==="name"){if(t.length>50||/\?/.test(t))return false;const nm=t.replace(/^(my name is|name is|i am|i'm|it's)\s*/i,"").trim();if(!nm){bot("Please type your full name.");return true}
+  f.name=nm.replace(/\b\w/g,c=>c.toUpperCase());f.step="confirm";bot(confirmMsg(),["Confirm","Change time"]);return true}
+ if(f.step==="confirm"){if(RE.change.test(t)||RE.no.test(t)){f.time=null;f.date=null;f.step="day";bot("Sure, which day suits you instead?",dayChips());return true}
+  if(RE.yes.test(t)){const it=bitems.find(x=>x.k===f.item);const b={name:f.name,item:bname(f.item),date:f.date,time:f.time,ans:f.ans};b.tag=C.tag?tagOf(b):null;S.bookings.push(b);
+   bot(fill(C.booked,{d:dayLabel(f.date),t:t12(f.time)})+(it&&it.note?"\n"+it.note:""));S.flow=null;return true}return false}
+ return false}
+function tagOf(b){for(const r of C.tag){if(Object.entries(r.if).every(([k,v])=>v.includes(b.ans[k])))return r}return C.tagDefault||null}
+function repeatStep(){const f=S.flow;if(f.step==="item")return bitems.map(x=>x.name);if(f.step==="q")return C.qualify[f.qi].chips;if(f.step==="day")return dayChips();if(f.step==="slot")return freeSlots(f.date).slice(0,6).map(t12);if(f.step==="confirm")return["Confirm","Change time"];return null}
+function script(t){
+ if(S.flow&&!RE.urgent.test(t)&&!RE.human.test(t)&&flowInput(t))return;
+ const side=!!S.flow;
+ const done=(text,chips)=>{if(side){bot(text+"\n\nShall we continue your booking?",repeatStep()||["Yes"])}else bot(text,chips)};
+ if(RE.urgent.test(t)){alertStaff(C.urgent.reason,t,true);S.flow=null;bot(C.urgent.msg,["Talk to staff"]);return}
+ if(RE.human.test(t)){alertStaff("Asked for a person",t,false);S.flow=null;bot(C.humanMsg);return}
+ for(const f of faq)if(f.rx.test(t)){if(f.alert)alertStaff(f.alert,t,false);done(f.a,C.bookChip);return}
+ const it=itemOf(t);
+ if(RE.book.test(t)&&!side&&!(RE.prices.test(t)&&!/\bbook\b/i.test(t))){startFlow(t);return}
+ if(it){S.last=it;done("*"+it.name+"*: "+it.price+"."+(it.note?"\n"+it.note:"")+"\n"+C.afterPrice,C.bookChip);return}
+ if(RE.prices.test(t)){done(C.pricesHead+"\n"+items.map(x=>"• "+x.name+": *"+x.price+"*").join("\n")+"\n"+C.afterPrice,C.bookChip);return}
+ if(RE.hours.test(t)){done("We're open *"+C.hours+"*.\nYou can message here any time, I reply 24/7.",C.bookChip);return}
+ if(RE.where.test(t)){done("We're at *"+C.address+"*.",C.bookChip);return}
+ if(RE.thanks.test(t)){bot("You're welcome! Message here any time.");return}
+ if(RE.greet.test(t)){bot(C.greet,quick());return}
+ if(RE.yes.test(t)&&!side){startFlow(S.last?S.last.name:t);return}
+ if(RE.no.test(t)&&!side){bot("No problem. I'm here if you need anything else.");return}
+ alertStaff("Question the AI passed to the team",t,false);done(C.unknownMsg,quick())}
+/* render */
+function fmt(el,text){el.textContent="";text.split(/(\*[^*\n]+\*)/).forEach(p=>{if(/^\*[^*]+\*$/.test(p)){const b=document.createElement("b");b.textContent=p.slice(1,-1);el.append(b)}else el.append(document.createTextNode(p))})}
+function chipRow(list,on){const c=document.createElement("div");c.className="chips";list.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x;b.disabled=!on;b.onclick=()=>userSend(x);c.append(b)});return c}
+function drawAll(){const box=$("msgs");box.textContent="";const d=document.createElement("div");d.className="day";d.textContent="Today";box.append(d);
+ if(!S.msgs.length){const n=document.createElement("div");n.className="note";n.textContent=C.intro;box.append(n)}
+ S.msgs.forEach((m,i)=>{if(m.who==="note"){const n=document.createElement("div");n.className="note";n.textContent=m.text;box.append(n);return}
+  const b=document.createElement("div");b.className="b "+(m.who==="me"?"out":"in");const s=document.createElement("span");fmt(s,m.text);b.append(s);
+  const meta=document.createElement("span");meta.className="meta";meta.textContent=m.at;if(m.who==="me"){const k=document.createElement("span");k.className="tk";k.textContent="✓✓";meta.append(k)}b.append(meta);box.append(b);
+  if(m.chips&&m.chips.length)box.append(chipRow(m.chips,i===S.msgs.length-1))});
+ if(!S.msgs.length)box.append(chipRow(C.starters,true));
+ box.scrollTop=box.scrollHeight;drawDash()}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawDash(){const avg=S.times.length?(S.times.reduce((a,b)=>a+b,0)/S.times.length/1000).toFixed(1)+" s":"–";
+ $("stats").innerHTML=[[S.chats,C.who+" messages"],[avg,"avg reply time"],[S.bookings.length,C.bookPlural],[S.alerts.length,"for the team"]].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+ const bk=$("bookings");bk.textContent="";if(!S.bookings.length)bk.innerHTML='<p class="empty">Nothing yet. Book one from the chat.</p>';
+ S.bookings.forEach(b=>{const r=document.createElement("div");r.className="row";r.innerHTML='<div class="who"><b></b><span></span></div>';r.querySelector("b").textContent=b.name;
+  const det=C.qualify.map(q=>b.ans[q.key]).filter(Boolean).join(" · ");
+  r.querySelector("span").textContent=b.item+" · "+dayLabel(b.date)+", "+t12(b.time)+(det?" · "+det:"");
+  const tg=document.createElement("span");tg.className="tag"+(b.tag&&b.tag.cls?" "+b.tag.cls:"");tg.textContent=b.tag?b.tag.label:"Reminder scheduled";r.append(tg);bk.append(r)});
+ const al=$("alerts");al.textContent="";if(!S.alerts.length)al.innerHTML='<p class="empty">'+esc(C.alertsEmpty)+'</p>';
+ S.alerts.forEach(a=>{const r=document.createElement("div");r.className="row";r.innerHTML='<div class="who"><b></b><span></span></div>';r.querySelector("b").textContent=a.reason;r.querySelector("span").textContent=a.at+" · message: "+a.msg;
+  const tg=document.createElement("span");tg.className="tag"+(a.urgent?" urg":"");tg.textContent=a.urgent?"Urgent, call back":"Reply in chat";r.append(tg);al.append(r)});
+ $("sum").textContent=summary();save()}
+function summary(){const d=now();const l=[C.biz+", daily summary for "+d.getDate()+" "+MO[d.getMonth()],"",C.who[0].toUpperCase()+C.who.slice(1)+" messages answered: "+S.chats,C.bookPlural[0].toUpperCase()+C.bookPlural.slice(1)+": "+S.bookings.length];
+ S.bookings.forEach(b=>l.push("  • "+b.name+", "+b.item+", "+dayLabel(b.date)+" "+t12(b.time)+(b.tag?" ("+b.tag.label+")":"")));
+ l.push("Needs the team: "+S.alerts.length);S.alerts.forEach(a=>l.push("  • "+(a.urgent?"URGENT: ":"")+a.reason));l.push("","Sent to the team every evening.");return l.join("\n")}
+/* send */
+async function userSend(raw){const t=String(raw).trim().slice(0,500);if(!t||busy)return;busy=true;S.msgs.push({who:"me",text:t,at:clock()});S.chats++;drawAll();
+ const t0=performance.now();$("st").textContent="typing…";const box=$("msgs");const ty=document.createElement("div");ty.className="typing";ty.innerHTML="<i></i><i></i><i></i>";box.append(ty);box.scrollTop=box.scrollHeight;
+ await new Promise(r=>setTimeout(r,650+Math.random()*700));try{script(t)}catch(e){bot(C.unknownMsg)}
+ S.times.push(performance.now()-t0);$("st").textContent="online";busy=false;drawAll()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeInto(text){const inp=$("txt");inp.value="";for(const ch of text){inp.value+=ch;await wait(30)}await wait(200);inp.value="";await userSend(text)}
+let playing=false;
+async function play(){if(playing)return;playing=true;$("play").disabled=true;S=fresh();drawAll();if(innerWidth<=900)show("chat");
+ try{for(const m of C.play.open){await typeInto(m);await wait(900)}
+  for(let n=0;n<10&&S.flow;n++){await wait(900);const f=S.flow;const last=S.msgs[S.msgs.length-1];
+   if(f.step==="name")await typeInto(C.play.name);
+   else if(f.step==="day"&&last.chips)await userSend(last.chips.find(c=>c!=="Today")||last.chips[0]);
+   else if(f.step==="q"&&C.qualify[f.qi].free)await typeInto(C.qualify[f.qi].sample);
+   else if(last.chips&&last.chips.length)await userSend(f.step==="q"?last.chips[C.qualify[f.qi].pick||0]:last.chips[0]);else break}
+  if(C.play.after){await wait(1300);await typeInto(C.play.after)}
+ }finally{playing=false;$("play").disabled=false}}
+function show(v){document.body.classList.toggle("dash",v==="dash");$("toChat").style.display=v==="dash"?"inline-block":"none";if(v==="chat")$("msgs").scrollTop=1e9}
+function save(){try{sessionStorage.setItem("vy-"+C.slug,JSON.stringify(S))}catch(e){}}
+$("send").addEventListener("submit",e=>{e.preventDefault();const v=$("txt").value;$("txt").value="";userSend(v)});
+$("reset").onclick=()=>{if(playing)return;S=fresh();drawAll()};
+$("play").onclick=play;$("toDash").onclick=()=>show("dash");$("toChat").onclick=()=>show("chat");
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1600)};
+$("info").innerHTML=C.info.concat(items.map(x=>[x.name,x.price])).map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
+S=Object.assign(fresh(),(()=>{try{return JSON.parse(sessionStorage.getItem("vy-"+C.slug)||"null")||{}}catch(e){return{}}})());drawAll();
+}
+
+</script>
+</body>
+</html>
