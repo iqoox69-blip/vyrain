@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
 <title>VYRAIN | AI Front Desk for Growing Businesses</title>
 <meta name="description" content="VYRAIN builds an AI Front Desk for your business: AI agents for calls, WhatsApp and web chat that answer every lead in 60 seconds, book appointments, follow up and collect payments. For businesses in India and around the world.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23050505'/%3E%3Cpath fill='%23fff' d='M24.08 31.99L40.70 63.33L56.52 31.99L51.20 31.99L41.36 51.25L31.23 31.99ZM69.98 31.99L61.43 46.25L55.73 36.41L52.80 42.20L57.64 50.49L57.64 62.21L63.69 62.21L63.69 51.95L75.75 31.99Z'/%3E%3C/svg%3E">
@@ -31,11 +32,13 @@ p{margin:0}
 .band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .dark{background:var(--dark);color:var(--on)}
 .alt{background:var(--alt)}
+.band:not(.dark):not(.alt)+.band:not(.dark):not(.alt){border-top:1px solid var(--rule)}
+.band.dark+.tools,.band.dark+.band:not(.alt){border-top:1px solid light-dark(transparent,#1d1d1d)}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:60ch}
 .dark .lead,.dark .muted{color:var(--on2)}
 .muted{color:var(--ink2)}
 .small{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1 inherit;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:16px;line-height:1.2;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 .b1{background:var(--btn);color:var(--btnink)}
@@ -67,6 +70,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .facts b{display:block;font-size:30px;font-weight:600;color:#fff;letter-spacing:-.02em}
 .facts span{font-size:14px;color:var(--on2)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cta .btn:first-child{grid-column:1/-1}.cta .btn{padding:0 14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.facts b{font-size:24px}.facts span{font-size:13px;line-height:1.35}}
 /* phone */
 .stage{position:relative;display:flex;justify-content:center;padding:10px 0 30px}
 .glow{position:absolute;inset:8% 4% 0;border-radius:40px;background:radial-gradient(60% 55% at 50% 40%,rgba(61,90,254,.35),transparent 70%)}
@@ -90,7 +95,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
 @keyframes w{50%{height:100%}}
 .note{font-size:13px;color:var(--on2);text-align:center;margin-top:14px}
-@media(max-width:520px){.call{right:0}}
+@media(max-width:520px){.stage{flex-direction:column;align-items:center}.call{position:relative;right:auto;bottom:auto;margin-top:-18px;width:min(260px,80%)}}
 /* tools */
 .tools{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding-block:28px;padding-inline:max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;color:var(--ink2)}
 .tools b{color:var(--ink);font-weight:500}
@@ -100,15 +105,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .kicker{font-size:15px;font-weight:500;color:var(--acc2);margin-bottom:12px}
 .dark .kicker{color:#8c9eff}
 /* jobs */
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
 .job{background:var(--bg);padding:28px 26px;display:flex;flex-direction:column;gap:10px}
 .job .ic{width:44px;height:44px;border-radius:12px;background:var(--alt);display:grid;place-items:center;margin-bottom:6px}
 .job .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .job p{color:var(--ink2)}
+@media(max-width:900px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jobs{grid-template-columns:minmax(0,1fr)}}
 /* compare */
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .side{border-radius:24px;padding:28px;border:1px solid var(--rule);background:var(--card)}
-.side.ai{background:var(--dark);color:#fff;border-color:var(--dark)}
+.side.ai{background:var(--dark);color:#fff;border-color:light-dark(var(--dark),#262626)}
 .side h3{margin-bottom:18px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
 .side.ai .row{border-color:#262626}
@@ -130,7 +137,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .pk li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(-45deg)}
 .pk .btn{width:100%}
 .fine{margin-top:22px;font-size:14px;color:var(--ink2);max-width:80ch}
-.audit{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;border-radius:24px;padding:26px 28px}
+.audit{border:1px solid light-dark(var(--dark),#262626);margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--dark);color:#fff;border-radius:24px;padding:26px 28px}
 .audit p{color:var(--on2);max-width:62ch;margin-top:6px}
 .packs.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pk .where{font-size:13px;font-weight:500;color:var(--acc2);margin-bottom:-8px}
@@ -138,7 +145,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 @media(max-width:600px){.packs.g3 .for{min-height:0}}
 .add h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .region{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--rule);border-radius:999px;margin-bottom:32px;background:var(--card)}
-.region button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:500 15px inherit;font-family:inherit;cursor:pointer}
+.region button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font-weight:500;font-size:15px;font-family:inherit;cursor:pointer}
 .region button[aria-selected=true]{background:var(--btn);color:var(--btnink)}
 .fine .link-btn{color:var(--ink)}
 .addons{margin-top:40px}
@@ -153,7 +160,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 @media(max-width:600px){.packs,.packs.g3{grid-template-columns:minmax(0,1fr)}}
 /* industries */
 .inds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.inds button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3d3d3d;background:transparent;color:#fff;font:500 15px inherit;font-family:inherit;cursor:pointer}
+.inds button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3d3d3d;background:transparent;color:#fff;font-weight:500;font-size:15px;font-family:inherit;cursor:pointer}
 .inds button[aria-selected=true]{background:#fff;color:#050505;border-color:#fff}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);border:1px solid #262626;border-radius:24px;padding:clamp(22px,3.5vw,40px);background:#0c0c0c}
 .panel h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
@@ -167,9 +174,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark)
 .st{border-top:2px solid var(--ink);padding-top:18px}
 .st .n{font-size:14px;color:var(--ink2);margin-bottom:10px}
 .st p{color:var(--ink2);margin-top:8px}
-.st .out{display:block;margin-top:12px;font-size:14px;font-weight:500;color:var(--acc2)}
+.st .res{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:6px 14px 6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--alt);color:var(--ink);font-size:14px;font-weight:500;line-height:1.3}
+.st .res::before{content:"";flex:none;width:10px;height:5px;margin-top:-3px;border-left:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(-45deg)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr);gap:32px}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
 details{border-bottom:1px solid var(--rule)}
@@ -191,17 +199,18 @@ form{display:grid;gap:18px}
 .field{display:grid;gap:7px}
 label{font-size:14px;font-weight:500}
 .opt{font-weight:400;color:var(--on2);margin-left:6px}
-.input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:#fff;background:#0c0c0c;border:1px solid #3d3d3d;border-radius:12px;padding:13px 14px;min-height:48px}
+.input{width:100%;font-size:16px;line-height:1.4;font-family:inherit;color:#fff;background:#0c0c0c;border:1px solid #3d3d3d;border-radius:12px;padding:13px 14px;min-height:48px}
 textarea.input{resize:vertical;min-height:130px}
 select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a8a8a8 50%),linear-gradient(135deg,#a8a8a8 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
 .input[aria-invalid=true]{border-color:#ff9a8f}
 .err{font-size:14px;color:#ff9a8f}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.status{font-size:15px;color:#ff9a8f;min-height:1em}
+.status{font-size:15px;color:#ff9a8f}.status:empty{display:none}
 .formnote{font-size:14px;color:var(--on2)}
 .consent{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:14px;font-weight:400;color:var(--on2)}
 .consent input{width:20px;height:20px;margin-top:1px;accent-color:#fff}
 .consent[aria-invalid=true] input{outline:2px solid #ff9a8f;outline-offset:2px}
+.nw{white-space:nowrap}
 .link-btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .success{border:1px solid #262626;border-radius:24px;padding:32px;background:#0c0c0c}
 .success h3{font-size:24px;margin-bottom:10px}.success p{color:var(--on2)}.success a{color:#fff}
@@ -345,7 +354,7 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
     </div>
     <div role="tabpanel" id="price-in" aria-labelledby="tab-in">
       <div class="packs" id="packs"></div>
-      <p class="fine">Prices exclude GST. WhatsApp message charges from Meta and phone call minutes are billed at cost, separately, so you always see what you use. Outside India? <button type="button" class="link-btn" data-region="ww">See worldwide pricing</button>.</p>
+      <p class="fine">Prices exclude GST. WhatsApp message charges from Meta and phone call minutes are billed at cost, separately, so you always see what you use. Outside India? <span class="nw"><button type="button" class="link-btn" data-region="ww">See worldwide pricing</button>.</span></p>
       <div class="audit">
         <div><h3>Not sure where to start? Book a 1-week automation audit.</h3><p>We map how leads, bookings and payments move through your business and hand you a plan with the expected time saved. ₹5,000, adjusted against your build if you go ahead.</p></div>
         <a class="btn b1" href="#contact" data-pack="Automation audit">Book an audit</a>
@@ -357,7 +366,7 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
     </div>
     <div role="tabpanel" id="price-ww" aria-labelledby="tab-ww" hidden>
       <div class="packs g3" id="glob"></div>
-      <p class="fine">Prices in USD, excluding local taxes. Phone minutes and messaging fees are billed at cost, separately. Custom agents and back-office automation are quoted in USD per project. In India? <button type="button" class="link-btn" data-region="in">See India pricing</button>.</p>
+      <p class="fine">Prices in USD, excluding local taxes. Phone minutes and messaging fees are billed at cost, separately. Custom agents and back-office automation are quoted in USD per project. In India? <span class="nw"><button type="button" class="link-btn" data-region="in">See India pricing</button>.</span></p>
     </div>
   </div>
 </section>
@@ -435,7 +444,7 @@ dialog::backdrop{background:rgba(5,5,5,.55)}
           <div class="field full"><label for="f-budget">Estimated budget <span class="opt">Optional</span></label><input class="input" id="f-budget" name="budget" type="text" maxlength="100" placeholder="An approximate amount or range"></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" aria-describedby="f-consent-error"><span>I agree VYRAIN may contact me about my request, as described in the <button type="button" class="link-btn" data-open-dialog="privacy">Privacy Policy</button>.</span></label><p class="err" id="f-consent-error" hidden></p></div>
+        <div class="field"><label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" aria-describedby="f-consent-error"><span>I agree VYRAIN may contact me about my request, as described in the <span class="nw"><button type="button" class="link-btn" data-open-dialog="privacy">Privacy Policy</button>.</span></span></label><p class="err" id="f-consent-error" hidden></p></div>
         <button class="btn b1" type="submit" id="f-submit" style="justify-self:start">Send my request</button>
         <p class="status" id="form-status" role="status" aria-live="polite"></p>
         <p class="formnote">We use your details only to respond to your request.</p>
@@ -575,7 +584,7 @@ const steps=[
 ['Build','We set up your agent with your prices, services and rules.','A working agent to test'],
 ['Test','You and your team try it on real questions before customers do.','Your approval to go live'],
 ['Grow','We watch every week, fix issues and add new flows as you grow.','Monthly report']];
-$('steps').innerHTML=steps.map((s,i)=>`<div class="st"><p class="n">Step ${i+1}</p><h3>${s[0]}</h3><p>${s[1]}</p><span class="out">${s[2]}</span></div>`).join('');
+$('steps').innerHTML=steps.map((s,i)=>`<div class="st"><p class="n">Step ${i+1}</p><h3>${s[0]}</h3><p>${s[1]}</p><span class="res">${s[2]}</span></div>`).join('');
 
 const faqs=[
 ['Will it work on my existing WhatsApp number?','We set it up on the official WhatsApp Business API. You can move your current number or use a new one, and we explain the trade-offs during the audit.'],
